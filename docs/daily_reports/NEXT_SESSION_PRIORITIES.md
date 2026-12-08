@@ -18,8 +18,8 @@
   - **Stage 5 (300-Case):** Router **`94.00%`** (`282/300`), CRAG **`88.33%`** (In-Domain `92.0%` | OOD `81.0%`), Timestamp Safety **`88.67%`** (In-Domain `91.5%` | OOD `83.0%`).
 - **Kiểm thử & Bất biến Mã nguồn:**
   - `app/` giữ vững **`0% import re`**.
-  - Core `pytest` (11 suites): **`116/116 PASSED`**.
-  - Auxiliary `pytest` (9 suites): **`53/54 PASSED`** (còn 1 ca `tests/test_search_api.py::test_search_endpoint_valid_cpp_query` do `lesson_02.cpp` bản gốc chưa chứa từ khóa `const`/ép kiểu nên transcript sạch thắng hạng trong top-3).
+  - `pytest` (4 suites cốt lõi vừa chạy lại sau khi sửa `lesson_02.cpp`: `test_search_api.py`, `test_p0_regression.py`, `test_playback_temporal_and_disambiguation.py`, `test_router_deep_fixes.py`): **`26/26 PASSED`** (trong đó `test_search_api.py` đạt **`4/4 PASSED`**).
+  - Phân tích biên độ quyết định Adversarial Hybrid (`30/40` Router, `27/40` overall) và Stage 5 OOD Compiler Error (`20/25` CRAG) đã được lưu tại [priority2_error_boundary_analysis.md](file:///D:/In_Course_Agentic_RAG_Copilot/docs/benchmarks/priority2_error_boundary_analysis.md).
 
 ---
 
@@ -40,9 +40,9 @@
 3. Chạy `.\.venv\Scripts\python.exe scripts\run_full_evaluation.py --enable-llm` (kèm `scripts/evaluate_ragas_offline.py` nếu cần) để đo chính thức **G-Eval Socratic Score**, **RAGAS Faithfulness** và **Answer Relevance**.
 4. *Phương án dự phòng nếu Kaggle tiếp tục nghẽn:* Dùng Colab T4 / Lightning AI hoặc tạm trỏ `LLM_BASE_URL` sang một OpenAI-compatible endpoint sẵn có để kiểm thử luồng SSE & UI Playground trước, sau đó chốt lại số liệu chính thức bằng model đồ án `Qwen2.5-Coder-7B-Instruct (+ Socratic LoRA)`.
 
-### Ưu tiên 2 — Tối ưu Không cần GPU Kaggle (Retrieval & Auxiliary Test)
-1. Xử lý dứt điểm ca đơn lẻ `tests/test_search_api.py::test_search_endpoint_valid_cpp_query`: đánh giá bổ sung ví dụ `const` và ép kiểu rõ ràng vào `data/sample_codes/cpp-core/lesson_02.cpp` (và re-ingest UUIDv5 cho `lesson-02`) hoặc rà soát lại độ phù hợp giữa truy vấn test và nội dung Bài 2.
-2. Phân tích nhóm lỗi còn lại của **Adversarial Hybrid** trong Stage 11 (`30/40` Router, `31/40` CRAG) và **OOD Compiler Error** trong Stage 5 (`20/25` CRAG) mà vẫn bảo toàn `0% import re` trong `app/`.
+### Ưu tiên 2 *(ĐÃ HOÀN TẤT NGÀY 2026-12-08)* — Khắc phục `test_search_api.py` & Kiểm toán Pareto Adversarial/OOD
+- Đã hoàn tất: chuẩn hóa [lesson_02.cpp](file:///D:/In_Course_Agentic_RAG_Copilot/data/sample_codes/cpp-core/lesson_02.cpp) đúng phạm vi Bài 2 (`const` + ép kiểu `(double)`), đưa `test_search_api.py` lên **4/4 PASSED**, giữ vững Stage 11 Golden 200 (`94.0% / 92.0% / 91.5% / Strict 86.0%`), và lưu báo cáo Pareto tại [priority2_error_boundary_analysis.md](file:///D:/In_Course_Agentic_RAG_Copilot/docs/benchmarks/priority2_error_boundary_analysis.md).
+- *Gợi ý mở rộng nếu muốn vượt trần `30/40` Adversarial Hybrid ở pha sau:* Chuẩn bị tập huấn luyện SLM ONNX cân bằng cặp *(ẩn dụ kỹ thuật vs câu đố phi kỹ thuật)* có kiểm tra chống rò rỉ dữ liệu ($J < 0.70$).
 
 ### Ưu tiên 3 — EduBot SOTA Backlog (E4 / E3) & Tích hợp Full-Stack
 1. Khi có lệnh triển khai từ người dùng (theo `daily-workflow` backlog): xây dựng **E4** (Student Feedback & Teacher Confusion Heatmap) hoặc **E3** độc lập ngoài nhánh bí E1.
