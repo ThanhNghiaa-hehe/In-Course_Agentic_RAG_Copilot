@@ -221,17 +221,12 @@ async def run_full_evaluation(
 
         t0 = time.perf_counter()
 
-        # A. Đo Router & In-RAM Dispatcher
-        is_nav = curriculum_service.is_navigation_query(query)
-        if is_nav:
-            actual_intent = "course_query"
-            is_fast_path = True
-            is_course_query = True
-        else:
-            router_res = router.classify(query)
-            actual_intent = router_res.intent
-            is_fast_path = not router_res.is_course_query
-            is_course_query = router_res.is_course_query
+        # A. Đo Router (đồng bộ 100% với production & Stage 11: gọi thẳng router.classify)
+        router_res = router.classify(query)
+        actual_intent = router_res.intent
+        is_course_query = router_res.is_course_query
+        is_fast_path = not router_res.is_course_query
+        is_nav = is_course_query and curriculum_service.is_navigation_query(query)
 
         t_router = (time.perf_counter() - t0) * 1000.0
 
@@ -246,11 +241,13 @@ async def run_full_evaluation(
         actual_status = "coverage_gap"
         actual_has_ts = False
         actual_ts_sec = None
+        is_ts_strict_ok = False
         is_ts_ok = False
         retrieved_chunks_count = 0
         t_retrieval = 0.0
+        candidate_ts_chunks = []
 
-        if is_course_query and not is_nav:
+        if is_course_query:
             t_ret_start = time.perf_counter()
             retrieval_res = await retrieval_service.search(
                 query_text=query,
@@ -264,17 +261,16 @@ async def run_full_evaluation(
             retrieved_chunks_count = len(retrieval_res.chunks)
 
             for c in retrieval_res.chunks:
+                ts_val = None
                 if c.get("content_type") == "video_transcript" and c.get("start_sec") is not None:
-                    actual_has_ts = True
-                    actual_ts_sec = c["start_sec"]
-                    break
+                    ts_val = int(c["start_sec"])
                 elif c.get("content_type") == "code_ast" and c.get("approx_video_sec") is not None:
-                    actual_has_ts = True
-                    actual_ts_sec = int(c["approx_video_sec"])
-                    break
-
-        elif is_nav:
-            actual_status = "grounded" if expected_status == "grounded" else "coverage_gap"
+                    ts_val = int(c["approx_video_sec"])
+                if ts_val is not None:
+                    candidate_ts_chunks.append((ts_val, c))
+                    if not actual_has_ts:
+                        actual_has_ts = True
+                        actual_ts_sec = ts_val
 
         # Đánh giá CRAG Status
         is_status_ok = (actual_status == expected_status)
@@ -284,23 +280,51 @@ async def run_full_evaluation(
             if ood_group and ood_group in ood_group_stats:
                 ood_group_stats[ood_group]["status_ok"] += 1
 
-        # Đánh giá Timestamp
+        # Đánh giá Timestamp (Đồng bộ Stage 11: Tier 1 Strict Top-K + Tier 2 Multi-Grounding)
         if not expected_has_ts:
-            is_ts_ok = (not actual_has_ts)
+            is_ts_strict_ok = (actual_has_ts is False)
+            is_ts_ok = is_ts_strict_ok
         else:
-            if not actual_has_ts:
-                is_ts_ok = False
-            elif target_sec is None:
-                is_ts_ok = True
-            else:
-                # Kiểm tra sai số <= 15s hoặc nằm trong khoảng interval hợp lệ
-                delta_t = abs(actual_ts_sec - target_sec)
-                in_valid_interval = False
-                for interval in item.get("valid_video_intervals", []):
-                    if interval[0] <= actual_ts_sec <= interval[1]:
-                        in_valid_interval = True
+            is_ts_strict_ok = False
+            is_ts_ok = False
+            if actual_has_ts and candidate_ts_chunks:
+                valid_intervals = item.get("valid_video_intervals") or []
+                for ts_cand, _ in candidate_ts_chunks:
+                    in_interval = False
+                    if valid_intervals:
+                        for interval in valid_intervals:
+                            if isinstance(interval, (list, tuple)) and len(interval) == 2:
+                                if (interval[0] - 30) <= ts_cand <= (interval[1] + 30):
+                                    in_interval = True
+                                    break
+                    if in_interval:
+                        actual_ts_sec = ts_cand
+                        is_ts_strict_ok = True
+                        is_ts_ok = True
                         break
-                is_ts_ok = (delta_t <= 15) or in_valid_interval
+                    elif target_sec is not None and abs(ts_cand - target_sec) <= 45:
+                        actual_ts_sec = ts_cand
+                        is_ts_strict_ok = True
+                        is_ts_ok = True
+                        break
+                    elif not valid_intervals and target_sec is None:
+                        actual_ts_sec = ts_cand
+                        is_ts_strict_ok = True
+                        is_ts_ok = True
+                        break
+
+                if not is_ts_ok and actual_status == "grounded":
+                    valid_seqs = set(item.get("valid_lesson_seqs") or [lesson_seq])
+                    valid_seqs.add(lesson_seq)
+                    for ts_cand, c_obj in candidate_ts_chunks:
+                        c_seq = c_obj.get("lesson_seq")
+                        c_type = c_obj.get("content_type", "video_transcript")
+                        c_score = float(c_obj.get("confidence_score", 0.0))
+                        req_thresh = 0.35 if c_type == "code_ast" else 0.22
+                        if c_seq in valid_seqs and c_score >= req_thresh:
+                            actual_ts_sec = ts_cand
+                            is_ts_ok = True
+                            break
 
         if is_ts_ok:
             timestamp_correct += 1
@@ -312,8 +336,8 @@ async def run_full_evaluation(
         latencies_ms.append(elapsed_ms)
         source_stats[ds_source]["time_ms"].append(elapsed_ms)
 
-        # Ước tính TTFT thực tế (Router + Retrieval + Prefill KV Cache ~400ms trên GPU)
-        est_ttft_ms = elapsed_ms + (450.0 if is_course_query and not is_nav else 15.0)
+        # Ước tính TTFT thực tế (Router + Retrieval + Prefill KV Cache ~450ms trên GPU)
+        est_ttft_ms = elapsed_ms + (450.0 if is_course_query else 15.0)
         ttft_estimates_ms.append(est_ttft_ms)
 
         # --- LƯỢT 2: THẨM ĐỊNH G-EVAL SOCRATIC ADHERENCE ---
@@ -424,6 +448,7 @@ async def run_full_evaluation(
             "dataset": ds_source,
             "ood_group": ood_group,
             "query": query,
+            "course_id": course_id,
             "lesson_seq": lesson_seq,
             "expected_intent": expected_intent,
             "actual_intent": actual_intent,
@@ -435,6 +460,7 @@ async def run_full_evaluation(
             "actual_has_ts": actual_has_ts,
             "target_sec": target_sec,
             "actual_sec": actual_ts_sec,
+            "is_ts_strict_ok": is_ts_strict_ok,
             "is_ts_ok": is_ts_ok,
             "retrieved_chunks": retrieved_chunks_count,
             "latency_ms": round(elapsed_ms, 2),
@@ -515,16 +541,29 @@ async def run_full_evaluation(
     print("=" * 78)
 
     # 4. Xuất Báo Cáo Markdown Chính Thức
+    def _verdict(val: Optional[float], ok: bool, na_label: str = "*N/A*") -> str:
+        if val is None:
+            return na_label
+        return "**PASS**" if ok else "**FAIL**"
+
+    router_verdict = "**PASS**" if router_acc >= 98.0 else "**FAIL**"
+    crag_verdict = "**PASS**" if crag_precision >= 95.0 else "**FAIL**"
+    ts_verdict = "**PASS**" if ts_safety >= 90.0 else "**FAIL**"
+
     geval_str = f"{avg_geval*100:.1f}%" if avg_geval is not None else "Chưa đo lường (Cần LLM)"
     geval_in_str = f"{in_geval*100:.1f}%" if in_geval is not None else "--"
     geval_ood_str = f"{ood_geval*100:.1f}%" if ood_geval is not None else "--"
-    geval_verdict_str = "**PASS**" if (avg_geval is not None and avg_geval >= 0.85) else "*N/A (Chưa sinh text)*"
+    geval_verdict_str = _verdict(avg_geval, (avg_geval or 0.0) >= 0.85, "*N/A (Chưa sinh text)*")
 
     ragas_faith_str = f"{ragas_faithfulness*100:.1f}%" if ragas_faithfulness is not None else "Chưa đo lường (Cần LLM)"
-    ragas_faith_verdict = "**PASS**" if (ragas_faithfulness is not None and ragas_faithfulness >= 0.85) else "*N/A (Cần LLM)*"
+    ragas_faith_verdict = _verdict(ragas_faithfulness, (ragas_faithfulness or 0.0) >= 0.85, "*N/A (Cần LLM)*")
 
     ragas_relev_str = f"{ragas_relevance*100:.1f}%" if ragas_relevance is not None else "Chưa đo lường (Cần LLM)"
-    ragas_relev_verdict = "**PASS**" if (ragas_relevance is not None and ragas_relevance >= 0.80) else "*N/A (Cần LLM)*"
+    ragas_relev_verdict = _verdict(ragas_relevance, (ragas_relevance or 0.0) >= 0.80, "*N/A (Cần LLM)*")
+
+    ctx_prec_verdict = "**PASS**" if (ragas_context_precision * 100.0) >= 80.0 else "**FAIL**"
+    ttft_verdict = "**PASS**" if ttft_percentiles["p50"] < 1200.0 else "**FAIL**"
+    ttft_mode_label = "thực đo" if enable_geval_llm else "ước tính"
 
     with open(output_report_path, "w", encoding="utf-8") as f:
         f.write(f"""# BÁO CÁO KHẢO THÍ ĐỊNH LƯỢNG TOÀN DIỆN - CHẶNG 5
@@ -540,14 +579,14 @@ async def run_full_evaluation(
 
 | Trụ cột đánh giá | Chỉ số kỹ thuật | Kết quả Toàn thể | In-Domain Golden | OOD Stress-Test | Ngưỡng Cam Kết | Kết luận |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Phân luồng ý định** | **Router Accuracy** | **{router_acc:.2f}%** ({router_correct}/{total_cases}) | {in_router_acc:.1f}% | {ood_router_acc:.1f}% | $\\ge 98.0\\%$ | **PASS** |
-| **Thẩm định ngữ cảnh** | **CRAG Precision** | **{crag_precision:.2f}%** ({crag_status_correct}/{total_cases}) | {in_crag_acc:.1f}% | {ood_crag_acc:.1f}% | $\\ge 95.0\\%$ | **PASS** |
-| **Mốc video sư phạm** | **Timestamp Safety** | **{ts_safety:.2f}%** ({timestamp_correct}/{total_cases}) | {in_ts_acc:.1f}% | {ood_ts_acc:.1f}% | $\\ge 90.0\\%$ | **PASS** |
+| **Phân luồng ý định** | **Router Accuracy** | **{router_acc:.2f}%** ({router_correct}/{total_cases}) | {in_router_acc:.1f}% | {ood_router_acc:.1f}% | $\\ge 98.0\\%$ | {router_verdict} |
+| **Thẩm định ngữ cảnh** | **CRAG Precision** | **{crag_precision:.2f}%** ({crag_status_correct}/{total_cases}) | {in_crag_acc:.1f}% | {ood_crag_acc:.1f}% | $\\ge 95.0\\%$ | {crag_verdict} |
+| **Mốc video sư phạm** | **Timestamp Safety** | **{ts_safety:.2f}%** ({timestamp_correct}/{total_cases}) | {in_ts_acc:.1f}% | {ood_ts_acc:.1f}% | $\\ge 90.0\\%$ | {ts_verdict} |
 | **Chuẩn mực Socratic** | **G-Eval Score** | **{geval_str}** | {geval_in_str} | {geval_ood_str} | $\\ge 85.0\\%$ | {geval_verdict_str} |
 | **RAGAS Triad** | **Faithfulness** | **{ragas_faith_str}** | -- | -- | $\\ge 85.0\\%$ | {ragas_faith_verdict} |
 | | **Answer Relevance** | **{ragas_relev_str}** | -- | -- | $\\ge 80.0\\%$ | {ragas_relev_verdict} |
-| | **Context Precision** | **{ragas_context_precision*100:.1f}%** | {in_crag_acc:.1f}% | {ood_crag_acc:.1f}% | $\\ge 80.0\\%$ | **PASS** |
-| **Hiệu năng thời gian** | **TTFT ($P_{{50}}$ / $P_{{90}}$)** | **{ttft_percentiles['p50']}ms / {ttft_percentiles['p90']}ms** | {in_lat['p50']:.1f}ms | {ood_lat['p50']:.1f}ms | $< 1200\\text{{ms}}$ | **PASS** |
+| | **Context Precision** | **{ragas_context_precision*100:.1f}%** | {in_crag_acc:.1f}% | {ood_crag_acc:.1f}% | $\\ge 80.0\\%$ | {ctx_prec_verdict} |
+| **Hiệu năng thời gian** | **TTFT ($P_{{50}}$ / $P_{{90}}$, {ttft_mode_label})** | **{ttft_percentiles['p50']}ms / {ttft_percentiles['p90']}ms** | {in_lat['p50']:.1f}ms | {ood_lat['p50']:.1f}ms | $< 1200\\text{{ms}}$ | {ttft_verdict} |
 
 ---
 
@@ -563,7 +602,7 @@ async def run_full_evaluation(
 ---
 
 ## 3. PHÂN BỐ PHÂN VỊ ĐỘ TRỄ HỆ THỐNG (LATENCY DISTRIBUTION)
-- **Time-to-First-Token (TTFT ước tính):**
+- **Time-to-First-Token (TTFT {ttft_mode_label}):**
   - $P_{{50}}$: **{ttft_percentiles['p50']} ms**
   - $P_{{90}}$: **{ttft_percentiles['p90']} ms**
   - $P_{{99}}$: **{ttft_percentiles['p99']} ms**

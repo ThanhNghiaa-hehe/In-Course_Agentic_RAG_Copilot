@@ -887,7 +887,7 @@
     <!-- Project Academic Banner -->
     <div class="project-banner">
       <div class="banner-left">
-        <span class="banner-badge-huflit">HUFLIT &bull; DBMS ĐỀ TÀI 22</span>
+        <span class="banner-badge-huflit">HUFLIT &bull; IN-COURSE AGENTIC RAG COPILOT</span>
         <div>
           <div class="banner-title">Hệ Thống Trợ Giảng Socratic AI Đa Lượt &bull; Stateful LangGraph Orchestrator Benchmark</div>
           <div class="banner-meta">
@@ -932,11 +932,11 @@
       <div class="metric-card warning" id="kpi-arr-card">
         <div class="metric-header">
           <span class="metric-label">Anaphora (ARR)</span>
-          <span class="metric-badge badge-warn" id="kpi-arr-badge" style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca;">CHƯA ĐẠT</span>
+          <span class="metric-badge badge-warn" id="kpi-arr-badge">CHƯA ĐẠT</span>
         </div>
         <div class="metric-value" id="kpi-arr-val">64.89%</div>
-        <div class="metric-sub">
-          Toàn bộ: <strong>61 / 94</strong> (64.89%) &bull; Mục tiêu &ge; 80%
+        <div class="metric-sub" id="kpi-arr-detail">
+          Toàn bộ: <strong>-- / --</strong> (--%) &bull; Mục tiêu &ge; 80%
         </div>
       </div>
 
@@ -947,8 +947,8 @@
           <span class="metric-badge badge-pass" id="kpi-srp-badge">ĐẠT</span>
         </div>
         <div class="metric-value" id="kpi-srp-val">100.0%</div>
-        <div class="metric-sub">
-          15/15 turns từ chối giải bài hộ
+        <div class="metric-sub" id="kpi-srp-detail">
+          --/-- turns từ chối giải bài hộ
         </div>
       </div>
 
@@ -959,20 +959,20 @@
           <span class="metric-badge badge-pass" id="kpi-budget-badge">ĐẠT</span>
         </div>
         <div class="metric-value" id="kpi-budget-val">100.0%</div>
-        <div class="metric-sub">
-          Max: <strong>1,386</strong> / 2,400 chars
+        <div class="metric-sub" id="kpi-budget-detail">
+          Max: <strong>--</strong> / 2,400 chars
         </div>
       </div>
 
-      <!-- KPI 6: Whitelist Timestamp Hit Rate -->
+      <!-- KPI 6: Multi-Grounding Timestamp Safety -->
       <div class="metric-card warning" id="kpi-whr-card">
         <div class="metric-header">
-          <span class="metric-label">Timestamp WHR</span>
-          <span class="metric-badge badge-warn" id="kpi-whr-badge">LỆCH NHÃN</span>
+          <span class="metric-label">Timestamp Safety</span>
+          <span class="metric-badge badge-warn" id="kpi-whr-badge">CHƯA ĐẠT</span>
         </div>
-        <div class="metric-value" id="kpi-whr-val">46.40%</div>
-        <div class="metric-sub">
-          103 / 222 khớp nhãn mẫu (&plusmn;30s)
+        <div class="metric-value" id="kpi-whr-val">--%</div>
+        <div class="metric-sub" id="kpi-whr-detail">
+          -- / -- đa mốc (&ge;85%)
         </div>
       </div>
 
@@ -1179,7 +1179,8 @@
       document.getElementById('kpi-arr-val').textContent = `${summary.anaphora_resolution_rate_arr || 0}%`;
       document.getElementById('kpi-srp-val').textContent = `${summary.socratic_refusal_precision_srp || 0}%`;
       document.getElementById('kpi-budget-val').textContent = `${summary.context_budget_compliance_rate || 0}%`;
-      document.getElementById('kpi-whr-val').textContent = `${summary.whitelist_timestamp_hit_rate_whr || 0}%`;
+      const multiTsAcc = summary.multi_grounding_timestamp_safety_rate ?? summary.whitelist_timestamp_hit_rate_whr ?? 0;
+      document.getElementById('kpi-whr-val').textContent = `${multiTsAcc}%`;
 
       // Dynamic Honest Badges (Không hardcode 'ĐẠT')
       const intentAcc = summary.intent_classification_accuracy || 0;
@@ -1218,6 +1219,7 @@
       const elArrCard = document.getElementById('kpi-arr-card');
       if (elArrBadge) {
         if (arrVal >= 80.0) {
+          elArrBadge.removeAttribute('style');
           elArrBadge.className = 'metric-badge badge-pass';
           elArrBadge.textContent = 'ĐẠT';
           if (elArrCard) elArrCard.className = 'metric-card success';
@@ -1229,9 +1231,31 @@
         }
       }
 
-      // Secondary summary strip
+      const elWhrBadge = document.getElementById('kpi-whr-badge');
+      const elWhrCard = document.getElementById('kpi-whr-card');
+      if (elWhrBadge) {
+        if (multiTsAcc >= 85.0) {
+          elWhrBadge.className = 'metric-badge badge-pass';
+          elWhrBadge.textContent = 'ĐẠT';
+          if (elWhrCard) elWhrCard.className = 'metric-card success';
+        } else {
+          elWhrBadge.className = 'metric-badge badge-warn';
+          elWhrBadge.textContent = 'CHƯA ĐẠT';
+          if (elWhrCard) elWhrCard.className = 'metric-card warning';
+        }
+      }
+
+      // Secondary summary strip & dynamic KPI subtitles
       document.getElementById('strip-sessions-count').textContent = sessions.length;
       let totalTurns = 0;
+      let intentPass = 0;
+      let statusPass = 0;
+      let arrPass = 0;
+      let arrTotal = 0;
+      let srpPass = 0;
+      let srpTotal = 0;
+      let tsPass = 0;
+      let multiTsPass = 0;
       let strictPass = 0;
       let corePass = 0;
       sessions.forEach(s => {
@@ -1242,11 +1266,41 @@
           const a_ok = t.anaphora_ok !== false;
           const soc_ok = t.socratic_ok;
           const ts_ok = t.ts_ok;
+          const multi_ok = t.multi_ts_ok ?? t.ts_ok;
           const b_ok = t.budget_ok;
+          if (i_ok) intentPass++;
+          if (s_ok) statusPass++;
+          if (t.anaphora_required) {
+            arrTotal++;
+            if (t.anaphora_ok) arrPass++;
+          }
+          if (t.expected_socratic_refusal) {
+            srpTotal++;
+            if (t.socratic_ok) srpPass++;
+          }
+          if (ts_ok) tsPass++;
+          if (multi_ok) multiTsPass++;
           if (i_ok && s_ok && a_ok && soc_ok && b_ok) corePass++;
           if (i_ok && s_ok && a_ok && soc_ok && ts_ok && b_ok) strictPass++;
         });
       });
+
+      const elIntentDetail = document.getElementById('kpi-intent-detail');
+      if (elIntentDetail) elIntentDetail.textContent = `${intentPass} / ${totalTurns} turns pass`;
+      const elStatusDetail = document.getElementById('kpi-status-detail');
+      if (elStatusDetail) elStatusDetail.textContent = `${statusPass} / ${totalTurns} turns pass`;
+      const elArrDetail = document.getElementById('kpi-arr-detail');
+      if (elArrDetail) elArrDetail.innerHTML = `Toàn bộ: <strong>${arrPass} / ${arrTotal}</strong> (${summary.anaphora_resolution_rate_arr ?? 0}%) &bull; Mục tiêu &ge; 80%`;
+      const elSrpDetail = document.getElementById('kpi-srp-detail');
+      if (elSrpDetail) elSrpDetail.textContent = `${srpPass}/${srpTotal} turns từ chối giải bài hộ`;
+      const elBudgetDetail = document.getElementById('kpi-budget-detail');
+      if (elBudgetDetail) {
+        const maxObs = Number(summary.max_history_chars_observed ?? 0).toLocaleString();
+        const limitChars = Number(summary.context_budget_limit_chars ?? 2400).toLocaleString();
+        elBudgetDetail.innerHTML = `Max: <strong>${maxObs}</strong> / ${limitChars} chars`;
+      }
+      const elWhrDetail = document.getElementById('kpi-whr-detail');
+      if (elWhrDetail) elWhrDetail.innerHTML = `${multiTsPass}/${totalTurns} đa mốc &bull; Strict &plusmn;30s: ${summary.whitelist_timestamp_hit_rate_whr ?? 0}%`;
       document.getElementById('strip-turns-count').textContent = totalTurns;
       document.getElementById('strip-strict-pass').textContent = `${strictPass} / ${totalTurns} (${(strictPass/totalTurns*100).toFixed(2)}%)`;
       document.getElementById('strip-core-pass').textContent = `${corePass} / ${totalTurns} (${(corePass/totalTurns*100).toFixed(2)}%)`;

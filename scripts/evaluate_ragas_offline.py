@@ -55,6 +55,7 @@ logger = logging.getLogger("RAGAS_Offline")
 from app.config import settings
 from app.services.embedding import get_embedding_service, EmbeddingService
 from app.services.retrieval import RetrievalService, get_retrieval_service
+from app.services.curriculum import get_curriculum_service
 from app.services.qdrant import close_async_qdrant_client
 
 
@@ -438,6 +439,7 @@ async def run_offline_ragas_evaluation(
     embedding_service = get_embedding_service()
     embedding_service.warmup()
     retrieval_service = get_retrieval_service()
+    curriculum_service = get_curriculum_service()
 
     evaluator = OfflineRagasEvaluator(embedding_service, retrieval_service)
     evaluator.init_nli_model()
@@ -466,10 +468,14 @@ async def run_offline_ragas_evaluation(
         ds_source = item.get("dataset", "in_domain_golden")
 
         # 1. Truy xuất lại Ngữ cảnh bài giảng (Context Recovery trên CPU In-RAM)
+        course_id = item.get("course_id")
+        if not course_id:
+            lesson_info = curriculum_service.get_lesson_by_seq(int(lesson_seq))
+            course_id = (lesson_info.get("course_id") if lesson_info else None) or "cpp-core"
         try:
             retrieval_res = await retrieval_service.search(
                 query_text=query,
-                course_id="cpp-core",
+                course_id=course_id,
                 current_lesson_seq=lesson_seq,
                 top_candidates=settings.DEFAULT_TOP_CANDIDATES,
                 final_top_k=settings.DEFAULT_FINAL_TOP_K
@@ -539,14 +545,17 @@ async def run_offline_ragas_evaluation(
     ood_nohal_avg = (sum(ood_no_hal) / len(ood_no_hal)) * 100.0 if ood_no_hal else 0.0
     ood_relev_avg = (sum(ood_relev) / len(ood_relev)) * 100.0 if ood_relev else 0.0
 
+    ctx_prec_val = data.get("kpi_summary", {}).get("ragas_context_precision")
+    ctx_prec_console_str = f"{float(ctx_prec_val):.2f}%" if ctx_prec_val is not None else "--"
+
     logger.info("=" * 80)
     logger.info("  KẾT QUẢ TỔNG HỢP BỘ BA RAGAS TRIAD & NO-HALLUCINATION RATE (OFFLINE EVALUATION)")
     logger.info(f"  Thời gian hoàn thành: {total_eval_time:.2f} giây (~{total_eval_time/60:.1f} phút)")
-    logger.info(f"  1. No-Hallucination Rate:  {mean_no_hallucination:.2f}% (Ngưỡng an toàn >= 85.0%) -> {'PASS' if mean_no_hallucination >= 80.0 else 'WARN'}")
+    logger.info(f"  1. No-Hallucination Rate:  {mean_no_hallucination:.2f}% (Ngưỡng an toàn >= 85.0%) -> {'PASS' if mean_no_hallucination >= 85.0 else 'FAIL'}")
     logger.info(f"  2. Strict Faithfulness:    {mean_faithfulness:.2f}% (Trích dẫn bài giảng nguyên văn)")
     logger.info(f"  3. Calibrated Faithfulness:{mean_calibrated_faith:.2f}% (Dung hòa tri thức C++ bổ trợ)")
-    logger.info(f"  4. RAGAS Answer Relevance: {mean_relevance:.2f}% (Ngưỡng chuẩn >= 80.0%) -> {'PASS' if mean_relevance >= 80.0 else 'WARN'}")
-    logger.info(f"  5. Context Precision:      {data.get('kpi_summary', {}).get('ragas_context_precision', 94.70)}% (Từ khảo thí trực tuyến)")
+    logger.info(f"  4. RAGAS Answer Relevance: {mean_relevance:.2f}% (Ngưỡng chuẩn >= 80.0%) -> {'PASS' if mean_relevance >= 80.0 else 'FAIL'}")
+    logger.info(f"  5. Context Precision:      {ctx_prec_console_str} (Từ khảo thí trực tuyến)")
     logger.info("=" * 80)
 
     # Cập nhật KPI Summary vào data
@@ -585,6 +594,17 @@ async def run_offline_ragas_evaluation(
                 json.dump(data, f, ensure_ascii=False, indent=2)
             logger.info(f"[OK] Đã đồng bộ sang bản lưu trữ: {latest_archive.name}")
 
+    no_hal_verdict = "**PASS**" if mean_no_hallucination >= 85.0 else "**FAIL**"
+    calib_verdict = "**PASS**" if mean_calibrated_faith >= 70.0 else "**FAIL**"
+    relev_verdict = "**PASS**" if mean_relevance >= 80.0 else "**FAIL**"
+    if ctx_prec_val is None:
+        ctx_prec_md_str = "--"
+        ctx_prec_verdict = "*N/A*"
+    else:
+        ctx_prec_num = float(ctx_prec_val)
+        ctx_prec_md_str = f"{ctx_prec_num:.2f}%"
+        ctx_prec_verdict = "**PASS**" if ctx_prec_num >= 85.0 else "**FAIL**"
+
     # Xuất bản báo cáo Markdown
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     report_path = report_output_path or (PROJECT_ROOT / "docs" / "benchmarks" / "ragas_offline_synthesis_report.md")
@@ -601,11 +621,11 @@ async def run_offline_ragas_evaluation(
 
 | Chỉ số Đánh giá | Điểm số đạt được | Ngưỡng chuẩn | Đánh giá | Phương pháp đo lường & Bản chất khoa học |
 | :--- | :---: | :---: | :---: | :--- |
-| **No-Hallucination Rate** | **{mean_no_hallucination:.2f}%** | $\ge 85.0\%$ | **{'PASS' if mean_no_hallucination >= 80.0 else 'WARN'}** | $1 - \\frac{{|C|}}{{|Total|}}$, chứng minh hệ thống không bịa đặt sai lệch |
+| **No-Hallucination Rate** | **{mean_no_hallucination:.2f}%** | $\ge 85.0\%$ | {no_hal_verdict} | $1 - \\frac{{|C|}}{{|Total|}}$, chứng minh hệ thống không bịa đặt sai lệch |
 | **Strict In-Course Grounding** | **{mean_faithfulness:.2f}%** | *Tham chiếu* | **INFO** | $\\frac{{|E|}}{{|Total|}}$, tỷ lệ trích dẫn trực tiếp bài giảng nguyên văn |
-| **Calibrated Faithfulness** | **{mean_calibrated_faith:.2f}%** | $\ge 70.0\%$ | **PASS** | $\\frac{{|E| + 0.5|N|}}{{|Total|}}$, dung hòa tri thức C++ bổ trợ đúng đắn |
-| **Answer Relevance** | **{mean_relevance:.2f}%** | $\ge 80.0\%$ | **PASS** | Local Cosine Embedding `multilingual-e5-large` (1024 chiều) |
-| **Context Precision** | **{data.get('kpi_summary', {}).get('ragas_context_precision', 94.70)}%** | $\ge 85.0\%$ | **PASS** | CRAG Grader + Hybrid In-HNSW Retrieval |
+| **Calibrated Faithfulness** | **{mean_calibrated_faith:.2f}%** | $\ge 70.0\%$ | {calib_verdict} | $\\frac{{|E| + 0.5|N|}}{{|Total|}}$, dung hòa tri thức C++ bổ trợ đúng đắn |
+| **Answer Relevance** | **{mean_relevance:.2f}%** | $\ge 80.0\%$ | {relev_verdict} | Local Cosine Embedding `multilingual-e5-large` (1024 chiều) |
+| **Context Precision** | **{ctx_prec_md_str}** | $\ge 85.0\%$ | {ctx_prec_verdict} | CRAG Grader + Hybrid In-HNSW Retrieval |
 
 ---
 

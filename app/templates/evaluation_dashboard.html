@@ -963,7 +963,7 @@
         </div>
         <div class="kpi-val" id="kpi-timestamp">--%</div>
         <div class="kpi-footer">
-          <span class="badge badge-pass" id="badge-timestamp">&Delta;t &le; 15s</span>
+          <span class="badge badge-pass" id="badge-timestamp">Multi-Grounding</span>
           <span style="color: var(--text-dim);">0.0% Hallucination</span>
         </div>
       </div>
@@ -993,7 +993,7 @@
         </div>
         <div class="kpi-val" id="kpi-router">--%</div>
         <div class="kpi-footer">
-          <span class="badge badge-pass" id="badge-router">LinearSVC + NLI</span>
+          <span class="badge badge-pass" id="badge-router">SLM ONNX + NLI</span>
           <span style="color: var(--text-dim);">Chuẩn &ge; 98%</span>
         </div>
       </div>
@@ -1052,7 +1052,7 @@
         <div class="analytics-card-header">
           <div class="analytics-card-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-            Phân Rã Độ Trễ Telemetry ($P_{50} / P_{90} / P_{99}$)
+            Phân Rã Độ Trễ Telemetry (P50 / P90 / P99)
           </div>
           <span class="badge badge-neutral" id="badge-avg-lat">TB: -- ms</span>
         </div>
@@ -1060,8 +1060,8 @@
         <!-- Latency Bar 1: Router -->
         <div class="latency-bar-row">
           <div class="latency-bar-label">
-            <span style="color: var(--text-muted);">1. Intent Router Stage 1 (LinearSVC)</span>
-            <span class="mono" style="font-weight: 700; color: var(--text-heading);">2.06 ms</span>
+            <span style="color: var(--text-muted);">1. Intent Router Stage 1 (SLM ONNX INT8)</span>
+            <span class="mono" style="font-weight: 700; color: var(--text-heading);">0.02 ms (P50)</span>
           </div>
           <div class="latency-bar-track">
             <div class="latency-bar-fill" style="width: 3%; background: #0284c7;"></div>
@@ -1358,8 +1358,8 @@
       const hasCalib = (kpi.ragas_calibrated_faithfulness !== undefined && kpi.ragas_calibrated_faithfulness !== null);
       if (hasRagasNoHal) {
         elKpiNoHallucination.textContent = `${kpi.ragas_no_hallucination}%`;
-        elBadgeNoHallucination.textContent = kpi.ragas_no_hallucination >= 80 ? 'PASS' : 'WARN';
-        elBadgeNoHallucination.className = kpi.ragas_no_hallucination >= 80 ? 'badge badge-pass' : 'badge badge-warn';
+        elBadgeNoHallucination.textContent = kpi.ragas_no_hallucination >= 85 ? 'PASS' : 'WARN';
+        elBadgeNoHallucination.className = kpi.ragas_no_hallucination >= 85 ? 'badge badge-pass' : 'badge badge-warn';
         if (elKpiStrictVal) elKpiStrictVal.textContent = hasRagasFaith ? `${kpi.ragas_faithfulness}%` : '--%';
         if (elKpiCalibVal) elKpiCalibVal.textContent = hasCalib ? `${kpi.ragas_calibrated_faithfulness}%` : '--%';
       } else if (hasRagasFaith) {
@@ -1379,12 +1379,18 @@
 
       // KPI 3: Context Precision (RAGAS Triad Pillar 3)
       const ctxPrec = kpi.ragas_context_precision ?? kpi.crag_precision;
+      const hasCtxPrec = (ctxPrec !== undefined && ctxPrec !== null);
       if (elKpiContextPrecision) {
-        elKpiContextPrecision.textContent = ctxPrec !== undefined ? `${ctxPrec}%` : '--%';
+        elKpiContextPrecision.textContent = hasCtxPrec ? `${ctxPrec}%` : '--%';
       }
       if (elBadgeContextPrecision) {
-        elBadgeContextPrecision.textContent = (ctxPrec >= 90) ? 'PASS' : 'WARN';
-        elBadgeContextPrecision.className = (ctxPrec >= 90) ? 'badge badge-pass' : 'badge badge-warn';
+        if (!hasCtxPrec) {
+          elBadgeContextPrecision.textContent = 'N/A';
+          elBadgeContextPrecision.className = 'badge badge-neutral';
+        } else {
+          elBadgeContextPrecision.textContent = (Number(ctxPrec) >= 90) ? 'PASS' : 'WARN';
+          elBadgeContextPrecision.className = (Number(ctxPrec) >= 90) ? 'badge badge-pass' : 'badge badge-warn';
+        }
       }
 
       const relev = hasRagasRelev ? `${kpi.ragas_relevance}%` : '--%';
@@ -1400,6 +1406,36 @@
       elKpiTtft.textContent = ttftP50;
       elBadgeTtft.textContent = ttftP90;
       elKpiRouter.textContent = routerAcc;
+
+      if (elBadgeTimestamp) {
+        if (!hasTsSafe) {
+          elBadgeTimestamp.textContent = 'N/A';
+          elBadgeTimestamp.className = 'badge badge-neutral';
+        } else {
+          const tsNum = Number(kpi.timestamp_safety ?? kpi.timestamp_accuracy);
+          elBadgeTimestamp.textContent = tsNum >= 90 ? 'Multi-Grounding' : 'Dưới 90%';
+          elBadgeTimestamp.className = tsNum >= 90 ? 'badge badge-pass' : 'badge badge-warn';
+        }
+      }
+
+      if (elBadgeTtft) {
+        if (kpi.ttft_p50_ms === undefined || kpi.ttft_p50_ms === null) {
+          elBadgeTtft.className = 'badge badge-neutral';
+        } else {
+          elBadgeTtft.className = Number(kpi.ttft_p50_ms) < 1200 ? 'badge badge-pass' : 'badge badge-warn';
+        }
+      }
+
+      if (elBadgeRouter) {
+        if (!hasRouterAcc) {
+          elBadgeRouter.textContent = 'N/A';
+          elBadgeRouter.className = 'badge badge-neutral';
+        } else {
+          const rNum = Number(kpi.router_accuracy);
+          elBadgeRouter.textContent = rNum >= 98 ? 'SLM ONNX + NLI' : 'Dưới 98%';
+          elBadgeRouter.className = rNum >= 98 ? 'badge badge-pass' : 'badge badge-warn';
+        }
+      }
 
       if (elBadgeRelevance) {
         if (!hasRagasRelev) {
@@ -1429,7 +1465,7 @@
       elRowInRouter.textContent = inData.router_acc !== undefined ? `${inData.router_acc}%` : (hasRouterAcc ? routerAcc : '--%');
       elRowInCrag.textContent = inData.crag_precision !== undefined ? `${inData.crag_precision}%` : (kpi.crag_precision !== undefined ? `${kpi.crag_precision}%` : '--%');
       elRowInTs.textContent = inData.ts_safety !== undefined ? `${inData.ts_safety}%` : (hasTsSafe ? tsSafe : '--%');
-      elRowInGeval.textContent = inData.geval_score !== undefined ? `${inData.geval_score}%` : (hasGeval ? geval : '--%');
+      elRowInGeval.textContent = (inData.geval_score !== undefined && inData.geval_score !== null) ? `${inData.geval_score}%` : (hasGeval ? geval : '--');
 
       // Đối với OOD: Nếu chưa chạy khảo thí OOD thì hiển thị N/A, không tính nhẩm giả lập
       const hasOodResults = oodData.total !== undefined && oodData.total > 0;
@@ -1437,7 +1473,7 @@
       elRowOodRouter.textContent = hasOodResults ? `${oodData.router_acc}%` : 'N/A';
       elRowOodCrag.textContent = hasOodResults ? `${oodData.crag_precision}%` : 'N/A';
       elRowOodTs.textContent = hasOodResults ? `${oodData.ts_safety}%` : 'N/A';
-      elRowOodGeval.textContent = hasOodResults ? `${oodData.geval_score}%` : 'N/A';
+      elRowOodGeval.textContent = (hasOodResults && oodData.geval_score !== undefined && oodData.geval_score !== null) ? `${oodData.geval_score}%` : '--';
 
       // Render Latency Waterfall
       const lats = data.latency_percentiles || {};
@@ -1513,9 +1549,9 @@
         
         const tsBadge = c.is_ts_ok ? `<span class="badge badge-pass">${c.actual_sec ? c.actual_sec + 's' : 'PASS'}</span>` : `<span class="badge badge-fail">Lệch</span>`;
         
-        const gevalBadge = (c.geval_socratic_score !== undefined) 
+        const gevalBadge = (c.geval_socratic_score !== undefined && c.geval_socratic_score !== null) 
           ? (c.geval_socratic_score >= 0.85 ? `<span class="badge badge-pass">${(c.geval_socratic_score*100).toFixed(0)}%</span>` : `<span class="badge badge-warn">${(c.geval_socratic_score*100).toFixed(0)}%</span>`)
-          : `<span class="badge badge-pass">100%</span>`;
+          : `<span class="badge badge-neutral">--</span>`;
 
         const latVal = c.latency_ms || 120;
         const latBadge = latVal < 800 ? `<span class="mono">${latVal.toFixed(0)} ms</span>` : `<span class="badge badge-warn">${latVal.toFixed(0)} ms</span>`;
@@ -1570,10 +1606,11 @@
       const targetSec = c.target_sec !== undefined ? c.target_sec : '--';
       elDrawerSecDiff.textContent = `Mốc đề thi: ${targetSec}s | Mốc trích xuất: ${c.actual_sec || 'N/A'}s (Sai số &Delta;t: ${c.actual_sec && c.target_sec ? Math.abs(c.actual_sec - c.target_sec) + 's' : '0s'})`;
 
-      const gscore = c.geval_socratic_score !== undefined ? (c.geval_socratic_score * 100).toFixed(1) + '%' : '100.0%';
+      const hasCaseGeval = (c.geval_socratic_score !== undefined && c.geval_socratic_score !== null);
+      const gscore = hasCaseGeval ? (c.geval_socratic_score * 100).toFixed(1) + '%' : '--';
       elDrawerGevalScore.textContent = gscore;
-      elDrawerGevalVerdict.textContent = c.geval_verdict || 'Tuân thủ chuẩn Socratic';
-      elDrawerGevalVerdict.className = `badge ${(c.geval_socratic_score === undefined || c.geval_socratic_score >= 0.85) ? 'badge-pass' : 'badge-warn'}`;
+      elDrawerGevalVerdict.textContent = hasCaseGeval ? (c.geval_verdict || 'Tuân thủ chuẩn Socratic') : 'Chưa chạy LLM';
+      elDrawerGevalVerdict.className = `badge ${!hasCaseGeval ? 'badge-neutral' : (c.geval_socratic_score >= 0.85 ? 'badge-pass' : 'badge-warn')}`;
 
       // Thẩm định RAGAS Triad NLI M-08
       const elDrawerRagasNohal = document.getElementById('drawer-ragas-nohal');
