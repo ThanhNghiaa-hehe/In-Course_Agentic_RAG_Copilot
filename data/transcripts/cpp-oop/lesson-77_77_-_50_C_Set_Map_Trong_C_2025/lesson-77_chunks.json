@@ -77,7 +77,7 @@
     "end_sec": 473,
     "start_label": "06:51",
     "end_label": "07:53",
-    "raw_text": "setting, code, gnares, language standard, c documents truyền em, dùng c documents, D&L, 7, 8, 9, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 9, 5, 10 không được dùng dựng gọn 11 à? Thế thì dùng rankjb4, dùng iterator xem có được không? Nó có 1 cách nữa để duyệt qua set là bạn em có thể dùng iterator, iterator. Thì cái thằng set của mình nó cũng có iterator thôi, ví dụ như bây giờ cái set của bạn em là 1, 2, 3, 5. Đúng nha, đây. Thì các bạn khai báo là for set<int>::iterator,"
+    "raw_text": "setting, code, gnares, language standard, C++11 không được dùng dựng gọn C++11 à? Thế thì dùng iterator xem có được không? Nó có một cách nữa để duyệt qua set là bạn em có thể dùng iterator. Thì cái thằng set của mình nó cũng có iterator thôi, ví dụ như bây giờ cái set của bạn em là 1, 2, 3, 5. Đúng nha, đây. Thì các bạn khai báo là for(set<int>::iterator"
   },
   {
     "chunk_id": "chunk_453_514",
@@ -357,7 +357,7 @@
     "end_sec": 2123,
     "start_label": "34:21",
     "end_label": "35:23",
-    "raw_text": "Cây bên phải này cũng thế. Cây con này này cũng phải thoả mạn tính chất đấy, là thằng gốc nó sẽ nhỏ hơn thằng bên trái và nhỏ hơn thằng bên phải, ví dụ như ở đây, nhưng mà nó phải lớn hơn thằng 6 nha, đây anh cho là 9, đây cho là 7, và đây cho là 10, ok, thế đây là 1 cây nhị phân tìm kiếm, 1 cấu trúc dữ liệu mà người ta sử dụng để xây nên dựng nên thằng xét, thế thì khi mà các bạn tìm kiếm 1 cái giá trị nào đó ấy, ví dụ như các bạn phi 1 cái giá trị là số 6, 8, it will start from the corner it will compare the value that you have with the corner if it is closer to the corner, it will stop and find but if it is smaller than the corner, it will only need to find the left half right? because the left half is smaller and if the corner is smaller than the value that you find, it will only find the right half so it will only need to go left or right"
+    "raw_text": "Cây bên phải này cũng thế. Cây con này này cũng phải thoả mạn tính chất đấy, là thằng gốc nó sẽ nhỏ hơn thằng bên trái và nhỏ hơn thằng bên phải, ví dụ như ở đây, nhưng mà nó phải lớn hơn thằng 6 nha, đây anh cho là 9, đây cho là 7, và đây cho là 10, ok, thế đây là 1 cây nhị phân tìm kiếm, 1 cấu trúc dữ liệu mà người ta sử dụng để xây dựng nên thằng set, thế thì khi mà các bạn tìm kiếm 1 cái giá trị nào đó ấy, ví dụ như các bạn tìm 1 cái giá trị là số 8, nó sẽ bắt đầu từ gốc, nó so sánh giá trị cần tìm với gốc, nếu mà nhỏ hơn gốc thì chỉ cần tìm ở nửa bên trái thôi, còn lớn hơn gốc thì chỉ cần tìm ở nửa bên phải, nhờ đó mà thuật toán tìm kiếm trong set chỉ mất độ phức tạp O(log n)"
   },
   {
     "chunk_id": "chunk_2106_2168",
@@ -365,7 +365,7 @@
     "end_sec": 2168,
     "start_label": "35:06",
     "end_label": "36:08",
-    "raw_text": "but if it is smaller than the corner, it will only need to find the left half right? because the left half is smaller and if the corner is smaller than the value that you find, it will only find the right half so it will only need to go left or right cái cây của các bạn, cái độ cao của cái cây nhị phân này này nó sẽ tương ứng với lớp độ cao của nó tương ứng với lớp 2 lớp 2 của nở, với nở là cái số lượng nốt ở trên cây này này nên là cùng lắm cái thuật toán tìm kiếm phi, cái hàng phi trong cái xét này này nó chỉ mất độ phức tạp vào lớp thôi ví dụ bây giờ bạn tìm thằng 8 đúng không? 8 lớn hơn 6 thì bạn em phải nhảy sang bên phải của nó để tìm thằng mình lại so sánh với 9 đấy 9 lớn hơn 8 đúng không? Mình lại phải nháy sang bên trái mình tìm Đấy đến thằng bẫy này nhỏ hơn 8 đúng không? Thì mình phải tìm ở bên phải thằng bẫy nhưng mà thằng bẫy nó không còn thì mình kết luận là không tìm thấy Thấy đấy, lý do vì sao cái ham file nó có độ phức tài vào lóc Đúng rồi, nó giống như thật tấn tìm kiếm nhị phân đấy Nhưng mà nó không phải là thật tấn tìm kiếm nhị phân đâu nha"
+    "raw_text": "vì nhỏ hơn gốc thì chỉ cần tìm ở nửa bên trái, còn lớn hơn gốc thì chỉ cần tìm ở nửa bên phải, nhờ đó mà chiều cao của cây nhị phân này tương ứng với O(log n), với n là số lượng nút trên cây này, nên là cùng lắm thuật toán tìm kiếm hàm find trong set này nó chỉ mất độ phức tạp là O(log n) thôi. Ví dụ bây giờ bạn tìm thằng 8 đúng không? 8 lớn hơn 6 thì bạn phải nhảy sang bên phải của nó để tìm, mình lại so sánh với 9, 9 lớn hơn 8 đúng không? Mình lại phải nhảy sang bên trái mình tìm, đến thằng 7 nhỏ hơn 8 đúng không? Thì mình phải tìm ở bên phải thằng 7, nhưng mà thằng 7 nó không còn thì mình kết luận là không tìm thấy. Đấy, lý do vì sao cái hàm find nó có độ phức tạp là O(log n). Đúng rồi, nó giống như thuật toán tìm kiếm nhị phân đấy, nhưng mà nó không phải là thuật toán tìm kiếm nhị phân đâu nha. Nhiều bạn cứ tưởng là nó là thuật toán tìm kiếm nhị phân, unordered_set hay set nó dùng cấu trúc dữ liệu khác, hàm find mất O(log n) thôi. Ok, đây là hàm rất tối ưu nhé, lưu tâm lại cho mình hàm find thế. Các bạn làm cái bài này để áp dụng hàm find đi, bài số 4, bài số 4 là nó cho các bạn 2 cái mảng a và b gồm n và m phần tử, xong nó yêu cầu các bạn kiểm tra xem mỗi phần tử trong mảng a có xuất hiện trong mảng b hay không"
   },
   {
     "chunk_id": "chunk_2151_2212",

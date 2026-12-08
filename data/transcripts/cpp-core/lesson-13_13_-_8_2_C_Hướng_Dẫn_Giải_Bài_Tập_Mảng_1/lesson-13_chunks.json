@@ -101,7 +101,7 @@
     "end_sec": 645,
     "start_label": "09:45",
     "end_label": "10:45",
-    "raw_text": "OK, cái ước chung lớn nhất của tất cả các phần tử trong mảng này thì nó đảm bảo được là gì nhỉ? Đấy là tất cả các phần tử trong mảng này đều chia hết cho cái thằng đó, mình tạm gọi nó là thằng A Khi mà tất cả các phần tử trong mảng này đã chia hết cho cái ước chung lớn nhất của mảng là A rồi, thì tất cả những cái ước của A nó sẽ là ước của tất cả những cái này Ví dụ trong trường hợp này bạn tìm ước chung lớn nhất của cái dãy này nó là 8 Thì khi đó, tất cả những cái ước của 8 nó sẽ là đáp án của thằng Ích Đúng rồi, nó chính là 2, 4 và 8 đấy Ngoại trừ thằng 1 mà Vậy thì bài này thực chất là mình sẽ đi tìm ước chung lớn nhất của các phần tử trong mảng nhá Cái GCD của mình lại xóa mất x, b, 0, e, g, cd, b, app, etc Ok, mình sẽ thay đổi cái map nờ đây, nó sẽ thành 16 và mình sẽ dùng luôn cái mảng a, có map nờ phần tử ở đây nhé dùng luôn cái biến nờ ở đây cho nó tiện này"
+    "raw_text": "Thì khi đó, tất cả những ước của 8 nó sẽ là đáp án của bài toán. Đúng rồi, nó chính là 2, 4 và 8 đấy, ngoại trừ thằng 1 ra. Vậy thì bài này thực chất là mình sẽ đi tìm ước chung lớn nhất của các phần tử trong mảng nhé. Cái GCD của mình ấy. Ok, mình sẽ thay đổi cái biến n ở đây, nó sẽ thành 16 và mình sẽ dùng luôn cái mảng a, có n phần tử ở đây nhé, dùng luôn cái biến n ở đây cho nó tiện này."
   },
   {
     "chunk_id": "chunk_623_685",
@@ -277,7 +277,7 @@
     "end_sec": 1571,
     "start_label": "25:08",
     "end_label": "26:11",
-    "raw_text": "sau cuối cùng thì bạn XOR với chỉ duy nhất cái 1 thằng có tận xuất xuất hiện là lẽ thì thằng đấy nó sẽ là cái kết quả cuối cùng của phép XOR tất cả các phần tử trong mảng của mình Ok, anh nào chưa biết XOR thì có thể xem qua cái toán từ bit trước nhá Vậy thì ở đây ạ, các bạn chỉ cần cho vào mảng thôi, sau đó thì Các bạn khởi tạo cho mình một cái biến đáp án, ok, nó bằng 0? Sau đó bạn duyệt cho mình từ cái phần tử thứ nhất cho đi for (int i = 1; i < n; ++i) sau bạn cho là gì? Mảng sẽ cho A[i] XOR như thế nào nhỉ? Ờ, như thế này đúng nhỉ? XOR với thằng này đúng nhỉ? bằng ai, x, r, vl, z, cho mình cái biến ans ok, thì đó nó sẽ so tất cả các phần tử ở trong mảng của mình với nhau và cái biến ans nó chính là cái số mà có phần sốt xuất hiện cuối cùng xuất hiện lẻ chứ, ok"
+    "raw_text": "Các bạn khởi tạo cho mình một cái biến đáp án, ok, nó bằng 0? Sau đó bạn duyệt cho mình từ cái phần tử thứ nhất cho đi for (int i = 0; i < n; ++i) sau bạn cho là gì? Mảng sẽ cho `ans ^= a[i]`. Ok, thì đó nó sẽ XOR tất cả các phần tử ở trong mảng của mình với nhau và cái biến `ans` nó chính là cái số mà có tần suất xuất hiện lẻ chứ, ok."
   },
   {
     "chunk_id": "chunk_1554_1617",
@@ -285,7 +285,7 @@
     "end_sec": 1617,
     "start_label": "25:54",
     "end_label": "26:57",
-    "raw_text": "bằng ai, x, r, vl, z, cho mình cái biến ans ở x ok, thì đó nó sẽ so tất cả các phần tử ở trong mảng của mình với nhau và cái biến ans ở x nó chính là cái số mà có phần sốt xuất hiện cuối cùng xuất hiện lẻ chứ, ok dụ trong truyền hợp này mình sẽ nhập 2 cái test case này 2, 2 này, 7 này, 1, 2, 3, 2, 3, 1, 3 thì cái thằng mà có sớm lần xuất hiện lẻ nó chính là 3 đúng không? Con test case thứ 2 là 1, 1, 1, 3, 3, 2, thì nó là int là số 2 Trong trường hợp mà cái thằng này nó xuất hiện nhiều hơn 1 lần, ví dụ thằng 3 xuất hiện 3 lần như thế này Thì bạn thấy là khi mà bạn XOR 2 thằng này với nhau nó cũng là không Bạn XOR 2 thằng này vào là không, sau đó bạn lấy 3, XOR với 1, XOR với 1 thì thì có quý đồng 3 à xin lỗi, 3 XOR với 0, XOR với 0 thì nó có là 3 Đấy chính là cách mà tìm nhanh được một số lần xuất hiện lẻ duy nhất ở trong mảng"
+    "raw_text": "Ví dụ trong trường hợp này mình sẽ nhập 2 cái test case này: 2, 7, 1, 2, 3, 2, 3, 1, 3 thì cái thằng mà có số lần xuất hiện lẻ nó chính là 3 đúng không? Còn test case thứ 2 là 1, 1, 1, 3, 3, 2, thì nó là số 2. Trong trường hợp mà cái thằng này nó xuất hiện nhiều hơn 1 lần, ví dụ thằng 3 xuất hiện 3 lần như thế này. Thì bạn thấy là khi mà bạn XOR 2 thằng này với nhau nó cũng là 0. Bạn XOR 2 thằng này vào là 0, sau đó bạn lấy 3 XOR với 0, XOR với 0 thì nó có là 3. Đấy chính là cách mà tìm nhanh được một số xuất hiện lẻ duy nhất ở trong mảng. Còn tất cả các phần tử còn lại thì nó sẽ xuất hiện chẵn lần nên có thể sử dụng phép XOR. Sang bài số 15 là bài loại bỏ mảng. Như bạn biết Nam là một người rất yêu mèo, bởi vậy trong nhà anh ấy nuôi rất nhiều mèo với những màu sắc khác nhau. Và một ngày đẹp trời nọ, Nam tập hợp n con mèo thành một hàng ngang và cảm thấy ngứa mắt vì màu sắc của chúng khác nhau, bởi vậy anh ta muốn loại bỏ một số ít nhất những con mèo ra khỏi hàng để những con mèo còn lại có màu giống nhau. Ở mỗi bước loại bỏ, Nam sẽ yêu cầu con mèo ở ngoài cùng bên trái hoặc ngoài cùng bên phải rời khỏi hàng ngang và yêu cầu hãy giúp Nam tính xem anh ta sẽ phải loại bỏ bao nhiêu con mèo khỏi hàng. Input thì dòng đầu tiên sẽ là số lượng phần tử của mảng 1 cho tới 10 mũ 5, dòng thứ 2 là các phần tử trong mảng từ 0 cho tới 10 mũ 9."
   },
   {
     "chunk_id": "chunk_1602_1663",
@@ -477,7 +477,7 @@
     "end_sec": 2711,
     "start_label": "44:07",
     "end_label": "45:11",
-    "raw_text": "Kway đã đến, Co pour in, wrekay i bằng 1 Chỉ 1, đi vòng đóngGHind, Lightning 505, int, and Vitamin cout, inl, int, input, int, input"
+    "raw_text": "for(int i=1; i<n; i++) if(a[i] < a[i-1]) { ok = false; break; } if(ok) cout << \"Yes\"; else cout << \"No\";"
   },
   {
     "chunk_id": "chunk_2668_2737",

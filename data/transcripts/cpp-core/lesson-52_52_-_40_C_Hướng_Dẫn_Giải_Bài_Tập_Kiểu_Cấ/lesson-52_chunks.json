@@ -205,7 +205,7 @@
     "end_sec": 1196,
     "start_label": "18:50",
     "end_label": "19:56",
-    "raw_text": "for, int i bằng 0, i nhỏ hơn, nói, cộng cộng bạn kiểm tra là i.gpa mà lớn bằng 2,5 thì mình sẽ cho v.push_back(i). Vậy thì sau cái vòng for này là bạn đã có tất cả các sinh viên mà có điểm gpa lớn bằng 2,5 đúng không? Bây giờ bạn chỉ cần sắp xếp các sinh viên trong cái vector v kìa kìa theo thứ tự điểm, xin lỗi theo thứ tự điểm tăng dần là được Ở đây các bạn có thể dùng biểu thức lambda được, hoặc là sử dụng một comparator ở đây nha C++, 1, sinhVnA , sinhVnB, yank, list-in, var, ok, rồi sau đó bạn sort cho mình v, begin và v, end đúng không? sau đó thì mình truyền cái comparator 1 và bây giờ bạn chỉ cần duyệt qua các cái sinh viên thôi ok o sinh viên x hay v thì bạn chỉ cần cho x,in nó được để nó in ra cái thông tin đấy bây giờ mình sẽ viết thêm 1 câu dẫn nơi trước nè đời chính này danh sách sinh viên có điểm gpa lớn 2.5"
+    "raw_text": "for (int i = 0; i < n; i++) bạn kiểm tra là a[i].gpa mà lớn hơn hoặc bằng 2.5 thì mình sẽ cho v.push_back(a[i]). Vậy thì sau cái vòng for này là bạn đã có tất cả các sinh viên mà có điểm gpa lớn hơn hoặc bằng 2.5 đúng không? Bây giờ bạn chỉ cần sắp xếp các sinh viên trong cái vector v kìa theo thứ tự điểm tăng dần là được. Ở đây các bạn có thể dùng biểu thức lambda được, hoặc là sử dụng một comparator ở trong C++, bool cmp(SinhVien a, SinhVien b), rồi sau đó bạn sort cho mình v.begin() và v.end(), đúng không? Sau đó thì mình truyền cái comparator cmp vào và bây giờ bạn chỉ cần duyệt qua các cái sinh viên thôi, ok, for (SinhVien x : v) thì bạn chỉ cần cho x.in() được để nó in ra cái thông tin đấy. Bây giờ mình sẽ viết thêm một câu dẫn ở trước nè, ở trong hàm main: danh sách sinh viên có điểm gpa lớn hơn hoặc bằng 2.5."
   },
   {
     "chunk_id": "chunk_1181_1241",
@@ -301,7 +301,7 @@
     "end_sec": 1739,
     "start_label": "27:39",
     "end_label": "28:59",
-    "raw_text": "Còn nếu mà lựa chọn là 3 thì mình gọi cái ham gì nhỉ? Cái ham đấy là ham tìm kiếm mẻ đúng không? Rồi mình sẽ gọi cái ham tìm kiếm mẹ nhé tìm kiếm mẹ, tiến e vào nó và còn nếu mà lựa chọn là 4 ấy tức là liệt kê sinh viên có điểm gpe có nhất hình như nào là liệt kê gpe đúng không? rồi ok, còn nếu mà lựa chức năng thứ 5 thì là liệt kê gpe 2 đúng không? không có rồi, mình xe lại liệt kê gpe chết rồi, 2 kê ham này đây mình sẽ đặt cái thằng này là 2 nhé ok, rồi, còn nếu mà chức năng thứ 6 này, lựa chọn bằng 6 thì mình sẽ gọi cái hềm là hềm sắp xếp tên nữa còn nếu mà lựa chọn mà là không, thì tôi sẽ break cái menu để đi cho nó kết thúc rồi bây giờ mình thử tiếp cái chương trình này nhé return, rest, writekey gope2wasnotliclear, writekey, typezu, gope2, gope2, load"
+    "raw_text": "Còn nếu mà lựa chọn là 3 thì mình gọi cái hàm gì nhỉ? Cái hàm đấy là hàm tìm kiếm mã đúng không? Rồi mình sẽ gọi cái hàm tìm kiếm mã nhé, truyền `a` vào nó và n lớn. Còn nếu mà lựa chọn là 4 ấy tức là liệt kê sinh viên có điểm GPA cao nhất thì là liệt kê GPA đúng không? Rồi ok, còn nếu mà lựa chức năng thứ 5 thì là liệt kê GPA lớn hơn hoặc bằng 2.0 chẳng hạn, thì mình sẽ gọi hàm liệt kê GPA 2. Còn nếu mà chức năng thứ 6, lựa chọn bằng 6 thì mình sẽ gọi cái hàm là hàm sắp xếp tên nữa. Còn nếu mà lựa chọn mà là 0 thì tôi sẽ break cái menu để đi cho nó kết thúc. Rồi bây giờ mình thử biên dịch chương trình này nhé."
   },
   {
     "chunk_id": "chunk_1715_1780",
@@ -309,7 +309,7 @@
     "end_sec": 1780,
     "start_label": "28:35",
     "end_label": "29:40",
-    "raw_text": "return, rest, writekey gope2wasnotliclear, writekey, typezu, gope2, gope2, load Nò đến lúc nhật test case rồi đúng không? Bây giờ nói hiện thị cho mình cái menu như thế này, ví dụ mình nhập thông tin cho một ông nhé bây giờ mình sẽ nhập mã sinh viên đấy là 123. right now I'm going to enter the number of survivors, 123, 123 nhé 1-2-3 nha! ok 1-2-3, 1-2-3 tên là nguyễn ban nam nhé nhập lớp đấy là lớp 12c1 trại hại ngày sinh thì là 12 tháng 122002 trại hại ok. gpa thì là 3.17 vậy thì bây giờ trong danh sách sinh viên của các bạn đã có một ông rồi đúng không? mình nhập thêm một cái ông nữa nhé"
+    "raw_text": "Nào đến lúc nhật test case rồi đúng không? Bây giờ nó hiển thị cho mình cái menu như thế này, ví dụ mình nhập thông tin cho một ông nhé, bây giờ mình sẽ nhập mã sinh viên đấy là 123. 123 nhé, 1-2-3 nha! Ok 1-2-3, 1-2-3 tên là Nguyễn Văn Nam nhé, nhập lớp đấy là lớp 12C1, ngày sinh thì là 12 tháng 12 năm 2002. Ok, GPA thì là 3.17. Vậy thì bây giờ trong danh sách sinh viên của các bạn đã có một ông rồi đúng không? Mình nhập thêm một cái ông nữa nhé."
   },
   {
     "chunk_id": "chunk_1764_1828",

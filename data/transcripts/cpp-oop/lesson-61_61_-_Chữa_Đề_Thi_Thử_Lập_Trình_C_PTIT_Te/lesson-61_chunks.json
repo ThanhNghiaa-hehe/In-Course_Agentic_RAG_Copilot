@@ -237,7 +237,7 @@
     "end_sec": 1359,
     "start_label": "21:34",
     "end_label": "22:39",
-    "raw_text": "sau các bạn sẽ dập biến anrx thế thôi, ok cho ra 40 và ra nó ra 9 là cin, nr, nè cin, nr, 1, nr, ok F1, ai sẽ nói F0i, tức là hàng không, và cột i đây là hàng cộng 1 và cột i thì bằng trường 119, rồi rồi từ cột 2 ở đây F Easy, ồ, đúng rồi F Easy, bằng mắc của F Easy trường 1 int1, int1, int1, int1, int1, int1, sacrificing, f."
+    "raw_text": "sau đó các bạn sẽ in biến ans thế thôi, ok, cho ra 40 và ra nó ra 9 là cin, n, rồi cin, n, rồi, ok, F[0][i] sẽ là F[0][i], tức là hàng 0 và cột i, đây là hàng i cộng 1 và cột i thì bằng -1e9, rồi, rồi, từ cột 2 ở đây F[i][j], ồ, đúng rồi, F[i][j] bằng max của F[i-1][j]"
   },
   {
     "chunk_id": "chunk_1336_1400",
@@ -245,7 +245,7 @@
     "end_sec": 1400,
     "start_label": "22:16",
     "end_label": "23:20",
-    "raw_text": "ở đây F Easy, ồ, đúng rồi F Easy, bằng mắc của F Easy trường 1 int1, int1, int1, int1, int1, int1, sacrificing, f. nh JE F F 40 9, 6, 9, 7, 9, ok, tổng ra là 40 Bây giờ các bạn sẽ không bị tham lým ít được, kể cả trong trường hợp này Nào, của bạn nó lên đến 1.000, cũng không tham lým ít được Mình sang bài số 4 nhé"
+    "raw_text": "ở đây F[i][j], ồ, đúng rồi, F[i][j] bằng max của F[i-1][j] trường hợp 1, tổng ra là 40. Bây giờ các bạn sẽ không bị Time Limit Exceeded được, kể cả trong trường hợp này n của bạn nó lên đến 1.000, cũng không bị Time Limit Exceeded được. Mình sang bài số 4 nhé."
   },
   {
     "chunk_id": "chunk_1382_1444",
@@ -293,7 +293,7 @@
     "end_sec": 1672,
     "start_label": "26:44",
     "end_label": "27:52",
-    "raw_text": "string, x, x, string tạm, y, x, tạm, v, boostback, tạm Thế thì khi đó, cái ngày sinh của bạn ấy, bây giờ nó sẽ là vàng v của v.size()-1 Đây chính là cái từ cuối cùng, nó chính là ngày sinh Thế còn cái phần tên email thì các bạn sẽ làm như sao Các bạn dùng email vào một cái dấu cách Xong các bạn duyệt cho mình từ chỉ số 0 cho tới chỉ số v.size()-1 Tức là bạn chừa ra cái từ cuối cùng. Mình sẽ duyệt tất cả các cái từ còn lại trong tên và lấy ra cái chữ cái đầu tiên, ôi thì chết rồi Ở đây cái lòng này mình phải lấy cả cụng các bạn ạ Mà mình lại phải lấy ở dạy in thường, thì các bạn viết cho mình một cái hàm để trả về cái sâu in thường nhé string, lower, string, add, for, int i = 0, i < add.size(), i++, và các bạn cho, add[i] = tolower(add[i])"
+    "raw_text": "Thế thì khi đó, cái ngày sinh của bạn ấy, bây giờ nó sẽ là v[v.size() - 1]. Đây chính là cái từ cuối cùng, nó chính là ngày sinh. Thế còn cái phần tên email thì các bạn sẽ làm như sau. Các bạn dùng email vào một cái dấu cách, xong các bạn duyệt cho mình từ chỉ số 0 cho tới chỉ số v.size() - 1. Tức là bạn chừa ra cái từ cuối cùng, mình sẽ duyệt tất cả các cái từ còn lại trong tên và lấy ra cái chữ cái đầu tiên. Ồi thì chết rồi, ở đây cái đoạn này mình phải lấy cả cụm các bạn ạ, mà mình lại phải lấy ở dạng in thường, thì các bạn viết cho mình một cái hàm để trả về cái xâu in thường nhé: string lower(string s) { for(int i = 0; i < s.size(); i++) s[i] = tolower(s[i]); return s; }"
   },
   {
     "chunk_id": "chunk_1652_1713",
@@ -301,7 +301,7 @@
     "end_sec": 1713,
     "start_label": "27:32",
     "end_label": "28:33",
-    "raw_text": "Mà mình lại phải lấy ở dạy in thường, thì các bạn viết cho mình một cái hàm để trả về cái sâu in thường nhé string, lower, string, add, for, entity, 0, i <, add.size(), i++, và các bạn cho, add[i] = tolower của add[i] chỗ này các bạn cho string, sao các bạn return với add đây là cái hàng viết hoa một sâu nhé dưới này thì các bạn chỉ cần, đầu tiên các bạn sẽ cho email bằng, lower của v, v.size() - 2 Đây chính là tên của ông á Mình chuyển về dạng yên thường sau đó cộng vào cái email Thế còn từ cái phần họ với tên đệm thì các bạn riệt tới từ i bằng không cho thấy i nhỏ hơn v.h Các bạn lấy ra cái chữ cái đầu tiên và chuyển nó về dạng yên thường sau đó cộng vào email Các bạn cho email cộng bằng tolower của vi không, đúng không?"
+    "raw_text": "Mà mình lại phải lấy ở dạng in thường, thì các bạn viết cho mình một cái hàm để trả về cái xâu in thường nhé: string lower(string s) { for(int i = 0; i < s.size(); i++) s[i] = tolower(s[i]); return s; } Dưới này thì các bạn chỉ cần, đầu tiên các bạn sẽ cho email bằng lower của v[v.size() - 1]. Đây chính là tên của họ, mình chuyển về dạng in thường sau đó cộng vào cái email. Thế còn từ cái phần họ với tên đệm thì các bạn duyệt từ i bằng 0 cho tới i nhỏ hơn v.size() - 1. Các bạn lấy ra cái chữ cái đầu tiên và chuyển nó về dạng in thường sau đó cộng vào email. Các bạn cho email cộng bằng tolower của v[i][0], đúng không?"
   },
   {
     "chunk_id": "chunk_1697_1759",
@@ -381,7 +381,7 @@
     "end_sec": 2160,
     "start_label": "35:00",
     "end_label": "36:00",
-    "raw_text": "và gpe với hai số đằng sau đồ phẩm mình dùng fix set pre-season Ok, vậy là mình đã xong in, đúng không? Bây giờ cái lớp này nó cần hèm chuẩn hóa nên các bạn viết cho mình 2 hèm chuẩn hóa, chuẩn hóa tên và chuẩn hóa ngày sinh mình viết 1 hèm là hèm chuẩn hóa Trong này mình sẽ chuẩn hóa tên và ngày sinh cho ông này luôn tên thì đưa về dạng là chị cái đầu viết hoa của từng từ này đúng không? còn ngày sinh chuyển về dạng đây, đây, man man, Các bạn dùng cho mình 1 cái string rest, và 1 cái sâu dỗng cho các bạn tách từng từ nó ra trong cái tên ạ string stream, ss các bạn truyền tên vào, sau đó là các bạn dùng 1 cái biển tạm ở đây wow hay, ss tạm, thì các bạn cho rest cộng bằng tu, upper của kem không"
+    "raw_text": "và gpa với hai số đằng sau thì tụi mình dùng fixed setprecision. Ok, vậy là mình đã xong hàm in, đúng không? Bây giờ cái lớp này nó cần hàm chuẩn hóa, nên các bạn viết cho mình 2 hàm chuẩn hóa: chuẩn hóa tên và chuẩn hóa ngày sinh. Mình viết một hàm là hàm chuẩn hóa, trong này mình sẽ chuẩn hóa tên và ngày sinh cho ông này luôn. Tên thì đưa về dạng là chữ cái đầu viết hoa của từng từ này đúng không? Còn ngày sinh chuyển về dạng dd/mm/yyyy. Các bạn dùng cho mình một cái string res, và một cái xâu rỗng, sau đó các bạn tách từng từ nó ra trong cái tên ạ. Stringstream ss, các bạn truyền tên vào, sau đó là các bạn dùng một cái biến tạm ở đây, ss >> tem, thì các bạn cho res cộng bằng toupper của tem[0]."
   },
   {
     "chunk_id": "chunk_2139_2200",
