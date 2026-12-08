@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <stack>\n#include <stack>",
+    "context_code": "#include <iostream>\n#include <stack>\n#include <stack>"
+  },
+  {
+    "chunk_id": "func_demoStackOperations_5_24",
+    "code_scope": "function_demoStackOperations",
+    "func_name": "demoStackOperations",
+    "start_line": 5,
+    "end_line": 24,
+    "raw_text": "void demoStackOperations() {\n    std::stack<int> myStack;\n    \n    // Thêm phần tử vào stack (push)\n    myStack.push(10);\n    myStack.push(20);\n    myStack.push(30);\n\n    // Kiểm tra phần tử trên cùng (top) và lấy ra (pop)\n    std::cout << \"Phan tu tren cung: \" << myStack.top() << std::endl;\n    myStack.pop();\n    std::cout << \"Sau khi pop, phan tu tren cung moi: \" << myStack.top() << std::endl;\n\n    // Kiểm tra stack có rỗng không (empty)\n    if (myStack.empty()) {\n        std::cout << \"Stack rong\" << std::endl;\n    } else {\n        std::cout << \"Stack khong rong\" << std::endl;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <stack>\n#include <stack>\n\n// [Function Implementation]\nvoid demoStackOperations() {\n    std::stack<int> myStack;\n    \n    // Thêm phần tử vào stack (push)\n    myStack.push(10);\n    myStack.push(20);\n    myStack.push(30);\n\n    // Kiểm tra phần tử trên cùng (top) và lấy ra (pop)\n    std::cout << \"Phan tu tren cung: \" << myStack.top() << std::endl;\n    myStack.pop();\n    std::cout << \"Sau khi pop, phan tu tren cung moi: \" << myStack.top() << std::endl;\n\n    // Kiểm tra stack có rỗng không (empty)\n    if (myStack.empty()) {\n        std::cout << \"Stack rong\" << std::endl;\n    } else {\n        std::cout << \"Stack khong rong\" << std::endl;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_26_30",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 26,
+    "end_line": 30,
+    "raw_text": "int main() {\n    // Gọi hàm demo cấu trúc dữ liệu Ngăn xếp (Stack)\n    demoStackOperations();\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <stack>\n#include <stack>\n\n// [Function Implementation]\nint main() {\n    // Gọi hàm demo cấu trúc dữ liệu Ngăn xếp (Stack)\n    demoStackOperations();\n    return 0;\n}"
+  }
+]

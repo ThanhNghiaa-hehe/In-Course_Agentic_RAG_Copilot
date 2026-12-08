@@ -1,0 +1,27 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "class_specifier_6_22",
+    "code_scope": "type_class_specifier",
+    "start_line": 6,
+    "end_line": 22,
+    "raw_text": "class Book {\nprivate:\n    std::string name;\n    int quantity;\n\npublic:\n    // Hàm khởi tạo đối tượng sách\n    Book(std::string bookName, int bookQuantity) {\n        name = bookName;\n        quantity = bookQuantity;\n    }\n\n    // Hàm hiển thị thông tin sách\n    void display() const {\n        std::cout << \"Ten sach: \" << name << \", So luong: \" << quantity << std::endl;\n    }\n};",
+    "context_code": "class Book {\nprivate:\n    std::string name;\n    int quantity;\n\npublic:\n    // Hàm khởi tạo đối tượng sách\n    Book(std::string bookName, int bookQuantity) {\n        name = bookName;\n        quantity = bookQuantity;\n    }\n\n    // Hàm hiển thị thông tin sách\n    void display() const {\n        std::cout << \"Ten sach: \" << name << \", So luong: \" << quantity << std::endl;\n    }\n};"
+  },
+  {
+    "chunk_id": "func_main_24_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 24,
+    "end_line": 36,
+    "raw_text": "int main() {\n    // Khởi tạo danh sách các đối tượng sách\n    std::vector<Book> library;\n    library.push_back(Book(\"Lap trinh C++\", 10));\n    library.push_back(Book(\"Cau truc du lieu\", 5));\n\n    // Duyệt và hiển thị thông tin từng cuốn sách trong vector\n    for (const auto& book : library) {\n        book.display();\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo danh sách các đối tượng sách\n    std::vector<Book> library;\n    library.push_back(Book(\"Lap trinh C++\", 10));\n    library.push_back(Book(\"Cau truc du lieu\", 5));\n\n    // Duyệt và hiển thị thông tin từng cuốn sách trong vector\n    for (const auto& book : library) {\n        book.display();\n    }\n\n    return 0;\n}"
+  }
+]

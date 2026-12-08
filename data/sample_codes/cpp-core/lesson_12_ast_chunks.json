@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <algorithm>\n#include <algorithm>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <algorithm>\n#include <algorithm>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_timHieuNhoNhat_6_16",
+    "code_scope": "function_timHieuNhoNhat",
+    "func_name": "timHieuNhoNhat",
+    "start_line": 6,
+    "end_line": 16,
+    "raw_text": "long long timHieuNhoNhat(std::vector<long long>& a, int n) {\n    std::sort(a.begin(), a.end());\n    long long res = -1;\n    if (n >= 2) {\n        res = a[1] - a[0];\n        for (int i = 2; i < n; ++i) {\n            res = std::min(res, a[i] - a[i - 1]);\n        }\n    }\n    return res;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <algorithm>\n#include <algorithm>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nlong long timHieuNhoNhat(std::vector<long long>& a, int n) {\n    std::sort(a.begin(), a.end());\n    long long res = -1;\n    if (n >= 2) {\n        res = a[1] - a[0];\n        for (int i = 2; i < n; ++i) {\n            res = std::min(res, a[i] - a[i - 1]);\n        }\n    }\n    return res;\n}"
+  },
+  {
+    "chunk_id": "func_main_18_28",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 18,
+    "end_line": 28,
+    "raw_text": "int main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> a(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    long long ketQua = timHieuNhoNhat(a, n);\n    std::cout << ketQua << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <algorithm>\n#include <algorithm>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<long long> a(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    long long ketQua = timHieuNhoNhat(a, n);\n    std::cout << ketQua << std::endl;\n    return 0;\n}"
+  }
+]

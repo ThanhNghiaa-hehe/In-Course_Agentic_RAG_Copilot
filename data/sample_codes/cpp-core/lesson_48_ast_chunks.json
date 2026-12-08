@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_countSegmentsWithSmallSum_10_30",
+    "code_scope": "function_countSegmentsWithSmallSum",
+    "func_name": "countSegmentsWithSmallSum",
+    "start_line": 10,
+    "end_line": 30,
+    "raw_text": "long long countSegmentsWithSmallSum(int n, long long s, const vector<int>& a) {\n    long long count = 0;\n    long long current_sum = 0;\n    int left = 0;\n\n    // Duyệt con trỏ right (chỉ số y trong transcript) từ đầu đến cuối mảng\n    for (int right = 0; right < n; ++right) {\n        current_sum += a[right];\n\n        // Nếu tổng hiện tại vượt quá S, dịch con trỏ left sang phải để giảm tổng\n        while (current_sum > s && left <= right) {\n            current_sum -= a[left];\n            left++;\n        }\n\n        // Với mỗi chỉ số right, số lượng segment kết thúc tại right có tổng <= S\n        // chính là độ dài của đoạn [left, right]\n        count += (right - left + 1);\n    }\n    return count;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long countSegmentsWithSmallSum(int n, long long s, const vector<int>& a) {\n    long long count = 0;\n    long long current_sum = 0;\n    int left = 0;\n\n    // Duyệt con trỏ right (chỉ số y trong transcript) từ đầu đến cuối mảng\n    for (int right = 0; right < n; ++right) {\n        current_sum += a[right];\n\n        // Nếu tổng hiện tại vượt quá S, dịch con trỏ left sang phải để giảm tổng\n        while (current_sum > s && left <= right) {\n            current_sum -= a[left];\n            left++;\n        }\n\n        // Với mỗi chỉ số right, số lượng segment kết thúc tại right có tổng <= S\n        // chính là độ dài của đoạn [left, right]\n        count += (right - left + 1);\n    }\n    return count;\n}"
+  },
+  {
+    "chunk_id": "func_main_32_49",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 32,
+    "end_line": 49,
+    "raw_text": "int main() {\n    int n;\n    long long s;\n\n    // Nhập số lượng phần tử n và ngưỡng tổng S (sử dụng long long để tránh tràn số)\n    if (!(cin >> n >> s)) return 0;\n\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // Tính toán và in ra kết quả số lượng segment thỏa mãn\n    long long result = countSegmentsWithSmallSum(n, s, a);\n    cout << result << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    int n;\n    long long s;\n\n    // Nhập số lượng phần tử n và ngưỡng tổng S (sử dụng long long để tránh tràn số)\n    if (!(cin >> n >> s)) return 0;\n\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // Tính toán và in ra kết quả số lượng segment thỏa mãn\n    long long result = countSegmentsWithSmallSum(n, s, a);\n    cout << result << endl;\n\n    return 0;\n}"
+  }
+]

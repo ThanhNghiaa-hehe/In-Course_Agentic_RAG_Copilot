@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_calculateRemainder_10_17",
+    "code_scope": "function_calculateRemainder",
+    "func_name": "calculateRemainder",
+    "start_line": 10,
+    "end_line": 17,
+    "raw_text": "long long calculateRemainder(string n, long long m) {\n    long long res = 0;\n    for (char c : n) {\n        // Cong thuc: (a * 10 + b) % m = ((a % m) * 10 + b) % m\n        res = (res * 10 + (c - '0')) % m;\n    }\n    return res;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long calculateRemainder(string n, long long m) {\n    long long res = 0;\n    for (char c : n) {\n        // Cong thuc: (a * 10 + b) % m = ((a % m) * 10 + b) % m\n        res = (res * 10 + (c - '0')) % m;\n    }\n    return res;\n}"
+  },
+  {
+    "chunk_id": "func_compareStrings_21_24",
+    "code_scope": "function_compareStrings",
+    "func_name": "compareStrings",
+    "start_line": 21,
+    "end_line": 24,
+    "raw_text": "bool compareStrings(string a, string b) {\n    // So sanh hai cach ket hop: a+b va b+a\n    return a + b > b + a;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool compareStrings(string a, string b) {\n    // So sanh hai cach ket hop: a+b va b+a\n    return a + b > b + a;\n}"
+  },
+  {
+    "chunk_id": "func_main_26_43",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 26,
+    "end_line": 43,
+    "raw_text": "int main() {\n    // Minh hoa bai toan chia du so nguyen lon\n    string bigNum = \"123456789123456789123456789\";\n    long long m = 1000000007;\n    cout << \"So du cua so lon: \" << calculateRemainder(bigNum, m) << endl;\n\n    // Minh hoa bai toan sap xep xau de tao so lon nhat\n    vector<string> arr = {\"54\", \"546\", \"548\", \"60\"};\n    sort(arr.begin(), arr.end(), compareStrings);\n\n    cout << \"Ket qua ghep xau lon nhat: \";\n    for (const string &s : arr) {\n        cout << s;\n    }\n    cout << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Minh hoa bai toan chia du so nguyen lon\n    string bigNum = \"123456789123456789123456789\";\n    long long m = 1000000007;\n    cout << \"So du cua so lon: \" << calculateRemainder(bigNum, m) << endl;\n\n    // Minh hoa bai toan sap xep xau de tao so lon nhat\n    vector<string> arr = {\"54\", \"546\", \"548\", \"60\"};\n    sort(arr.begin(), arr.end(), compareStrings);\n\n    cout << \"Ket qua ghep xau lon nhat: \";\n    for (const string &s : arr) {\n        cout << s;\n    }\n    cout << endl;\n\n    return 0;\n}"
+  }
+]

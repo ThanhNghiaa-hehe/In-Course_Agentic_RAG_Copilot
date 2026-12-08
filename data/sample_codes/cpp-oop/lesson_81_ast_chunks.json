@@ -1,0 +1,45 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "struct_specifier_4_7",
+    "code_scope": "type_struct_specifier",
+    "start_line": 4,
+    "end_line": 7,
+    "raw_text": "struct Node {\n    int data;\n    Node* next;\n};",
+    "context_code": "struct Node {\n    int data;\n    Node* next;\n};"
+  },
+  {
+    "chunk_id": "func_anonymous_10_16",
+    "code_scope": "function_anonymous",
+    "func_name": "anonymous",
+    "start_line": 10,
+    "end_line": 16,
+    "raw_text": "Node* makeNode(int x) {\n    // Cấp phát động cho một node mới\n    Node* newNode = new Node();\n    newNode->data = x;\n    newNode->next = nullptr;\n    return newNode;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nNode* makeNode(int x) {\n    // Cấp phát động cho một node mới\n    Node* newNode = new Node();\n    newNode->data = x;\n    newNode->next = nullptr;\n    return newNode;\n}"
+  },
+  {
+    "chunk_id": "func_pushBack_20_33",
+    "code_scope": "function_pushBack",
+    "func_name": "pushBack",
+    "start_line": 20,
+    "end_line": 33,
+    "raw_text": "void pushBack(Node* &head, int x) {\n    Node* newNode = makeNode(x);\n    if (head == nullptr) {\n        head = newNode;\n        return;\n    }\n    Node* temp = head;\n    // Duyệt đến node cuối cùng của danh sách\n    while (temp->next != nullptr) {\n        temp = temp->next;\n    }\n    // Cho phần next của node cuối trỏ vào node mới\n    temp->next = newNode;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nvoid pushBack(Node* &head, int x) {\n    Node* newNode = makeNode(x);\n    if (head == nullptr) {\n        head = newNode;\n        return;\n    }\n    Node* temp = head;\n    // Duyệt đến node cuối cùng của danh sách\n    while (temp->next != nullptr) {\n        temp = temp->next;\n    }\n    // Cho phần next của node cuối trỏ vào node mới\n    temp->next = newNode;\n}"
+  },
+  {
+    "chunk_id": "func_main_35_52",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 35,
+    "end_line": 52,
+    "raw_text": "int main() {\n    Node* head = nullptr;\n\n    // Thêm các phần tử vào danh sách liên kết\n    pushBack(head, 100);\n    pushBack(head, 200);\n    pushBack(head, 300);\n\n    // Duyệt và in danh sách liên kết bằng toán tử mũi tên ->\n    Node* temp = head;\n    while (temp != nullptr) {\n        std::cout << temp->data << \" -> \";\n        temp = temp->next;\n    }\n    std::cout << \"NULL\" << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    Node* head = nullptr;\n\n    // Thêm các phần tử vào danh sách liên kết\n    pushBack(head, 100);\n    pushBack(head, 200);\n    pushBack(head, 300);\n\n    // Duyệt và in danh sách liên kết bằng toán tử mũi tên ->\n    Node* temp = head;\n    while (temp != nullptr) {\n        std::cout << temp->data << \" -> \";\n        temp = temp->next;\n    }\n    std::cout << \"NULL\" << std::endl;\n\n    return 0;\n}"
+  }
+]

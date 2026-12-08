@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_5",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 5,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_manualBinarySearch_11_25",
+    "code_scope": "function_manualBinarySearch",
+    "func_name": "manualBinarySearch",
+    "start_line": 11,
+    "end_line": 25,
+    "raw_text": "bool manualBinarySearch(int a[], int n, int x) {\n    int left = 0, right = n - 1;\n    while (left <= right) {\n        // Tinh chi so o giua de chia doi pham vi tim kiem\n        int mid = left + (right - left) / 2;\n        if (a[mid] == x) {\n            return true; // Tim thay phan tu\n        } else if (a[mid] < x) {\n            left = mid + 1; // Tim o nua ben phai\n        } else {\n            right = mid - 1; // Tim o nua ben trai\n        }\n    }\n    return false;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool manualBinarySearch(int a[], int n, int x) {\n    int left = 0, right = n - 1;\n    while (left <= right) {\n        // Tinh chi so o giua de chia doi pham vi tim kiem\n        int mid = left + (right - left) / 2;\n        if (a[mid] == x) {\n            return true; // Tim thay phan tu\n        } else if (a[mid] < x) {\n            left = mid + 1; // Tim o nua ben phai\n        } else {\n            right = mid - 1; // Tim o nua ben trai\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "chunk_id": "func_main_27_52",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 27,
+    "end_line": 52,
+    "raw_text": "int main() {\n    // Mang da duoc sap xep de ap dung tim kiem nhi phan\n    int a[] = {1, 2, 3, 3, 4, 6, 7};\n    int n = sizeof(a) / sizeof(a[0]);\n    int x = 3;\n\n    // 1. Su dung ham binary_search co san trong STL\n    if (binary_search(a, a + n, x)) {\n        cout << \"Tim thay \" << x << \" trong mang.\" << endl;\n    } else {\n        cout << \"Khong tim thay \" << x << endl;\n    }\n\n    // 2. Su dung lower_bound: tim vi tri phan tu dau tien >= x\n    // Tra ve iterator (con tro) den vi tri do\n    auto it_low = lower_bound(a, a + n, x);\n    if (it_low != (a + n)) {\n        cout << \"Lower bound cua \" << x << \" tai chi so: \" << (it_low - a) << endl;\n    }\n\n    // 3. Su dung upper_bound: tim vi tri phan tu dau tien > x\n    auto it_up = upper_bound(a, a + n, x);\n    cout << \"Upper bound cua \" << x << \" tai chi so: \" << (it_up - a) << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Mang da duoc sap xep de ap dung tim kiem nhi phan\n    int a[] = {1, 2, 3, 3, 4, 6, 7};\n    int n = sizeof(a) / sizeof(a[0]);\n    int x = 3;\n\n    // 1. Su dung ham binary_search co san trong STL\n    if (binary_search(a, a + n, x)) {\n        cout << \"Tim thay \" << x << \" trong mang.\" << endl;\n    } else {\n        cout << \"Khong tim thay \" << x << endl;\n    }\n\n    // 2. Su dung lower_bound: tim vi tri phan tu dau tien >= x\n    // Tra ve iterator (con tro) den vi tri do\n    auto it_low = lower_bound(a, a + n, x);\n    if (it_low != (a + n)) {\n        cout << \"Lower bound cua \" << x << \" tai chi so: \" << (it_low - a) << endl;\n    }\n\n    // 3. Su dung upper_bound: tim vi tri phan tu dau tien > x\n    auto it_up = upper_bound(a, a + n, x);\n    cout << \"Upper bound cua \" << x << \" tai chi so: \" << (it_up - a) << endl;\n\n    return 0;\n}"
+  }
+]

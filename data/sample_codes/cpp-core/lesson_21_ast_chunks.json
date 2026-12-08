@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <utility>\n#include <utility>",
+    "context_code": "#include <iostream>\n#include <utility>\n#include <utility>"
+  },
+  {
+    "chunk_id": "func_inlayPair_5_7",
+    "code_scope": "function_inlayPair",
+    "func_name": "inlayPair",
+    "start_line": 5,
+    "end_line": 7,
+    "raw_text": "inlayPair(std::pair<int, int> p) {\n    std::cout << \"Thu nhat: \" << p.first << \", Thu hai: \" << p.second << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <utility>\n#include <utility>\n\n// [Function Implementation]\ninlayPair(std::pair<int, int> p) {\n    std::cout << \"Thu nhat: \" << p.first << \", Thu hai: \" << p.second << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_9_14",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 9,
+    "end_line": 14,
+    "raw_text": "int main() {\n    // Khai bao pair luu tru cap gia tri\n    std::pair<int, int> myPair = std::make_pair(10, 20);\n    inlayPair(myPair);\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <utility>\n#include <utility>\n\n// [Function Implementation]\nint main() {\n    // Khai bao pair luu tru cap gia tri\n    std::pair<int, int> myPair = std::make_pair(10, 20);\n    inlayPair(myPair);\n    return 0;\n}"
+  }
+]

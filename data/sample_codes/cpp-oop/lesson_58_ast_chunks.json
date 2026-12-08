@@ -1,0 +1,54 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "struct_specifier_5_8",
+    "code_scope": "type_struct_specifier",
+    "start_line": 5,
+    "end_line": 8,
+    "raw_text": "struct Node {\n    int data;\n    Node* next;\n};",
+    "context_code": "struct Node {\n    int data;\n    Node* next;\n};"
+  },
+  {
+    "chunk_id": "func_anonymous_11_16",
+    "code_scope": "function_anonymous",
+    "func_name": "anonymous",
+    "start_line": 11,
+    "end_line": 16,
+    "raw_text": "Node* makeNode(int x) {\n    Node* newNode = new Node();\n    newNode->data = x;\n    newNode->next = nullptr;\n    return newNode;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nNode* makeNode(int x) {\n    Node* newNode = new Node();\n    newNode->data = x;\n    newNode->next = nullptr;\n    return newNode;\n}"
+  },
+  {
+    "chunk_id": "func_insertFirst_19_25",
+    "code_scope": "function_insertFirst",
+    "func_name": "insertFirst",
+    "start_line": 19,
+    "end_line": 25,
+    "raw_text": "void insertFirst(Node* &head, int x) {\n    Node* newNode = makeNode(x);\n    // Cho phần next của node mới trỏ vào head hiện tại\n    newNode->next = head;\n    // Cập nhật head là node mới\n    head = newNode;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid insertFirst(Node* &head, int x) {\n    Node* newNode = makeNode(x);\n    // Cho phần next của node mới trỏ vào head hiện tại\n    newNode->next = head;\n    // Cập nhật head là node mới\n    head = newNode;\n}"
+  },
+  {
+    "chunk_id": "func_printList_28_36",
+    "code_scope": "function_printList",
+    "func_name": "printList",
+    "start_line": 28,
+    "end_line": 36,
+    "raw_text": "void printList(Node* head) {\n    Node* temp = head;\n    // Duyệt chừng nào temp chưa trỏ đến NULL\n    while (temp != nullptr) {\n        std::cout << temp->data << \" \";\n        temp = temp->next;\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid printList(Node* head) {\n    Node* temp = head;\n    // Duyệt chừng nào temp chưa trỏ đến NULL\n    while (temp != nullptr) {\n        std::cout << temp->data << \" \";\n        temp = temp->next;\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_38_50",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 38,
+    "end_line": 50,
+    "raw_text": "int main() {\n    Node* head = nullptr; // Khởi tạo danh sách rỗng\n\n    // Thêm các phần tử vào danh sách\n    insertFirst(head, 30);\n    insertFirst(head, 20);\n    insertFirst(head, 10);\n\n    std::cout << \"Danh sach lien ket: \";\n    printList(head);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    Node* head = nullptr; // Khởi tạo danh sách rỗng\n\n    // Thêm các phần tử vào danh sách\n    insertFirst(head, 30);\n    insertFirst(head, 20);\n    insertFirst(head, 10);\n\n    std::cout << \"Danh sach lien ket: \";\n    printList(head);\n\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "func_demTanSuatTu_6_16",
+    "code_scope": "function_demTanSuatTu",
+    "func_name": "demTanSuatTu",
+    "start_line": 6,
+    "end_line": 16,
+    "raw_text": "void demTanSuatTu(const std::string arr[], int n) {\n    std::map<std::string, int> mp;\n    for (int i = 0; i < n; ++i) {\n        mp[arr[i]]++;\n    }\n    \n    // In kết quả tần suất của từng từ\n    for (auto pair : mp) {\n        std::cout << pair.first << \": \" << pair.second << std::endl;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid demTanSuatTu(const std::string arr[], int n) {\n    std::map<std::string, int> mp;\n    for (int i = 0; i < n; ++i) {\n        mp[arr[i]]++;\n    }\n    \n    // In kết quả tần suất của từng từ\n    for (auto pair : mp) {\n        std::cout << pair.first << \": \" << pair.second << std::endl;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_18_32",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 18,
+    "end_line": 32,
+    "raw_text": "int main() {\n    // Khởi tạo và sử dụng std::map để lưu cặp key-value ánh xạ\n    std::map<int, int> diemSo;\n    diemSo.insert({100, 200});\n    diemSo[300] = 400;\n\n    // Xóa phần tử theo key\n    diemSo.erase(100);\n\n    // Thử nghiệm đếm tần suất với mảng từ\n    std::string danhSachTu[] = {\"java\", \"cpp\", \"java\", \"map\"};\n    demTanSuatTu(danhSachTu, 4);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo và sử dụng std::map để lưu cặp key-value ánh xạ\n    std::map<int, int> diemSo;\n    diemSo.insert({100, 200});\n    diemSo[300] = 400;\n\n    // Xóa phần tử theo key\n    diemSo.erase(100);\n\n    // Thử nghiệm đếm tần suất với mảng từ\n    std::string danhSachTu[] = {\"java\", \"cpp\", \"java\", \"map\"};\n    demTanSuatTu(danhSachTu, 4);\n\n    return 0;\n}"
+  }
+]

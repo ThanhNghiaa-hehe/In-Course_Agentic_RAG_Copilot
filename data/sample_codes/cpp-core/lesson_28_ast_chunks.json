@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_merge_5_22",
+    "code_scope": "function_merge",
+    "func_name": "merge",
+    "start_line": 5,
+    "end_line": 22,
+    "raw_text": "void merge(std::vector<int>& a, int left, int mid, int right) {\n    // Copy noi dung tu doan left den mid vao vector x\n    // Copy noi dung tu doan mid + 1 den right vao vector y\n    std::vector<int> x(a.begin() + left, a.begin() + mid + 1);\n    std::vector<int> y(a.begin() + mid + 1, a.begin() + right + 1);\n\n    int i = 0, j = 0;\n    while (i < x.size() && j < y.size()) {\n        if (x[i] <= y[j]) {\n            a[left++] = x[i++];\n        } else {\n            a[left++] = y[j++];\n        }\n    }\n    // Day cac phan tu con lai vao mang\n    while (i < x.size()) a[left++] = x[i++];\n    while (j < y.size()) a[left++] = y[j++];\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid merge(std::vector<int>& a, int left, int mid, int right) {\n    // Copy noi dung tu doan left den mid vao vector x\n    // Copy noi dung tu doan mid + 1 den right vao vector y\n    std::vector<int> x(a.begin() + left, a.begin() + mid + 1);\n    std::vector<int> y(a.begin() + mid + 1, a.begin() + right + 1);\n\n    int i = 0, j = 0;\n    while (i < x.size() && j < y.size()) {\n        if (x[i] <= y[j]) {\n            a[left++] = x[i++];\n        } else {\n            a[left++] = y[j++];\n        }\n    }\n    // Day cac phan tu con lai vao mang\n    while (i < x.size()) a[left++] = x[i++];\n    while (j < y.size()) a[left++] = y[j++];\n}"
+  },
+  {
+    "chunk_id": "func_mergeSort_25_36",
+    "code_scope": "function_mergeSort",
+    "func_name": "mergeSort",
+    "start_line": 25,
+    "end_line": 36,
+    "raw_text": "void mergeSort(std::vector<int>& a, int left, int right) {\n    // Dieu kien dung khi day con chi co 1 phan tu\n    if (left >= right) return;\n\n    int mid = (left + right) / 2;\n    // Goi de quy chia doi day ben trai\n    mergeSort(a, left, mid);\n    // Goi de quy chia doi day ben phai\n    mergeSort(a, mid + 1, right);\n    // Tron hai day da sap xep\n    merge(a, left, mid, right);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid mergeSort(std::vector<int>& a, int left, int right) {\n    // Dieu kien dung khi day con chi co 1 phan tu\n    if (left >= right) return;\n\n    int mid = (left + right) / 2;\n    // Goi de quy chia doi day ben trai\n    mergeSort(a, left, mid);\n    // Goi de quy chia doi day ben phai\n    mergeSort(a, mid + 1, right);\n    // Tron hai day da sap xep\n    merge(a, left, mid, right);\n}"
+  },
+  {
+    "chunk_id": "func_main_38_49",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 38,
+    "end_line": 49,
+    "raw_text": "int main() {\n    std::vector<int> a = {6, 5, 12, 10, 9, 1};\n    int n = a.size();\n\n    mergeSort(a, 0, n - 1);\n\n    // In ket qua sau khi sap xep tron\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    std::vector<int> a = {6, 5, 12, 10, 9, 1};\n    int n = a.size();\n\n    mergeSort(a, 0, n - 1);\n\n    // In ket qua sau khi sap xep tron\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    return 0;\n}"
+  }
+]

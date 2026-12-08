@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>"
+  },
+  {
+    "chunk_id": "func_inCauHinh_6_11",
+    "code_scope": "function_inCauHinh",
+    "func_name": "inCauHinh",
+    "start_line": 6,
+    "end_line": 11,
+    "raw_text": "void inCauHinh(const std::vector<int>& a) {\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nvoid inCauHinh(const std::vector<int>& a) {\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}"
+  },
+  {
+    "chunk_id": "func_main_13_29",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 29,
+    "raw_text": "int main() {\n    // Khoi tao cau hinh hoang vi dau tien\n    std::vector<int> a = {1, 2, 3};\n    \n    std::cout << \"Cau hinh dau tien: \";\n    inCauHinh(a);\n    \n    // Su dung thuat toan sinh ke tiep voi std::next_permutation\n    bool conThanhVien = std::next_permutation(a.begin(), a.end());\n    \n    if (conThanhVien) {\n        std::cout << \"Cau hinh ke tiep: \";\n        inCauHinh(a);\n    }\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nint main() {\n    // Khoi tao cau hinh hoang vi dau tien\n    std::vector<int> a = {1, 2, 3};\n    \n    std::cout << \"Cau hinh dau tien: \";\n    inCauHinh(a);\n    \n    // Su dung thuat toan sinh ke tiep voi std::next_permutation\n    bool conThanhVien = std::next_permutation(a.begin(), a.end());\n    \n    if (conThanhVien) {\n        std::cout << \"Cau hinh ke tiep: \";\n        inCauHinh(a);\n    }\n    \n    return 0;\n}"
+  }
+]

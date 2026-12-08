@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_getFirstElement_4_9",
+    "code_scope": "function_getFirstElement",
+    "func_name": "getFirstElement",
+    "start_line": 4,
+    "end_line": 9,
+    "raw_text": "int getFirstElement(int arr[], int n) {\n    if (n > 0) {\n        return arr[0]; // Truy cập phần tử qua chỉ số là O(1)\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint getFirstElement(int arr[], int n) {\n    if (n > 0) {\n        return arr[0]; // Truy cập phần tử qua chỉ số là O(1)\n    }\n    return 0;\n}"
+  },
+  {
+    "chunk_id": "func_main_11_26",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 11,
+    "end_line": 26,
+    "raw_text": "int main() {\n    int n = 5;\n    int arr[5] = {1, 2, 3, 4, 5};\n\n    // Độ phức tạp O(n) khi duyệt mảng một chiều\n    std::cout << \"Cac phan tu trong mang la: \";\n    for (int i = 0; i < n; ++i) {\n        std::cout << arr[i] << \" \";\n    }\n    std::cout << std::endl;\n\n    int first = getFirstElement(arr, n);\n    std::cout << \"Phan tu dau tien la: \" << first << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int n = 5;\n    int arr[5] = {1, 2, 3, 4, 5};\n\n    // Độ phức tạp O(n) khi duyệt mảng một chiều\n    std::cout << \"Cac phan tu trong mang la: \";\n    for (int i = 0; i < n; ++i) {\n        std::cout << arr[i] << \" \";\n    }\n    std::cout << std::endl;\n\n    int first = getFirstElement(arr, n);\n    std::cout << \"Phan tu dau tien la: \" << first << std::endl;\n\n    return 0;\n}"
+  }
+]

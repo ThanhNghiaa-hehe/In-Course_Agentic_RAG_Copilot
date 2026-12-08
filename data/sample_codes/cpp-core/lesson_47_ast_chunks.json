@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_5",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 5,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_findMaxSum_8_28",
+    "code_scope": "function_findMaxSum",
+    "func_name": "findMaxSum",
+    "start_line": 8,
+    "end_line": 28,
+    "raw_text": "long long findMaxSum(const vector<int>& a, int k) {\n    int n = a.size();\n    if (n < k) return 0;\n\n    long long current_sum = 0;\n    // Tính tổng của cửa sổ đầu tiên từ chỉ số 0 đến k-1\n    for (int i = 0; i < k; ++i) {\n        current_sum += a[i];\n    }\n\n    long long max_val = current_sum;\n\n    // Bắt đầu trượt cửa sổ từ vị trí k đến cuối mảng\n    for (int i = k; i < n; ++i) {\n        // Cập nhật tổng: cộng phần tử mới vào bên phải, trừ phần tử cũ ở bên trái\n        current_sum = current_sum - a[i - k] + a[i];\n        max_val = max(max_val, current_sum);\n    }\n\n    return max_val;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long findMaxSum(const vector<int>& a, int k) {\n    int n = a.size();\n    if (n < k) return 0;\n\n    long long current_sum = 0;\n    // Tính tổng của cửa sổ đầu tiên từ chỉ số 0 đến k-1\n    for (int i = 0; i < k; ++i) {\n        current_sum += a[i];\n    }\n\n    long long max_val = current_sum;\n\n    // Bắt đầu trượt cửa sổ từ vị trí k đến cuối mảng\n    for (int i = k; i < n; ++i) {\n        // Cập nhật tổng: cộng phần tử mới vào bên phải, trừ phần tử cũ ở bên trái\n        current_sum = current_sum - a[i - k] + a[i];\n        max_val = max(max_val, current_sum);\n    }\n\n    return max_val;\n}"
+  },
+  {
+    "chunk_id": "func_main_30_44",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 30,
+    "end_line": 44,
+    "raw_text": "int main() {\n    int n, k;\n    // Nhập số lượng phần tử n và kích thước cửa sổ k\n    if (!(cin >> n >> k)) return 0;\n\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // Thực hiện kỹ thuật cửa sổ trượt và in kết quả\n    cout << findMaxSum(a, k) << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    int n, k;\n    // Nhập số lượng phần tử n và kích thước cửa sổ k\n    if (!(cin >> n >> k)) return 0;\n\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // Thực hiện kỹ thuật cửa sổ trượt và in kết quả\n    cout << findMaxSum(a, k) << endl;\n\n    return 0;\n}"
+  }
+]

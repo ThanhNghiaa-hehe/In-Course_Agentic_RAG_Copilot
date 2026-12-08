@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_thayDoiGiaTri_5_9",
+    "code_scope": "function_thayDoiGiaTri",
+    "func_name": "thayDoiGiaTri",
+    "start_line": 5,
+    "end_line": 9,
+    "raw_text": "void thayDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        *ptr = 1000; // Gán giá trị mới qua con trỏ\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid thayDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        *ptr = 1000; // Gán giá trị mới qua con trỏ\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_11_31",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 11,
+    "end_line": 31,
+    "raw_text": "int main() {\n    // Khai báo biến cơ bản\n    int n = 100;\n    \n    // Gọi hàm thay đổi giá trị sử dụng địa chỉ (con trỏ)\n    thayDoiGiaTri(&n);\n    \n    // Khai báo vector và duyệt sử dụng iterator\n    std::vector<int> v = {3, 2, 6, 7, 8, 1};\n    \n    std::cout << \"Gia tri sau khi doi qua con trỏ: \" << n << std::endl;\n    std::cout << \"Cac phan tử trong vector: \";\n    \n    // Sử dụng iterator để duyệt vector\n    for (auto it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \";\n    }\n    std::cout << std::endl;\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khai báo biến cơ bản\n    int n = 100;\n    \n    // Gọi hàm thay đổi giá trị sử dụng địa chỉ (con trỏ)\n    thayDoiGiaTri(&n);\n    \n    // Khai báo vector và duyệt sử dụng iterator\n    std::vector<int> v = {3, 2, 6, 7, 8, 1};\n    \n    std::cout << \"Gia tri sau khi doi qua con trỏ: \" << n << std::endl;\n    std::cout << \"Cac phan tử trong vector: \";\n    \n    // Sử dụng iterator để duyệt vector\n    for (auto it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \";\n    }\n    std::cout << std::endl;\n    \n    return 0;\n}"
+  }
+]

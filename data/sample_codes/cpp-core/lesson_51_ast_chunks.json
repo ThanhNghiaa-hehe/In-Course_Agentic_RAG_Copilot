@@ -1,0 +1,45 @@
+[
+  {
+    "chunk_id": "header_1_5",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 5,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "struct_specifier_8_13",
+    "code_scope": "type_struct_specifier",
+    "start_line": 8,
+    "end_line": 13,
+    "raw_text": "struct SinhVien {\n    string ten;\n    string ngaySinh;\n    double diemA, diemB, diemC;\n    double gpa;\n};",
+    "context_code": "struct SinhVien {\n    string ten;\n    string ngaySinh;\n    double diemA, diemB, diemC;\n    double gpa;\n};"
+  },
+  {
+    "chunk_id": "func_nhap_16_22",
+    "code_scope": "function_nhap",
+    "func_name": "nhap",
+    "start_line": 16,
+    "end_line": 22,
+    "raw_text": "void nhap(SinhVien &sv) {\n    getline(cin, sv.ten);\n    cin >> sv.ngaySinh;\n    cin >> sv.diemA >> sv.diemB >> sv.diemC;\n    sv.gpa = (sv.diemA + sv.diemB + sv.diemC) / 3.0;\n    cin.ignore(); // Xóa bộ nhớ đệm để tránh trôi lệnh getline tiếp theo\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid nhap(SinhVien &sv) {\n    getline(cin, sv.ten);\n    cin >> sv.ngaySinh;\n    cin >> sv.diemA >> sv.diemB >> sv.diemC;\n    sv.gpa = (sv.diemA + sv.diemB + sv.diemC) / 3.0;\n    cin.ignore(); // Xóa bộ nhớ đệm để tránh trôi lệnh getline tiếp theo\n}"
+  },
+  {
+    "chunk_id": "func_in_25_29",
+    "code_scope": "function_in",
+    "func_name": "in",
+    "start_line": 25,
+    "end_line": 29,
+    "raw_text": "void in(SinhVien sv) {\n    cout << \"Ten: \" << sv.ten << \" | Ngay sinh: \" << sv.ngaySinh << \" | \";\n    // Sử dụng fixed và setprecision để in điểm GPA chuẩn xác\n    cout << \"GPA: \" << fixed << setprecision(2) << sv.gpa << endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid in(SinhVien sv) {\n    cout << \"Ten: \" << sv.ten << \" | Ngay sinh: \" << sv.ngaySinh << \" | \";\n    // Sử dụng fixed và setprecision để in điểm GPA chuẩn xác\n    cout << \"GPA: \" << fixed << setprecision(2) << sv.gpa << endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_31_45",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 31,
+    "end_line": 45,
+    "raw_text": "int main() {\n    SinhVien ds[10];\n    int n = 0;\n    // Đọc dữ liệu từ luồng vào cho đến khi hết [1694s]\n    if (cin >> n) {\n        cin.ignore();\n        for (int i = 0; i < n; i++) {\n            nhap(ds[i]);\n        }\n        for (int i = 0; i < n; i++) {\n            in(ds[i]);\n        }\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    SinhVien ds[10];\n    int n = 0;\n    // Đọc dữ liệu từ luồng vào cho đến khi hết [1694s]\n    if (cin >> n) {\n        cin.ignore();\n        for (int i = 0; i < n; i++) {\n            nhap(ds[i]);\n        }\n        for (int i = 0; i < n; i++) {\n            in(ds[i]);\n        }\n    }\n    return 0;\n}"
+  }
+]

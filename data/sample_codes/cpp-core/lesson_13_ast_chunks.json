@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_timUCLN_5_12",
+    "code_scope": "function_timUCLN",
+    "func_name": "timUCLN",
+    "start_line": 5,
+    "end_line": 12,
+    "raw_text": "int timUCLN(int a, int b) {\n    while (b != 0) {\n        int temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint timUCLN(int a, int b) {\n    while (b != 0) {\n        int temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a;\n}"
+  },
+  {
+    "chunk_id": "func_main_14_26",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 14,
+    "end_line": 26,
+    "raw_text": "int main() {\n    // Khởi tạo mảng 1 chiều ví dụ để minh họa bài tập mảng 1 chiều phần 2\n    int n = 5;\n    std::vector<int> a = {12, 18, 24, 30, 36};\n    \n    // Kiểm tra và tìm UCLN của 2 phần tử đầu tiên trong mảng\n    if (n >= 2) {\n        int ketQua = timUCLN(a[0], a[1]);\n        std::cout << \"UCLN cua 2 phan tu dau tien la: \" << ketQua << std::endl;\n    }\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng 1 chiều ví dụ để minh họa bài tập mảng 1 chiều phần 2\n    int n = 5;\n    std::vector<int> a = {12, 18, 24, 30, 36};\n    \n    // Kiểm tra và tìm UCLN của 2 phần tử đầu tiên trong mảng\n    if (n >= 2) {\n        int ketQua = timUCLN(a[0], a[1]);\n        std::cout << \"UCLN cua 2 phan tu dau tien la: \" << ketQua << std::endl;\n    }\n    \n    return 0;\n}"
+  }
+]

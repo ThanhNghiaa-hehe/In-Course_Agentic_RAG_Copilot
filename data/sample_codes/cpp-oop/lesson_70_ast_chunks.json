@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>"
+  },
+  {
+    "chunk_id": "func_timKiemNhiPhanNangCao_6_23",
+    "code_scope": "function_timKiemNhiPhanNangCao",
+    "func_name": "timKiemNhiPhanNangCao",
+    "start_line": 6,
+    "end_line": 23,
+    "raw_text": "void timKiemNhiPhanNangCao(const std::vector<int>& a, int x) {\n    // Sử dụng lower_bound để tìm phần tử đầu tiên lớn hơn hoặc bằng x\n    auto it_lower = std::lower_bound(a.begin(), a.end(), x);\n    // Sử dụng upper_bound để tìm phần tử đầu tiên lớn hơn x\n    auto it_upper = std::upper_bound(a.begin(), a.end(), x);\n\n    if (it_lower != a.end()) {\n        std::cout << \"Lower bound của \" << x << \" tại vị trí: \" << (it_lower - a.begin()) << \"\\n\";\n    } else {\n        std::cout << \"Không tìm thấy lower bound\\n\";\n    }\n\n    if (it_upper != a.end()) {\n        std::cout << \"Upper bound của \" << x << \" tại vị trí: \" << (it_upper - a.begin()) << \"\\n\";\n    } else {\n        std::cout << \"Không tìm thấy upper bound\\n\";\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nvoid timKiemNhiPhanNangCao(const std::vector<int>& a, int x) {\n    // Sử dụng lower_bound để tìm phần tử đầu tiên lớn hơn hoặc bằng x\n    auto it_lower = std::lower_bound(a.begin(), a.end(), x);\n    // Sử dụng upper_bound để tìm phần tử đầu tiên lớn hơn x\n    auto it_upper = std::upper_bound(a.begin(), a.end(), x);\n\n    if (it_lower != a.end()) {\n        std::cout << \"Lower bound của \" << x << \" tại vị trí: \" << (it_lower - a.begin()) << \"\\n\";\n    } else {\n        std::cout << \"Không tìm thấy lower bound\\n\";\n    }\n\n    if (it_upper != a.end()) {\n        std::cout << \"Upper bound của \" << x << \" tại vị trí: \" << (it_upper - a.begin()) << \"\\n\";\n    } else {\n        std::cout << \"Không tìm thấy upper bound\\n\";\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_25_34",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 25,
+    "end_line": 34,
+    "raw_text": "int main() {\n    // Khởi tạo mảng đã sắp xếp để dùng tìm kiếm nhị phân\n    std::vector<int> a = {1, 2, 4, 4, 4, 7, 9};\n    int x = 4;\n    \n    // Gọi hàm thực thi\n    timKiemNhiPhanNangCao(a, x);\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng đã sắp xếp để dùng tìm kiếm nhị phân\n    std::vector<int> a = {1, 2, 4, 4, 4, 7, 9};\n    int x = 4;\n    \n    // Gọi hàm thực thi\n    timKiemNhiPhanNangCao(a, x);\n    \n    return 0;\n}"
+  }
+]

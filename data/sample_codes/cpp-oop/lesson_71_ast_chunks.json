@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>"
+  },
+  {
+    "chunk_id": "func_xu_ly_xau_6_11",
+    "code_scope": "function_xu_ly_xau",
+    "func_name": "xu_ly_xau",
+    "start_line": 6,
+    "end_line": 11,
+    "raw_text": "void xu_ly_xau(std::string &s) {\n    for (size_t i = 0; i < s.length(); ++i) {\n        // Chuyển ký tự hoa sang thường sử dụng kỹ năng xử lý xâu\n        s[i] = tolower(s[i]);\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>\n\n// [Function Implementation]\nvoid xu_ly_xau(std::string &s) {\n    for (size_t i = 0; i < s.length(); ++i) {\n        // Chuyển ký tự hoa sang thường sử dụng kỹ năng xử lý xâu\n        s[i] = tolower(s[i]);\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_13_23",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 23,
+    "raw_text": "int main() {\n    // Khai báo xâu S theo kỹ năng xử lý xâu nâng cao\n    std::string s = \"Lap Trinh C++ OOP\";\n    \n    // Gọi hàm xử lý\n    xu_ly_xau(s);\n    \n    // In kết quả xâu sau khi xử lý\n    std::cout << \"Xau sau khi chuan hoa: \" << s << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>\n\n// [Function Implementation]\nint main() {\n    // Khai báo xâu S theo kỹ năng xử lý xâu nâng cao\n    std::string s = \"Lap Trinh C++ OOP\";\n    \n    // Gọi hàm xử lý\n    xu_ly_xau(s);\n    \n    // In kết quả xâu sau khi xử lý\n    std::cout << \"Xau sau khi chuan hoa: \" << s << std::endl;\n    return 0;\n}"
+  }
+]

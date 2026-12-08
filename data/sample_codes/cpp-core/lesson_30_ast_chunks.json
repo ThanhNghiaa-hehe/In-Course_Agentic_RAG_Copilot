@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_lomutoPartition_4_15",
+    "code_scope": "function_lomutoPartition",
+    "func_name": "lomutoPartition",
+    "start_line": 4,
+    "end_line": 15,
+    "raw_text": "int lomutoPartition(int arr[], int low, int high) {\n    int pivot = arr[high];\n    int i = (low - 1);\n    for (int j = low; j <= high - 1; j++) {\n        if (arr[j] <= pivot) {\n            i++;\n            std::swap(arr[i], arr[j]);\n        }\n    }\n    std::swap(arr[i + 1], arr[high]);\n    return (i + 1);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint lomutoPartition(int arr[], int low, int high) {\n    int pivot = arr[high];\n    int i = (low - 1);\n    for (int j = low; j <= high - 1; j++) {\n        if (arr[j] <= pivot) {\n            i++;\n            std::swap(arr[i], arr[j]);\n        }\n    }\n    std::swap(arr[i + 1], arr[high]);\n    return (i + 1);\n}"
+  },
+  {
+    "chunk_id": "func_quickSort_18_24",
+    "code_scope": "function_quickSort",
+    "func_name": "quickSort",
+    "start_line": 18,
+    "end_line": 24,
+    "raw_text": "void quickSort(int arr[], int low, int high) {\n    if (low < high) {\n        int pi = lomutoPartition(arr, low, high);\n        quickSort(arr, low, pi - 1);\n        quickSort(arr, pi + 1, high);\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nvoid quickSort(int arr[], int low, int high) {\n    if (low < high) {\n        int pi = lomutoPartition(arr, low, high);\n        quickSort(arr, low, pi - 1);\n        quickSort(arr, pi + 1, high);\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_26_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 26,
+    "end_line": 36,
+    "raw_text": "int main() {\n    int arr[] = {9, -3, 5, 2, 6, 8, -6, 1, 3};\n    int n = sizeof(arr) / sizeof(arr[0]);\n    quickSort(arr, 0, n - 1);\n    std::cout << \"Mang sau khi sap xếp QuickSort: \";\n    for (int i = 0; i < n; i++) {\n        std::cout << arr[i] << \" \";\n    }\n    std::cout << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int arr[] = {9, -3, 5, 2, 6, 8, -6, 1, 3};\n    int n = sizeof(arr) / sizeof(arr[0]);\n    quickSort(arr, 0, n - 1);\n    std::cout << \"Mang sau khi sap xếp QuickSort: \";\n    for (int i = 0; i < n; i++) {\n        std::cout << arr[i] << \" \";\n    }\n    std::cout << std::endl;\n    return 0;\n}"
+  }
+]

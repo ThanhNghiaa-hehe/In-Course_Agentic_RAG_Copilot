@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_laSoNguyenTo_4_10",
+    "code_scope": "function_laSoNguyenTo",
+    "func_name": "laSoNguyenTo",
+    "start_line": 4,
+    "end_line": 10,
+    "raw_text": "bool laSoNguyenTo(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; ++i) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nbool laSoNguyenTo(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; ++i) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}"
+  },
+  {
+    "chunk_id": "func_main_12_31",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 12,
+    "end_line": 31,
+    "raw_text": "int main() {\n    // Khởi tạo mảng 2 chiều mẫu kích thước 2x2\n    int a[2][2] = {\n        {2, 3},\n        {4, 5}\n    };\n    \n    int dem = 0;\n    // Duyệt qua từng phần tử của mảng 2 chiều để đếm số nguyên tố\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 2; ++j) {\n            if (laSoNguyenTo(a[i][j])) {\n                dem++;\n            }\n        }\n    }\n    \n    std::cout << \"So luong so nguyen to trong ma tran: \" << dem << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng 2 chiều mẫu kích thước 2x2\n    int a[2][2] = {\n        {2, 3},\n        {4, 5}\n    };\n    \n    int dem = 0;\n    // Duyệt qua từng phần tử của mảng 2 chiều để đếm số nguyên tố\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 2; ++j) {\n            if (laSoNguyenTo(a[i][j])) {\n                dem++;\n            }\n        }\n    }\n    \n    std::cout << \"So luong so nguyen to trong ma tran: \" << dem << std::endl;\n    return 0;\n}"
+  }
+]

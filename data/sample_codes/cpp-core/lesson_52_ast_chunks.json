@@ -1,0 +1,36 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "struct_specifier_6_10",
+    "code_scope": "type_struct_specifier",
+    "start_line": 6,
+    "end_line": 10,
+    "raw_text": "struct SinhVien {\n    std::string maSV;\n    std::string hoTen;\n    double gpa;\n};",
+    "context_code": "struct SinhVien {\n    std::string maSV;\n    std::string hoTen;\n    double gpa;\n};"
+  },
+  {
+    "chunk_id": "func_nhapSinhVien_13_21",
+    "code_scope": "function_nhapSinhVien",
+    "func_name": "nhapSinhVien",
+    "start_line": 13,
+    "end_line": 21,
+    "raw_text": "void nhapSinhVien(SinhVien &sv) {\n    std::cout << \"Nhap ma SV: \";\n    std::cin >> sv.maSV;\n    std::cin.ignore();\n    std::cout << \"Nhap ho ten: \";\n    std::getline(std::cin, sv.hoTen);\n    std::cout << \"Nhap GPA: \";\n    std::cin >> sv.gpa;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid nhapSinhVien(SinhVien &sv) {\n    std::cout << \"Nhap ma SV: \";\n    std::cin >> sv.maSV;\n    std::cin.ignore();\n    std::cout << \"Nhap ho ten: \";\n    std::getline(std::cin, sv.hoTen);\n    std::cout << \"Nhap GPA: \";\n    std::cin >> sv.gpa;\n}"
+  },
+  {
+    "chunk_id": "func_main_23_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 23,
+    "end_line": 36,
+    "raw_text": "int main() {\n    int n = 0;\n    std::cout << \"Nhap so luong sinh vien: \";\n    std::cin >> n;\n    \n    std::vector<SinhVien> danhSach(n);\n    for (int i = 0; i < n; ++i) {\n        std::cout << \"\\nNhap thong tin sinh vien thu \" << i + 1 << \":\\n\";\n        nhapSinhVien(danhSach[i]);\n    }\n    \n    std::cout << \"\\nDanh sach sinh vien da nhap xong.\\n\";\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    int n = 0;\n    std::cout << \"Nhap so luong sinh vien: \";\n    std::cin >> n;\n    \n    std::vector<SinhVien> danhSach(n);\n    for (int i = 0; i < n; ++i) {\n        std::cout << \"\\nNhap thong tin sinh vien thu \" << i + 1 << \":\\n\";\n        nhapSinhVien(danhSach[i]);\n    }\n    \n    std::cout << \"\\nDanh sach sinh vien da nhap xong.\\n\";\n    return 0;\n}"
+  }
+]

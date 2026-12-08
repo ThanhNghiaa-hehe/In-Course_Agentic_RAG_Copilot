@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_printResult_11_17",
+    "code_scope": "function_printResult",
+    "func_name": "printResult",
+    "start_line": 11,
+    "end_line": 17,
+    "raw_text": "void printResult() {\n    for (int i = 1; i <= n; i++) {\n        // In ra con hậu ở hàng thứ i nằm ở cột x[i]\n        cout << \"Con hau o hang thu \" << i << \" nam o cot \" << x[i] << endl;\n    }\n    cout << \"-----------------\" << endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid printResult() {\n    for (int i = 1; i <= n; i++) {\n        // In ra con hậu ở hàng thứ i nằm ở cột x[i]\n        cout << \"Con hau o hang thu \" << i << \" nam o cot \" << x[i] << endl;\n    }\n    cout << \"-----------------\" << endl;\n}"
+  },
+  {
+    "chunk_id": "func_solve_20_39",
+    "code_scope": "function_solve",
+    "func_name": "solve",
+    "start_line": 20,
+    "end_line": 39,
+    "raw_text": "void solve(int i) {\n    for (int j = 1; j <= n; j++) {\n        // Kiểm tra xem cột j, đường chéo xuôi (i-j+n) và đường chéo ngược (i+j-1) có trống không\n        if (col[j] && d1[i - j + n] && d2[i + j - 1]) {\n            x[i] = j; // Gán quân hậu hàng i vào cột j\n            \n            // Đánh dấu cột và các đường chéo đã bị chiếm giữ\n            col[j] = d1[i - j + n] = d2[i + j - 1] = false;\n\n            if (i == n) {\n                printResult(); // Nếu đã xếp đến hàng cuối cùng thì in kết quả\n            } else {\n                solve(i + 1); // Gọi đệ quy thử cho hàng tiếp theo\n            }\n\n            // Bước quay lui: Trả lại trạng thái ban đầu để thử các khả năng khác\n            col[j] = d1[i - j + n] = d2[i + j - 1] = true;\n        }\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid solve(int i) {\n    for (int j = 1; j <= n; j++) {\n        // Kiểm tra xem cột j, đường chéo xuôi (i-j+n) và đường chéo ngược (i+j-1) có trống không\n        if (col[j] && d1[i - j + n] && d2[i + j - 1]) {\n            x[i] = j; // Gán quân hậu hàng i vào cột j\n            \n            // Đánh dấu cột và các đường chéo đã bị chiếm giữ\n            col[j] = d1[i - j + n] = d2[i + j - 1] = false;\n\n            if (i == n) {\n                printResult(); // Nếu đã xếp đến hàng cuối cùng thì in kết quả\n            } else {\n                solve(i + 1); // Gọi đệ quy thử cho hàng tiếp theo\n            }\n\n            // Bước quay lui: Trả lại trạng thái ban đầu để thử các khả năng khác\n            col[j] = d1[i - j + n] = d2[i + j - 1] = true;\n        }\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_41_54",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 41,
+    "end_line": 54,
+    "raw_text": "int main() {\n    // Nhập kích thước bàn cờ n x n\n    n = 4;\n\n    // Khởi tạo ban đầu: tất cả các cột và đường chéo đều trống (true)\n    for (int i = 1; i < 100; i++) {\n        col[i] = d1[i] = d2[i] = true;\n    }\n\n    // Bắt đầu thuật toán quay lui từ hàng thứ 1\n    solve(1);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Nhập kích thước bàn cờ n x n\n    n = 4;\n\n    // Khởi tạo ban đầu: tất cả các cột và đường chéo đều trống (true)\n    for (int i = 1; i < 100; i++) {\n        col[i] = d1[i] = d2[i] = true;\n    }\n\n    // Bắt đầu thuật toán quay lui từ hàng thứ 1\n    solve(1);\n\n    return 0;\n}"
+  }
+]

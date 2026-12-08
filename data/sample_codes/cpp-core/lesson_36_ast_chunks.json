@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_power_7_16",
+    "code_scope": "function_power",
+    "func_name": "power",
+    "start_line": 7,
+    "end_line": 16,
+    "raw_text": "long long power(long long a, long long b, long long m) {\n    long long res = 1;\n    a %= m;\n    while (b > 0) {\n        if (b % 2 == 1) res = (res * a) % m;\n        a = (a * a) % m;\n        b /= 2;\n    }\n    return res;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long power(long long a, long long b, long long m) {\n    long long res = 1;\n    a %= m;\n    while (b > 0) {\n        if (b % 2 == 1) res = (res * a) % m;\n        a = (a * a) % m;\n        b /= 2;\n    }\n    return res;\n}"
+  },
+  {
+    "chunk_id": "func_modularInverse_20_24",
+    "code_scope": "function_modularInverse",
+    "func_name": "modularInverse",
+    "start_line": 20,
+    "end_line": 24,
+    "raw_text": "long long modularInverse(long long n, long long m) {\n    // Theo định lý Euler/Fermat: n^(phi(m)-1) % m\n    // Nếu m nguyên tố, phi(m) = m - 1, nên nghịch đảo là n^(m-2) % m\n    return power(n, m - 2, m);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long modularInverse(long long n, long long m) {\n    // Theo định lý Euler/Fermat: n^(phi(m)-1) % m\n    // Nếu m nguyên tố, phi(m) = m - 1, nên nghịch đảo là n^(m-2) % m\n    return power(n, m - 2, m);\n}"
+  },
+  {
+    "chunk_id": "func_main_26_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 26,
+    "end_line": 36,
+    "raw_text": "int main() {\n    long long a = 5, b = 13, m = 1000000007;\n\n    // Tính lũy thừa tận cùng hoặc modulo lớn\n    cout << \"Ket qua luy thua: \" << power(a, b, m) << endl;\n\n    // Tính nghịch đảo modulo để phục vụ tính tổ hợp chập k của n (nCr)\n    cout << \"Nghich dao modulo cua \" << a << \" la: \" << modularInverse(a, m) << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    long long a = 5, b = 13, m = 1000000007;\n\n    // Tính lũy thừa tận cùng hoặc modulo lớn\n    cout << \"Ket qua luy thua: \" << power(a, b, m) << endl;\n\n    // Tính nghịch đảo modulo để phục vụ tính tổ hợp chập k của n (nCr)\n    cout << \"Nghich dao modulo cua \" << a << \" la: \" << modularInverse(a, m) << endl;\n\n    return 0;\n}"
+  }
+]

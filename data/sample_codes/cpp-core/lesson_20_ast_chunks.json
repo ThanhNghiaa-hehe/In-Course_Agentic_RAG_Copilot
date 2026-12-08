@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_duyetBangIterator_5_10",
+    "code_scope": "function_duyetBangIterator",
+    "func_name": "duyetBangIterator",
+    "start_line": 5,
+    "end_line": 10,
+    "raw_text": "void duyetBangIterator(std::vector<int>& v) {\n    // it++ dịch chuyển iterator từng bước qua các phần tử\n    for (std::vector<int>::iterator it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \"; // Giải tham chiếu iterator để lấy giá trị\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid duyetBangIterator(std::vector<int>& v) {\n    // it++ dịch chuyển iterator từng bước qua các phần tử\n    for (std::vector<int>::iterator it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \"; // Giải tham chiếu iterator để lấy giá trị\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_12_31",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 12,
+    "end_line": 31,
+    "raw_text": "int main() {\n    // Khai báo vector (mảng động) và thêm phần tử bằng push_back\n    std::vector<int> v;\n    v.push_back(10);\n    v.push_back(20);\n    v.push_back(30);\n\n    // Lấy số lượng phần tử hiện có bằng hàm size()\n    std::cout << \"Kich thuoc vector: \" << v.size() << std::endl;\n\n    // Duyệt vector bằng range-based for loop\n    for (int x : v) {\n        std::cout << x << \" \";\n    }\n\n    std::cout << \"\\nDuyet bang iterator: \";\n    duyetBangIterator(v);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khai báo vector (mảng động) và thêm phần tử bằng push_back\n    std::vector<int> v;\n    v.push_back(10);\n    v.push_back(20);\n    v.push_back(30);\n\n    // Lấy số lượng phần tử hiện có bằng hàm size()\n    std::cout << \"Kich thuoc vector: \" << v.size() << std::endl;\n\n    // Duyệt vector bằng range-based for loop\n    for (int x : v) {\n        std::cout << x << \" \";\n    }\n\n    std::cout << \"\\nDuyet bang iterator: \";\n    duyetBangIterator(v);\n\n    return 0;\n}"
+  }
+]

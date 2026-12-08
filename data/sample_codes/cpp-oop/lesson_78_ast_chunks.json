@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_isPrimeDigit_5_15",
+    "code_scope": "function_isPrimeDigit",
+    "func_name": "isPrimeDigit",
+    "start_line": 5,
+    "end_line": 15,
+    "raw_text": "bool isPrimeDigit(int n) {\n    switch (n) {\n        case 2:\n        case 3:\n        case 5:\n        case 7:\n            return true;\n        default:\n            return false;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nbool isPrimeDigit(int n) {\n    switch (n) {\n        case 2:\n        case 3:\n        case 5:\n        case 7:\n            return true;\n        default:\n            return false;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_checkTriangle_19_26",
+    "code_scope": "function_checkTriangle",
+    "func_name": "checkTriangle",
+    "start_line": 19,
+    "end_line": 26,
+    "raw_text": "void checkTriangle(int a, int b, int c) {\n    // Kiem tra 3 canh duong va tong 2 canh lon hon canh con lai\n    if (a > 0 && b > 0 && c > 0 && (a + b > c) && (a + c > b) && (b + c > a)) {\n        std::cout << \"Yes\" << std::endl;\n    } else {\n        std::cout << \"No\" << std::endl;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nvoid checkTriangle(int a, int b, int c) {\n    // Kiem tra 3 canh duong va tong 2 canh lon hon canh con lai\n    if (a > 0 && b > 0 && c > 0 && (a + b > c) && (a + c > b) && (b + c > a)) {\n        std::cout << \"Yes\" << std::endl;\n    } else {\n        std::cout << \"No\" << std::endl;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_28_41",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 28,
+    "end_line": 41,
+    "raw_text": "int main() {\n    int num = 7;\n    \n    // Kiem tra so nguyen to mot chu so\n    if (isPrimeDigit(num)) {\n        std::cout << num << \" la so nguyen to mot chu so\" << std::endl;\n    }\n\n    // Kiem tra tam giac voi 3 canh cho truoc\n    int x = 3, y = 4, z = 5;\n    checkTriangle(x, y, z);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int num = 7;\n    \n    // Kiem tra so nguyen to mot chu so\n    if (isPrimeDigit(num)) {\n        std::cout << num << \" la so nguyen to mot chu so\" << std::endl;\n    }\n\n    // Kiem tra tam giac voi 3 canh cho truoc\n    int x = 3, y = 4, z = 5;\n    checkTriangle(x, y, z);\n\n    return 0;\n}"
+  }
+]

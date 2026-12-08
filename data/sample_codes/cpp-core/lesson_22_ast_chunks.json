@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <set>\n#include <set>",
+    "context_code": "#include <iostream>\n#include <set>\n#include <set>"
+  },
+  {
+    "chunk_id": "func_printSet_5_11",
+    "code_scope": "function_printSet",
+    "func_name": "printSet",
+    "start_line": 5,
+    "end_line": 11,
+    "raw_text": "void printSet(const std::set<int>& s) {\n    // Sử dụng vòng lặp for-each để duyệt qua set\n    for (int x : s) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <set>\n#include <set>\n\n// [Function Implementation]\nvoid printSet(const std::set<int>& s) {\n    // Sử dụng vòng lặp for-each để duyệt qua set\n    for (int x : s) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}"
+  },
+  {
+    "chunk_id": "func_main_13_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 36,
+    "raw_text": "int main() {\n    // Khởi tạo set để lưu trữ tập hợp các số duy nhất theo thứ tự tăng dần\n    std::set<int> mySet;\n\n    // Thêm các phần tử vào set bằng hàm insert\n    mySet.insert(300);\n    mySet.insert(100);\n    mySet.insert(200);\n    mySet.insert(100); // Phần tử trùng lặp sẽ bị bỏ qua\n\n    std::cout << \"Cac phan tu trong set (da sap xep va duy nhat): \";\n    printSet(mySet);\n\n    // Sử dụng hàm find để tìm kiếm phần tử\n    auto it = mySet.find(200);\n    if (it != mySet.end()) {\n        std::cout << \"Tim thay phan tu: \" << *it << \"\\n\";\n    }\n\n    // In ra số lượng phần tử hiện tại trong set\n    std::cout << \"So luong phan tu: \" << mySet.size() << \"\\n\";\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <set>\n#include <set>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo set để lưu trữ tập hợp các số duy nhất theo thứ tự tăng dần\n    std::set<int> mySet;\n\n    // Thêm các phần tử vào set bằng hàm insert\n    mySet.insert(300);\n    mySet.insert(100);\n    mySet.insert(200);\n    mySet.insert(100); // Phần tử trùng lặp sẽ bị bỏ qua\n\n    std::cout << \"Cac phan tu trong set (da sap xep va duy nhat): \";\n    printSet(mySet);\n\n    // Sử dụng hàm find để tìm kiếm phần tử\n    auto it = mySet.find(200);\n    if (it != mySet.end()) {\n        std::cout << \"Tim thay phan tu: \" << *it << \"\\n\";\n    }\n\n    // In ra số lượng phần tử hiện tại trong set\n    std::cout << \"So luong phan tu: \" << mySet.size() << \"\\n\";\n\n    return 0;\n}"
+  }
+]

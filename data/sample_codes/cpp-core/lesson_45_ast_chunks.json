@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <deque>\n#include <deque>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <deque>\n#include <deque>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_slidingWindowMax_7_30",
+    "code_scope": "function_slidingWindowMax",
+    "func_name": "slidingWindowMax",
+    "start_line": 7,
+    "end_line": 30,
+    "raw_text": "void slidingWindowMax(const std::vector<int>& a, int k) {\n    std::deque<int> dq; // Luu tru chi so (index) cua cac phan tu\n\n    for (int i = 0; i < a.size(); ++i) {\n        // Loai bo chi so phan tu da nam ngoai cua so truot hien tai\n        if (!dq.empty() && dq.front() <= i - k) {\n            dq.pop_front();\n        }\n\n        // Duy tri deque giam dan: loai bo cac phan tu nho hon phan tu hien tai\n        while (!dq.empty() && a[dq.back()] <= a[i]) {\n            dq.pop_back();\n        }\n\n        // Them chi so hien tai vao cuoi deque\n        dq.push_back(i);\n\n        // In ra phan tu lon nhat cua cua so (luon nam o dau deque)\n        if (i >= k - 1) {\n            std::cout << a[dq.front()] << \" \";\n        }\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <deque>\n#include <deque>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid slidingWindowMax(const std::vector<int>& a, int k) {\n    std::deque<int> dq; // Luu tru chi so (index) cua cac phan tu\n\n    for (int i = 0; i < a.size(); ++i) {\n        // Loai bo chi so phan tu da nam ngoai cua so truot hien tai\n        if (!dq.empty() && dq.front() <= i - k) {\n            dq.pop_front();\n        }\n\n        // Duy tri deque giam dan: loai bo cac phan tu nho hon phan tu hien tai\n        while (!dq.empty() && a[dq.back()] <= a[i]) {\n            dq.pop_back();\n        }\n\n        // Them chi so hien tai vao cuoi deque\n        dq.push_back(i);\n\n        // In ra phan tu lon nhat cua cua so (luon nam o dau deque)\n        if (i >= k - 1) {\n            std::cout << a[dq.front()] << \" \";\n        }\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_32_53",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 32,
+    "end_line": 53,
+    "raw_text": "int main() {\n    // Minh hoa cac thao tac co ban cua deque (hang doi hai dau)\n    std::deque<int> q;\n    \n    // Them phan tu vao ca hai dau\n    q.push_back(10);  // [10]\n    q.push_front(20); // [20, 10]\n    q.push_back(5);   // [20, 10, 5]\n\n    if (!q.empty()) {\n        std::cout << \"Dau hang doi: \" << q.front() << std::endl;\n        std::cout << \"Cuoi hang doi: \" << q.back() << std::endl;\n    }\n\n    // Ung dung: Tim max trong cua so truot\n    std::vector<int> arr = {7, 3, 1, 2, 8, 6, 4, 1, 0};\n    int k = 3;\n    std::cout << \"Ket qua Sliding Window Max (k=3): \";\n    slidingWindowMax(arr, k);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <deque>\n#include <deque>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Minh hoa cac thao tac co ban cua deque (hang doi hai dau)\n    std::deque<int> q;\n    \n    // Them phan tu vao ca hai dau\n    q.push_back(10);  // [10]\n    q.push_front(20); // [20, 10]\n    q.push_back(5);   // [20, 10, 5]\n\n    if (!q.empty()) {\n        std::cout << \"Dau hang doi: \" << q.front() << std::endl;\n        std::cout << \"Cuoi hang doi: \" << q.back() << std::endl;\n    }\n\n    // Ung dung: Tim max trong cua so truot\n    std::vector<int> arr = {7, 3, 1, 2, 8, 6, 4, 1, 0};\n    int k = 3;\n    std::cout << \"Ket qua Sliding Window Max (k=3): \";\n    slidingWindowMax(arr, k);\n\n    return 0;\n}"
+  }
+]

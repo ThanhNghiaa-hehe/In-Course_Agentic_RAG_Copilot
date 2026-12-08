@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_power_4_13",
+    "code_scope": "function_power",
+    "func_name": "power",
+    "start_line": 4,
+    "end_line": 13,
+    "raw_text": "long long power(long long a, long long b) {\n    long long res = 1;\n    a %= 1000000007;\n    while (b > 0) {\n        if (b & 1) res = (res * a) % 1000000007;\n        a = (a * a) % 1000000007;\n        b >>= 1;\n    }\n    return res;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nlong long power(long long a, long long b) {\n    long long res = 1;\n    a %= 1000000007;\n    while (b > 0) {\n        if (b & 1) res = (res * a) % 1000000007;\n        a = (a * a) % 1000000007;\n        b >>= 1;\n    }\n    return res;\n}"
+  },
+  {
+    "chunk_id": "func_main_15_20",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 15,
+    "end_line": 20,
+    "raw_text": "int main() {\n    // Khởi tạo cơ số và số mũ cho bài toán lý thuyết số\n    long long a = 2, b = 10;\n    std::cout << \"Ket qua luy thua nhi phan: \" << power(a, b) << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo cơ số và số mũ cho bài toán lý thuyết số\n    long long a = 2, b = 10;\n    std::cout << \"Ket qua luy thua nhi phan: \" << power(a, b) << std::endl;\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_print_result_10_15",
+    "code_scope": "function_print_result",
+    "func_name": "print_result",
+    "start_line": 10,
+    "end_line": 15,
+    "raw_text": "void print_result() {\n    for (int i = 1; i <= n; ++i) {\n        std::cout << x[i] << \" \";\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid print_result() {\n    for (int i = 1; i <= n; ++i) {\n        std::cout << x[i] << \" \";\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_backtrack_18_36",
+    "code_scope": "function_backtrack",
+    "func_name": "backtrack",
+    "start_line": 18,
+    "end_line": 36,
+    "raw_text": "void backtrack(int i) {\n    for (int j = 1; j <= n; ++j) {\n        // Kiem tra xem gia tri j da duoc su dung chua\n        if (!used[j]) {\n            x[i] = j;      // Ghi nhan ket qua tai vi tri i\n            used[j] = true; // Danh dau gia tri j da bi chiem cho\n\n            if (i == n) {\n                print_result(); // Neu da du cau hinh thi in ra\n            } else {\n                backtrack(i + 1); // De quy den vi tri tiep theo\n            }\n\n            // Buoc quan trong: Tra lai gia tri (Backtrack)\n            // Neu khong tra lai thi chi in duoc mot cau hinh duy nhat\n            used[j] = false;\n        }\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid backtrack(int i) {\n    for (int j = 1; j <= n; ++j) {\n        // Kiem tra xem gia tri j da duoc su dung chua\n        if (!used[j]) {\n            x[i] = j;      // Ghi nhan ket qua tai vi tri i\n            used[j] = true; // Danh dau gia tri j da bi chiem cho\n\n            if (i == n) {\n                print_result(); // Neu da du cau hinh thi in ra\n            } else {\n                backtrack(i + 1); // De quy den vi tri tiep theo\n            }\n\n            // Buoc quan trong: Tra lai gia tri (Backtrack)\n            // Neu khong tra lai thi chi in duoc mot cau hinh duy nhat\n            used[j] = false;\n        }\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_38_49",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 38,
+    "end_line": 49,
+    "raw_text": "int main() {\n    // Nhap n de tim hoan vi tu 1 den n\n    if (!(std::cin >> n)) n = 3;\n\n    // Khoi tao mang danh dau\n    for (int i = 0; i < 20; ++i) used[i] = false;\n\n    // Bat dau thuat toan tu vi tri dau tien\n    backtrack(1);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Nhap n de tim hoan vi tu 1 den n\n    if (!(std::cin >> n)) n = 3;\n\n    // Khoi tao mang danh dau\n    for (int i = 0; i < 20; ++i) used[i] = false;\n\n    // Bat dau thuat toan tu vi tri dau tien\n    backtrack(1);\n\n    return 0;\n}"
+  }
+]

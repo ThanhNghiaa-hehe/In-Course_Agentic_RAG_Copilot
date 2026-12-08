@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <queue>\n#include <queue>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <queue>\n#include <queue>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "func_generateBinaryNumbers_9_29",
+    "code_scope": "function_generateBinaryNumbers",
+    "func_name": "generateBinaryNumbers",
+    "start_line": 9,
+    "end_line": 29,
+    "raw_text": "void generateBinaryNumbers(int n) {\n    std::queue<std::string> q;\n\n    // Bat dau bang so nhi phan dau tien la \"1\" [454s]\n    q.push(\"1\");\n\n    for (int i = 0; i < n; ++i) {\n        // Lay phan tu o dau hang doi (front) [898s]\n        std::string current = q.front();\n        q.pop();\n\n        // In ra so nhi phan hien tai\n        std::cout << current << \" \";\n\n        // Tu so hien tai, sinh ra 2 so tiep theo bang cach them '0' va '1' [1334s]\n        // Cac so moi duoc day vao cuoi hang doi (push)\n        q.push(current + \"0\");\n        q.push(current + \"1\");\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <queue>\n#include <queue>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid generateBinaryNumbers(int n) {\n    std::queue<std::string> q;\n\n    // Bat dau bang so nhi phan dau tien la \"1\" [454s]\n    q.push(\"1\");\n\n    for (int i = 0; i < n; ++i) {\n        // Lay phan tu o dau hang doi (front) [898s]\n        std::string current = q.front();\n        q.pop();\n\n        // In ra so nhi phan hien tai\n        std::cout << current << \" \";\n\n        // Tu so hien tai, sinh ra 2 so tiep theo bang cach them '0' va '1' [1334s]\n        // Cac so moi duoc day vao cuoi hang doi (push)\n        q.push(current + \"0\");\n        q.push(current + \"1\");\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_31_40",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 31,
+    "end_line": 40,
+    "raw_text": "int main() {\n    int n;\n    std::cout << \"Nhap so luong so nhi phan can sinh: \";\n    n = 10; // Gia su sinh 10 so dau tien\n\n    // Goi ham thuc hien logic hang doi [1334s]\n    generateBinaryNumbers(n);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <queue>\n#include <queue>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    int n;\n    std::cout << \"Nhap so luong so nhi phan can sinh: \";\n    n = 10; // Gia su sinh 10 so dau tien\n\n    // Goi ham thuc hien logic hang doi [1334s]\n    generateBinaryNumbers(n);\n\n    return 0;\n}"
+  }
+]

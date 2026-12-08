@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <set>\n#include <set>\n#include <map>\n#include <map>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <set>\n#include <set>\n#include <map>\n#include <map>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_demSoLanXuatHien_12_22",
+    "code_scope": "function_demSoLanXuatHien",
+    "func_name": "demSoLanXuatHien",
+    "start_line": 12,
+    "end_line": 22,
+    "raw_text": "void demSoLanXuatHien(const vector<int>& arr) {\n    map<int, int> counts;\n    for (int x : arr) {\n        counts[x]++;\n    }\n    \n    // Duyet qua map bang iterator (chi dung ++ hoac --)\n    for (auto it = counts.begin(); it != counts.end(); ++it) {\n        cout << it->first << \" : \" << it->second << endl;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <set>\n#include <set>\n#include <map>\n#include <map>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid demSoLanXuatHien(const vector<int>& arr) {\n    map<int, int> counts;\n    for (int x : arr) {\n        counts[x]++;\n    }\n    \n    // Duyet qua map bang iterator (chi dung ++ hoac --)\n    for (auto it = counts.begin(); it != counts.end(); ++it) {\n        cout << it->first << \" : \" << it->second << endl;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_24_41",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 24,
+    "end_line": 41,
+    "raw_text": "int main() {\n    // Set: Luu tru cac gia tri duy nhat va tu dong sap xep\n    set<int> unique_elements;\n    unique_elements.insert(10);\n    unique_elements.insert(20);\n    unique_elements.insert(10); // Gia tri trung lap se bi loai bo\n\n    // Multiset: Cho phep luu tru cac gia tri trung nhau\n    multiset<int> multi_elements;\n    multi_elements.insert(5);\n    multi_elements.insert(5);\n    multi_elements.insert(15);\n\n    vector<int> data = {1, 2, 2, 3, 1, 4, 4, 4};\n    demSoLanXuatHien(data);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <set>\n#include <set>\n#include <map>\n#include <map>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Set: Luu tru cac gia tri duy nhat va tu dong sap xep\n    set<int> unique_elements;\n    unique_elements.insert(10);\n    unique_elements.insert(20);\n    unique_elements.insert(10); // Gia tri trung lap se bi loai bo\n\n    // Multiset: Cho phep luu tru cac gia tri trung nhau\n    multiset<int> multi_elements;\n    multi_elements.insert(5);\n    multi_elements.insert(5);\n    multi_elements.insert(15);\n\n    vector<int> data = {1, 2, 2, 3, 1, 4, 4, 4};\n    demSoLanXuatHien(data);\n\n    return 0;\n}"
+  }
+]

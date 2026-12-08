@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_5",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 5,
+    "raw_text": "#include <iostream>\n#include <queue>\n#include <queue>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <queue>\n#include <queue>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_tinhChiPhiNoiDay_8_25",
+    "code_scope": "function_tinhChiPhiNoiDay",
+    "func_name": "tinhChiPhiNoiDay",
+    "start_line": 8,
+    "end_line": 25,
+    "raw_text": "long long tinhChiPhiNoiDay(vector<int>& doDaiDay) {\n    // Khởi tạo hàng đợi ưu tiên min-heap\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : doDaiDay) {\n        pq.push(x);\n    }\n    \n    long long tongChiPhi = 0;\n    while (pq.size() > 1) {\n        int day1 = pq.top(); pq.pop();\n        int day2 = pq.top(); pq.pop();\n        \n        int dayMoi = day1 + day2;\n        tongChiPhi += dayMoi;\n        pq.push(dayMoi);\n    }\n    return tongChiPhi;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <queue>\n#include <queue>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nlong long tinhChiPhiNoiDay(vector<int>& doDaiDay) {\n    // Khởi tạo hàng đợi ưu tiên min-heap\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : doDaiDay) {\n        pq.push(x);\n    }\n    \n    long long tongChiPhi = 0;\n    while (pq.size() > 1) {\n        int day1 = pq.top(); pq.pop();\n        int day2 = pq.top(); pq.pop();\n        \n        int dayMoi = day1 + day2;\n        tongChiPhi += dayMoi;\n        pq.push(dayMoi);\n    }\n    return tongChiPhi;\n}"
+  },
+  {
+    "chunk_id": "func_main_27_40",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 27,
+    "end_line": 40,
+    "raw_text": "int main() {\n    // Khai báo priority_queue mặc định là max-heap\n    priority_queue<int> pqMax;\n    pqMax.push(10);\n    pqMax.push(20);\n    pqMax.push(5);\n    \n    cout << \"Phan tu lon nhat trong hang doi uu tien: \" << pqMax.top() << endl;\n    \n    vector<int> mangDay = {4, 3, 2, 6};\n    cout << \"Tong chi phi noi day la: \" << tinhChiPhiNoiDay(mangDay) << endl;\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <queue>\n#include <queue>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Khai báo priority_queue mặc định là max-heap\n    priority_queue<int> pqMax;\n    pqMax.push(10);\n    pqMax.push(20);\n    pqMax.push(5);\n    \n    cout << \"Phan tu lon nhat trong hang doi uu tien: \" << pqMax.top() << endl;\n    \n    vector<int> mangDay = {4, 3, 2, 6};\n    cout << \"Tong chi phi noi day la: \" << tinhChiPhiNoiDay(mangDay) << endl;\n    \n    return 0;\n}"
+  }
+]

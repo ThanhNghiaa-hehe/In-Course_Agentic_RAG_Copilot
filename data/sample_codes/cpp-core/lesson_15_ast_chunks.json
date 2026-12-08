@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_tinhPrefixSum1D_5_12",
+    "code_scope": "function_tinhPrefixSum1D",
+    "func_name": "tinhPrefixSum1D",
+    "start_line": 5,
+    "end_line": 12,
+    "raw_text": "std::vector<int> tinhPrefixSum1D(const std::vector<int>& a) {\n    int n = a.size();\n    std::vector<int> pref(n + 1, 0);\n    for (int i = 0; i < n; ++i) {\n        pref[i + 1] = pref[i] + a[i];\n    }\n    return pref;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nstd::vector<int> tinhPrefixSum1D(const std::vector<int>& a) {\n    int n = a.size();\n    std::vector<int> pref(n + 1, 0);\n    for (int i = 0; i < n; ++i) {\n        pref[i + 1] = pref[i] + a[i];\n    }\n    return pref;\n}"
+  },
+  {
+    "chunk_id": "func_main_14_27",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 14,
+    "end_line": 27,
+    "raw_text": "int main() {\n    // Khởi tạo mảng ban đầu\n    std::vector<int> a = {2, 3, 3, 5, 6, 4, 1};\n    \n    // Gọi hàm tính mảng cộng dồn\n    std::vector<int> pref = tinhPrefixSum1D(a);\n    \n    // Truy vấn tổng từ chỉ số left tới right (giả sử 1-based)\n    int l = 1, r = 4;\n    int tong = pref[r] - pref[l - 1];\n    \n    std::cout << \"Tong tu \" << l << \" den \" << r << \" la: \" << tong << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng ban đầu\n    std::vector<int> a = {2, 3, 3, 5, 6, 4, 1};\n    \n    // Gọi hàm tính mảng cộng dồn\n    std::vector<int> pref = tinhPrefixSum1D(a);\n    \n    // Truy vấn tổng từ chỉ số left tới right (giả sử 1-based)\n    int l = 1, r = 4;\n    int tong = pref[r] - pref[l - 1];\n    \n    std::cout << \"Tong tu \" << l << \" den \" << r << \" la: \" << tong << std::endl;\n    return 0;\n}"
+  }
+]

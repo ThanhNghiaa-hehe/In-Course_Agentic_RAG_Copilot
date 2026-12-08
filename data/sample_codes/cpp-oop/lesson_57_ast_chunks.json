@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_gapDoiGiaTri_4_9",
+    "code_scope": "function_gapDoiGiaTri",
+    "func_name": "gapDoiGiaTri",
+    "start_line": 4,
+    "end_line": 9,
+    "raw_text": "void gapDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        // Toan tu * de truy cap vao gia tri tai o nho\n        *ptr = (*ptr) * 2;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nvoid gapDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        // Toan tu * de truy cap vao gia tri tai o nho\n        *ptr = (*ptr) * 2;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_11_38",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 11,
+    "end_line": 38,
+    "raw_text": "int main() {\n    // Khai bao bien va con tro (Transcript [496s])\n    int a = 10;\n    int* ptr = &a; // Toan tu & lay dia chi cua bien a\n\n    // Khai bao con tro null (Transcript [269s])\n    int* ptrNull = nullptr;\n\n    // Thay doi gia tri thong qua con tro (Transcript [781s])\n    *ptr = 20;\n\n    // Minh hoa moi quan he giua mang va con tro (Transcript [1528s], [1779s])\n    int arr[] = {1, 2, 3, 4, 5};\n    int* pArr = arr; // Ten mang la dia chi phan tu dau tien\n\n    std::cout << \"Gia tri a: \" << a << std::endl;\n    \n    // Goi ham truyen dia chi (Transcript [1055s])\n    gapDoiGiaTri(&a);\n    \n    // Duyet mang bang con tro (Transcript [1528s])\n    for (int i = 0; i < 5; ++i) {\n        // *(pArr + i) tuong duong voi arr[i]\n        std::cout << *(pArr + i) << \" \";\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    // Khai bao bien va con tro (Transcript [496s])\n    int a = 10;\n    int* ptr = &a; // Toan tu & lay dia chi cua bien a\n\n    // Khai bao con tro null (Transcript [269s])\n    int* ptrNull = nullptr;\n\n    // Thay doi gia tri thong qua con tro (Transcript [781s])\n    *ptr = 20;\n\n    // Minh hoa moi quan he giua mang va con tro (Transcript [1528s], [1779s])\n    int arr[] = {1, 2, 3, 4, 5};\n    int* pArr = arr; // Ten mang la dia chi phan tu dau tien\n\n    std::cout << \"Gia tri a: \" << a << std::endl;\n    \n    // Goi ham truyen dia chi (Transcript [1055s])\n    gapDoiGiaTri(&a);\n    \n    // Duyet mang bang con tro (Transcript [1528s])\n    for (int i = 0; i < 5; ++i) {\n        // *(pArr + i) tuong duong voi arr[i]\n        std::cout << *(pArr + i) << \" \";\n    }\n\n    return 0;\n}"
+  }
+]

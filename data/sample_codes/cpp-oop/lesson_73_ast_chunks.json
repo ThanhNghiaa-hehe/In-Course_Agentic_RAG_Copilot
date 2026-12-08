@@ -1,0 +1,45 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <algorithm>\n#include <iostream>\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <algorithm>\n#include <iostream>\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_uocNguyenToNhoNhat_9_16",
+    "code_scope": "function_uocNguyenToNhoNhat",
+    "func_name": "uocNguyenToNhoNhat",
+    "start_line": 9,
+    "end_line": 16,
+    "raw_text": "int uocNguyenToNhoNhat(int n) {\n    for (int d = 2; d * d <= n; ++d) {\n        if (n % d == 0) {\n            return d;\n        }\n    }\n    return n;\n}",
+    "context_code": "// [Header Context]\n#include <algorithm>\n#include <iostream>\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint uocNguyenToNhoNhat(int n) {\n    for (int d = 2; d * d <= n; ++d) {\n        if (n % d == 0) {\n            return d;\n        }\n    }\n    return n;\n}"
+  },
+  {
+    "chunk_id": "struct_specifier_19_23",
+    "code_scope": "type_struct_specifier",
+    "start_line": 19,
+    "end_line": 23,
+    "raw_text": "struct ThiSinh {\n    string ma;\n    string ten;\n    double gpa;\n};",
+    "context_code": "struct ThiSinh {\n    string ma;\n    string ten;\n    double gpa;\n};"
+  },
+  {
+    "chunk_id": "func_compareThiSinh_25_30",
+    "code_scope": "function_compareThiSinh",
+    "func_name": "compareThiSinh",
+    "start_line": 25,
+    "end_line": 30,
+    "raw_text": "bool compareThiSinh(const ThiSinh& a, const ThiSinh& b) {\n    if (a.gpa != b.gpa) {\n        return a.gpa > b.gpa;\n    }\n    return a.ma < b.ma;\n}",
+    "context_code": "// [Header Context]\n#include <algorithm>\n#include <iostream>\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nbool compareThiSinh(const ThiSinh& a, const ThiSinh& b) {\n    if (a.gpa != b.gpa) {\n        return a.gpa > b.gpa;\n    }\n    return a.ma < b.ma;\n}"
+  },
+  {
+    "chunk_id": "func_main_32_50",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 32,
+    "end_line": 50,
+    "raw_text": "int main() {\n    int n = 36;\n    while (n != 1) {\n        int d = uocNguyenToNhoNhat(n);\n        cout << d << \" \";\n        n /= d;\n    }\n    cout << endl;\n\n    vector<ThiSinh> ds = {\n        {\"TS01\", \"Nguyen Van A\", 3.45},\n        {\"TS02\", \"Le Thi B\", 3.80},\n    };\n    sort(ds.begin(), ds.end(), compareThiSinh);\n    for (const auto& ts : ds) {\n        cout << ts.ma << \" \" << ts.ten << \" \" << ts.gpa << endl;\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <algorithm>\n#include <iostream>\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    int n = 36;\n    while (n != 1) {\n        int d = uocNguyenToNhoNhat(n);\n        cout << d << \" \";\n        n /= d;\n    }\n    cout << endl;\n\n    vector<ThiSinh> ds = {\n        {\"TS01\", \"Nguyen Van A\", 3.45},\n        {\"TS02\", \"Le Thi B\", 3.80},\n    };\n    sort(ds.begin(), ds.end(), compareThiSinh);\n    for (const auto& ts : ds) {\n        cout << ts.ma << \" \" << ts.ten << \" \" << ts.gpa << endl;\n    }\n    return 0;\n}"
+  }
+]

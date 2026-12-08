@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_kiemTraSoChan_4_7",
+    "code_scope": "function_kiemTraSoChan",
+    "func_name": "kiemTraSoChan",
+    "start_line": 4,
+    "end_line": 7,
+    "raw_text": "bool kiemTraSoChan(int n) {\n    // Nếu bit cuối cùng là 0 thì là số chẵn (n & 1 == 0)\n    return (n & 1) == 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nbool kiemTraSoChan(int n) {\n    // Nếu bit cuối cùng là 0 thì là số chẵn (n & 1 == 0)\n    return (n & 1) == 0;\n}"
+  },
+  {
+    "chunk_id": "func_main_9_25",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 9,
+    "end_line": 25,
+    "raw_text": "int main() {\n    int a = 8;\n    \n    // Toán tử dịch phải bit (Right Shift)\n    // a >> 1 tương đương với a chia cho 2 mũ 1\n    int ketQua = a >> 1;\n    \n    std::cout << \"Gia tri sau khi dich phai: \" << ketQua << std::endl;\n    \n    if (kiemTraSoChan(a)) {\n        std::cout << a << \" la so chan.\\n\";\n    } else {\n        std::cout << a << \" la so le.\\n\";\n    }\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int a = 8;\n    \n    // Toán tử dịch phải bit (Right Shift)\n    // a >> 1 tương đương với a chia cho 2 mũ 1\n    int ketQua = a >> 1;\n    \n    std::cout << \"Gia tri sau khi dich phai: \" << ketQua << std::endl;\n    \n    if (kiemTraSoChan(a)) {\n        std::cout << a << \" la so chan.\\n\";\n    } else {\n        std::cout << a << \" la so le.\\n\";\n    }\n    \n    return 0;\n}"
+  }
+]

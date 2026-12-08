@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <map>\n#include <map>\n#include <algorithm>\n#include <algorithm>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <map>\n#include <map>\n#include <algorithm>\n#include <algorithm>"
+  },
+  {
+    "chunk_id": "func_formatCode_8_15",
+    "code_scope": "function_formatCode",
+    "func_name": "formatCode",
+    "start_line": 8,
+    "end_line": 15,
+    "raw_text": "std::string formatCode(int id) {\n    std::string temp = std::to_string(id);\n    // Đảm bảo mã đủ 4 chữ số bằng cách thêm số 0 vào đầu\n    while (temp.size() < 4) {\n        temp = \"0\" + temp;\n    }\n    return \"PTIT-\" + temp;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <map>\n#include <map>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nstd::string formatCode(int id) {\n    std::string temp = std::to_string(id);\n    // Đảm bảo mã đủ 4 chữ số bằng cách thêm số 0 vào đầu\n    while (temp.size() < 4) {\n        temp = \"0\" + temp;\n    }\n    return \"PTIT-\" + temp;\n}"
+  },
+  {
+    "chunk_id": "func_main_17_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 17,
+    "end_line": 36,
+    "raw_text": "int main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(NULL);\n\n    int n;\n    if (std::cin >> n) {\n        std::vector<std::string> danhSach;\n        for (int i = 1; i <= n; ++i) {\n            std::string code = formatCode(i);\n            danhSach.push_back(code);\n        }\n\n        // In ra danh sách các mã đã chuẩn hóa từ đề thi PTIT\n        for (const auto& s : danhSach) {\n            std::cout << s << \"\\n\";\n        }\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <map>\n#include <map>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(NULL);\n\n    int n;\n    if (std::cin >> n) {\n        std::vector<std::string> danhSach;\n        for (int i = 1; i <= n; ++i) {\n            std::string code = formatCode(i);\n            danhSach.push_back(code);\n        }\n\n        // In ra danh sách các mã đã chuẩn hóa từ đề thi PTIT\n        for (const auto& s : danhSach) {\n            std::cout << s << \"\\n\";\n        }\n    }\n\n    return 0;\n}"
+  }
+]

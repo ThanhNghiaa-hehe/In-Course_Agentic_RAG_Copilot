@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_tinhTongDuongDiNhoNhat_7_32",
+    "code_scope": "function_tinhTongDuongDiNhoNhat",
+    "func_name": "tinhTongDuongDiNhoNhat",
+    "start_line": 7,
+    "end_line": 32,
+    "raw_text": "int tinhTongDuongDiNhoNhat(int a[100][100], int m, int n) {\n    int dp[100][100] = {0};\n    \n    // Khởi tạo điểm xuất phát\n    dp[0][0] = a[0][0];\n    \n    // Khởi tạo hàng đầu tiên\n    for (int j = 1; j < n; j++) {\n        dp[0][j] = dp[0][j - 1] + a[0][j];\n    }\n    \n    // Khởi tạo cột đầu tiên\n    for (int i = 1; i < m; i++) {\n        dp[i][0] = dp[i - 1][0] + a[i][0];\n    }\n    \n    // Quy hoạch động cho các ô còn lại\n    for (int i = 1; i < m; i++) {\n        for (int j = 1; j < n; j++) {\n            // Chọn đường đi có tổng nhỏ hơn từ ô bên trên hoặc bên trái\n            dp[i][j] = min(dp[i - 1][j], dp[i][j - 1]) + a[i][j];\n        }\n    }\n    \n    return dp[m - 1][n - 1];\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint tinhTongDuongDiNhoNhat(int a[100][100], int m, int n) {\n    int dp[100][100] = {0};\n    \n    // Khởi tạo điểm xuất phát\n    dp[0][0] = a[0][0];\n    \n    // Khởi tạo hàng đầu tiên\n    for (int j = 1; j < n; j++) {\n        dp[0][j] = dp[0][j - 1] + a[0][j];\n    }\n    \n    // Khởi tạo cột đầu tiên\n    for (int i = 1; i < m; i++) {\n        dp[i][0] = dp[i - 1][0] + a[i][0];\n    }\n    \n    // Quy hoạch động cho các ô còn lại\n    for (int i = 1; i < m; i++) {\n        for (int j = 1; j < n; j++) {\n            // Chọn đường đi có tổng nhỏ hơn từ ô bên trên hoặc bên trái\n            dp[i][j] = min(dp[i - 1][j], dp[i][j - 1]) + a[i][j];\n        }\n    }\n    \n    return dp[m - 1][n - 1];\n}"
+  },
+  {
+    "chunk_id": "func_main_34_47",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 34,
+    "end_line": 47,
+    "raw_text": "int main() {\n    int m = 3, n = 3;\n    int a[100][100] = {\n        {1, 3, 1},\n        {1, 5, 1},\n        {4, 2, 1}\n    };\n    \n    // Gọi hàm giải bài toán mảng 2 chiều\n    int ketQua = tinhTongDuongDiNhoNhat(a, m, n);\n    cout << \"Tong duong di nho nhat la: \" << ketQua << endl;\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    int m = 3, n = 3;\n    int a[100][100] = {\n        {1, 3, 1},\n        {1, 5, 1},\n        {4, 2, 1}\n    };\n    \n    // Gọi hàm giải bài toán mảng 2 chiều\n    int ketQua = tinhTongDuongDiNhoNhat(a, m, n);\n    cout << \"Tong duong di nho nhat la: \" << ketQua << endl;\n    \n    return 0;\n}"
+  }
+]

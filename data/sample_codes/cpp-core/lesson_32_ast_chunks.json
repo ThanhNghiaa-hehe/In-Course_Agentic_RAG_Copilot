@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>"
+  },
+  {
+    "chunk_id": "func_inTrangThai_6_12",
+    "code_scope": "function_inTrangThai",
+    "func_name": "inTrangThai",
+    "start_line": 6,
+    "end_line": 12,
+    "raw_text": "void inTrangThai(const std::vector<int>& a, int buoc) {\n    std::cout << \"Bước \" << buoc << \": \";\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nvoid inTrangThai(const std::vector<int>& a, int buoc) {\n    std::cout << \"Bước \" << buoc << \": \";\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}"
+  },
+  {
+    "chunk_id": "func_main_14_30",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 14,
+    "end_line": 30,
+    "raw_text": "int main() {\n    // Khởi tạo mảng bài tập sắp xếp đổi chỗ trực tiếp\n    std::vector<int> a = {5, 7, 8, 2};\n    int n = a.size();\n    \n    // Thuật toán đổi chỗ trực tiếp (Interchange Sort)\n    for (int i = 0; i < n - 1; ++i) {\n        for (int j = i + 1; j < n; ++j) {\n            if (a[i] > a[j]) {\n                std::swap(a[i], a[j]);\n            }\n        }\n        inTrangThai(a, i + 1);\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng bài tập sắp xếp đổi chỗ trực tiếp\n    std::vector<int> a = {5, 7, 8, 2};\n    int n = a.size();\n    \n    // Thuật toán đổi chỗ trực tiếp (Interchange Sort)\n    for (int i = 0; i < n - 1; ++i) {\n        for (int j = i + 1; j < n; ++j) {\n            if (a[i] > a[j]) {\n                std::swap(a[i], a[j]);\n            }\n        }\n        inTrangThai(a, i + 1);\n    }\n\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_printVector_5_10",
+    "code_scope": "function_printVector",
+    "func_name": "printVector",
+    "start_line": 5,
+    "end_line": 10,
+    "raw_text": "void printVector(const std::vector<int>& v) {\n    for (auto it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \";\n    }\n    std::cout << \"\\n\";\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid printVector(const std::vector<int>& v) {\n    for (auto it = v.begin(); it != v.end(); ++it) {\n        std::cout << *it << \" \";\n    }\n    std::cout << \"\\n\";\n}"
+  },
+  {
+    "chunk_id": "func_main_12_32",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 12,
+    "end_line": 32,
+    "raw_text": "int main() {\n    // Khai báo vector và thêm phần tử\n    std::vector<int> v;\n    v.push_back(10);\n    v.push_back(20);\n    v.push_back(30);\n\n    // Sử dụng iterator để duyệt và in phần tử\n    std::cout << \"Cac phan tu trong vector: \";\n    printVector(v);\n\n    // Kiểm tra và xóa phần tử cuối bằng pop_back\n    if (!v.empty()) {\n        v.pop_back();\n    }\n\n    std::cout << \"Sau khi pop_back: \";\n    printVector(v);\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khai báo vector và thêm phần tử\n    std::vector<int> v;\n    v.push_back(10);\n    v.push_back(20);\n    v.push_back(30);\n\n    // Sử dụng iterator để duyệt và in phần tử\n    std::cout << \"Cac phan tu trong vector: \";\n    printVector(v);\n\n    // Kiểm tra và xóa phần tử cuối bằng pop_back\n    if (!v.empty()) {\n        v.pop_back();\n    }\n\n    std::cout << \"Sau khi pop_back: \";\n    printVector(v);\n\n    return 0;\n}"
+  }
+]

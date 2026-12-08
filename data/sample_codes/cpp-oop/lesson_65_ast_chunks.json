@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_phanTichThuaSoNguyenTo_5_17",
+    "code_scope": "function_phanTichThuaSoNguyenTo",
+    "func_name": "phanTichThuaSoNguyenTo",
+    "start_line": 5,
+    "end_line": 17,
+    "raw_text": "void phanTichThuaSoNguyenTo(int n) {\n    std::cout << \"Thua so nguyen to cua \" << n << \": \";\n    for (int i = 2; i * i <= n; i++) {\n        while (n % i == 0) {\n            std::cout << i << \" \";\n            n /= i;\n        }\n    }\n    if (n > 1) {\n        std::cout << n;\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid phanTichThuaSoNguyenTo(int n) {\n    std::cout << \"Thua so nguyen to cua \" << n << \": \";\n    for (int i = 2; i * i <= n; i++) {\n        while (n % i == 0) {\n            std::cout << i << \" \";\n            n /= i;\n        }\n    }\n    if (n > 1) {\n        std::cout << n;\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_19_29",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 19,
+    "end_line": 29,
+    "raw_text": "int main() {\n    // Nhập số lượng phần tử kiểm tra đề cuối kỳ\n    int n = 20;\n    phanTichThuaSoNguyenTo(n);\n\n    // Sử dụng vector quản lý danh sách\n    std::vector<int> danhSach = {2, 3, 5, 7, 11, 13, 17, 19};\n    std::cout << \"Kich thuoc vector: \" << danhSach.size() << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Nhập số lượng phần tử kiểm tra đề cuối kỳ\n    int n = 20;\n    phanTichThuaSoNguyenTo(n);\n\n    // Sử dụng vector quản lý danh sách\n    std::vector<int> danhSach = {2, 3, 5, 7, 11, 13, 17, 19};\n    std::cout << \"Kich thuoc vector: \" << danhSach.size() << std::endl;\n\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "struct_specifier_9_12",
+    "code_scope": "type_struct_specifier",
+    "start_line": 9,
+    "end_line": 12,
+    "raw_text": "struct Player {\n    string username, password, name, startTime, endTime;\n    int totalMinutes;\n};",
+    "context_code": "struct Player {\n    string username, password, name, startTime, endTime;\n    int totalMinutes;\n};"
+  },
+  {
+    "chunk_id": "func_calculateDuration_15_19",
+    "code_scope": "function_calculateDuration",
+    "func_name": "calculateDuration",
+    "start_line": 15,
+    "end_line": 19,
+    "raw_text": "int calculateDuration(string start, string end) {\n    int h1 = stoi(start.substr(0, 2)), m1 = stoi(start.substr(3, 2));\n    int h2 = stoi(end.substr(0, 2)), m2 = stoi(end.substr(3, 2));\n    return (h2 * 60 + m2) - (h1 * 60 + m1);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint calculateDuration(string start, string end) {\n    int h1 = stoi(start.substr(0, 2)), m1 = stoi(start.substr(3, 2));\n    int h2 = stoi(end.substr(0, 2)), m2 = stoi(end.substr(3, 2));\n    return (h2 * 60 + m2) - (h1 * 60 + m1);\n}"
+  },
+  {
+    "chunk_id": "func_comparePlayers_22_27",
+    "code_scope": "function_comparePlayers",
+    "func_name": "comparePlayers",
+    "start_line": 22,
+    "end_line": 27,
+    "raw_text": "bool comparePlayers(const Player &a, const Player &b) {\n    if (a.totalMinutes != b.totalMinutes) {\n        return a.totalMinutes > b.totalMinutes;\n    }\n    return a.username < b.username;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool comparePlayers(const Player &a, const Player &b) {\n    if (a.totalMinutes != b.totalMinutes) {\n        return a.totalMinutes > b.totalMinutes;\n    }\n    return a.username < b.username;\n}"
+  },
+  {
+    "chunk_id": "func_main_29_50",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 29,
+    "end_line": 50,
+    "raw_text": "int main() {\n    // Minh hoa cach giai bai toan sap xep thoi gian trong de thi PTIT Test 4\n    int n = 2;\n    vector<Player> list(n);\n\n    // Gia su nhap lieu cho 2 doi tuong\n    list[0] = {\"user01\", \"pass1\", \"Nguyen Van A\", \"08:00\", \"10:30\", 0};\n    list[1] = {\"user02\", \"pass2\", \"Le Van B\", \"09:00\", \"12:45\", 0};\n\n    for (int i = 0; i < n; i++) {\n        list[i].totalMinutes = calculateDuration(list[i].startTime, list[i].endTime);\n    }\n\n    // Su dung thuat toan sort voi comparator tuy chinh\n    sort(list.begin(), list.end(), comparePlayers);\n\n    for (const auto &p : list) {\n        cout << p.username << \" \" << p.name << \" \" << p.totalMinutes << \" phut\" << endl;\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <string>\n#include <string>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Minh hoa cach giai bai toan sap xep thoi gian trong de thi PTIT Test 4\n    int n = 2;\n    vector<Player> list(n);\n\n    // Gia su nhap lieu cho 2 doi tuong\n    list[0] = {\"user01\", \"pass1\", \"Nguyen Van A\", \"08:00\", \"10:30\", 0};\n    list[1] = {\"user02\", \"pass2\", \"Le Van B\", \"09:00\", \"12:45\", 0};\n\n    for (int i = 0; i < n; i++) {\n        list[i].totalMinutes = calculateDuration(list[i].startTime, list[i].endTime);\n    }\n\n    // Su dung thuat toan sort voi comparator tuy chinh\n    sort(list.begin(), list.end(), comparePlayers);\n\n    for (const auto &p : list) {\n        cout << p.username << \" \" << p.name << \" \" << p.totalMinutes << \" phut\" << endl;\n    }\n\n    return 0;\n}"
+  }
+]

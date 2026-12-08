@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_solveFrequency_10_23",
+    "code_scope": "function_solveFrequency",
+    "func_name": "solveFrequency",
+    "start_line": 10,
+    "end_line": 23,
+    "raw_text": "void solveFrequency() {\n    int n;\n    if (!(cin >> n)) return;\n    map<long long, int> counts;\n    for (int i = 0; i < n; ++i) {\n        long long x;\n        cin >> x;\n        counts[x]++;\n    }\n    // Duyệt map để in ra các phần tử và tần suất\n    for (auto const& [val, freq] : counts) {\n        cout << val << \" \" << freq << endl;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid solveFrequency() {\n    int n;\n    if (!(cin >> n)) return;\n    map<long long, int> counts;\n    for (int i = 0; i < n; ++i) {\n        long long x;\n        cin >> x;\n        counts[x]++;\n    }\n    // Duyệt map để in ra các phần tử và tần suất\n    for (auto const& [val, freq] : counts) {\n        cout << val << \" \" << freq << endl;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_solveUsernameSystem_27_43",
+    "code_scope": "function_solveUsernameSystem",
+    "func_name": "solveUsernameSystem",
+    "start_line": 27,
+    "end_line": 43,
+    "raw_text": "void solveUsernameSystem() {\n    int n;\n    if (!(cin >> n)) return;\n    map<string, int> database;\n    for (int i = 0; i < n; ++i) {\n        string username;\n        cin >> username;\n        if (database.find(username) == database.end()) {\n            cout << \"OK\" << endl;\n            database[username] = 1;\n        } else {\n            // In ra username kèm theo số lần đã xuất hiện trước đó\n            cout << username << database[username] << endl;\n            database[username]++;\n        }\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nvoid solveUsernameSystem() {\n    int n;\n    if (!(cin >> n)) return;\n    map<string, int> database;\n    for (int i = 0; i < n; ++i) {\n        string username;\n        cin >> username;\n        if (database.find(username) == database.end()) {\n            cout << \"OK\" << endl;\n            database[username] = 1;\n        } else {\n            // In ra username kèm theo số lần đã xuất hiện trước đó\n            cout << username << database[username] << endl;\n            database[username]++;\n        }\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_45_53",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 45,
+    "end_line": 53,
+    "raw_text": "int main() {\n    // Bài tập áp dụng Set và Map trong C++\n    // Tùy vào yêu cầu bài toán để chọn cấu trúc dữ liệu phù hợp\n    \n    // solveFrequency();\n    // solveUsernameSystem();\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <map>\n#include <map>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Bài tập áp dụng Set và Map trong C++\n    // Tùy vào yêu cầu bài toán để chọn cấu trúc dữ liệu phù hợp\n    \n    // solveFrequency();\n    // solveUsernameSystem();\n\n    return 0;\n}"
+  }
+]

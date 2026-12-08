@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_7",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 7,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <sstream>\n#include <sstream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <sstream>\n#include <sstream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_toLower_10_15",
+    "code_scope": "function_toLower",
+    "func_name": "toLower",
+    "start_line": 10,
+    "end_line": 15,
+    "raw_text": "string toLower(string s) {\n    for (int i = 0; i < s.size(); i++) {\n        s[i] = tolower(s[i]);\n    }\n    return s;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <sstream>\n#include <sstream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nstring toLower(string s) {\n    for (int i = 0; i < s.size(); i++) {\n        s[i] = tolower(s[i]);\n    }\n    return s;\n}"
+  },
+  {
+    "chunk_id": "func_normalizeName_18_28",
+    "code_scope": "function_normalizeName",
+    "func_name": "normalizeName",
+    "start_line": 18,
+    "end_line": 28,
+    "raw_text": "string normalizeName(string name) {\n    stringstream ss(name);\n    string word, res = \"\";\n    while (ss >> word) {\n        word = toLower(word);\n        word[0] = toupper(word[0]);\n        res += word + \" \";\n    }\n    if (!res.empty()) res.pop_back(); // Xoa dau cach thua cuoi cung\n    return res;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <sstream>\n#include <sstream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nstring normalizeName(string name) {\n    stringstream ss(name);\n    string word, res = \"\";\n    while (ss >> word) {\n        word = toLower(word);\n        word[0] = toupper(word[0]);\n        res += word + \" \";\n    }\n    if (!res.empty()) res.pop_back(); // Xoa dau cach thua cuoi cung\n    return res;\n}"
+  },
+  {
+    "chunk_id": "func_main_30_53",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 30,
+    "end_line": 53,
+    "raw_text": "int main() {\n    // Mo phong logic xu ly email va ma sinh vien tai [1914s]\n    string hoTen = \"nguyen VAN aN\";\n    string ngaySinh = \"05/01/2002\";\n\n    string chuanHoa = normalizeName(hoTen);\n    cout << \"Ten chuan hoa: \" << chuanHoa << endl;\n\n    // Tach ten de tao email\n    stringstream ss(chuanHoa);\n    vector<string> v;\n    string word;\n    while (ss >> word) v.push_back(toLower(word));\n\n    string email = v.back(); // Lay ten\n    for (int i = 0; i < v.size() - 1; i++) {\n        email += v[i][0]; // Lay cac chu cai dau cua ho dem\n    }\n    email += \"@ptit.edu.vn\";\n\n    cout << \"Email sinh vien: \" << email << endl;\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <sstream>\n#include <sstream>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Mo phong logic xu ly email va ma sinh vien tai [1914s]\n    string hoTen = \"nguyen VAN aN\";\n    string ngaySinh = \"05/01/2002\";\n\n    string chuanHoa = normalizeName(hoTen);\n    cout << \"Ten chuan hoa: \" << chuanHoa << endl;\n\n    // Tach ten de tao email\n    stringstream ss(chuanHoa);\n    vector<string> v;\n    string word;\n    while (ss >> word) v.push_back(toLower(word));\n\n    string email = v.back(); // Lay ten\n    for (int i = 0; i < v.size() - 1; i++) {\n        email += v[i][0]; // Lay cac chu cai dau cua ho dem\n    }\n    email += \"@ptit.edu.vn\";\n\n    cout << \"Email sinh vien: \" << email << endl;\n    \n    return 0;\n}"
+  }
+]

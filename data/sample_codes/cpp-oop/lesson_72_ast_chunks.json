@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <map>\n#include <map>\n#include <cctype>\n#include <cctype>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <map>\n#include <map>\n#include <cctype>\n#include <cctype>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_isAnagram_10_23",
+    "code_scope": "function_isAnagram",
+    "func_name": "isAnagram",
+    "start_line": 10,
+    "end_line": 23,
+    "raw_text": "bool isAnagram(string s, string t) {\n    if (s.length() != t.length()) return false;\n    map<char, int> mp;\n    // Duyệt qua từng ký tự trong xâu s và tăng tần suất [2458s]\n    for (char x : s) mp[x]++;\n    // Duyệt qua từng ký tự trong xâu t và giảm tần suất\n    for (char x : t) mp[x]--;\n    \n    // Nếu tất cả tần suất bằng 0 thì là xâu Anagram\n    for (auto const& [key, val] : mp) {\n        if (val != 0) return false;\n    }\n    return true;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <map>\n#include <map>\n#include <cctype>\n#include <cctype>\n\nusing namespace std;\n\n// [Function Implementation]\nbool isAnagram(string s, string t) {\n    if (s.length() != t.length()) return false;\n    map<char, int> mp;\n    // Duyệt qua từng ký tự trong xâu s và tăng tần suất [2458s]\n    for (char x : s) mp[x]++;\n    // Duyệt qua từng ký tự trong xâu t và giảm tần suất\n    for (char x : t) mp[x]--;\n    \n    // Nếu tất cả tần suất bằng 0 thì là xâu Anagram\n    for (auto const& [key, val] : mp) {\n        if (val != 0) return false;\n    }\n    return true;\n}"
+  },
+  {
+    "chunk_id": "func_sumDigitsInString_26_35",
+    "code_scope": "function_sumDigitsInString",
+    "func_name": "sumDigitsInString",
+    "start_line": 26,
+    "end_line": 35,
+    "raw_text": "int sumDigitsInString(string s) {\n    int total = 0;\n    for (char x : s) {\n        if (isdigit(x)) {\n            // Chuyển ký tự số sang giá trị nguyên bằng cách trừ đi '0' [3420s]\n            total += (x - '0');\n        }\n    }\n    return total;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <map>\n#include <map>\n#include <cctype>\n#include <cctype>\n\nusing namespace std;\n\n// [Function Implementation]\nint sumDigitsInString(string s) {\n    int total = 0;\n    for (char x : s) {\n        if (isdigit(x)) {\n            // Chuyển ký tự số sang giá trị nguyên bằng cách trừ đi '0' [3420s]\n            total += (x - '0');\n        }\n    }\n    return total;\n}"
+  },
+  {
+    "chunk_id": "func_main_37_51",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 37,
+    "end_line": 51,
+    "raw_text": "int main() {\n    // Xâu ký tự được đánh chỉ số từ 0 tương tự mảng ký tự [473s]\n    string s1 = \"python123\";\n    string s2 = \"321python\";\n\n    // Kiểm tra tính chất Anagram\n    if (isAnagram(s1, s2)) {\n        cout << \"Hai xau la bien the cua nhau (Anagram)\" << endl;\n    }\n\n    // Tính tổng các chữ số có trong xâu [3420s]\n    cout << \"Tong cac chu so trong s1: \" << sumDigitsInString(s1) << endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <map>\n#include <map>\n#include <cctype>\n#include <cctype>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Xâu ký tự được đánh chỉ số từ 0 tương tự mảng ký tự [473s]\n    string s1 = \"python123\";\n    string s2 = \"321python\";\n\n    // Kiểm tra tính chất Anagram\n    if (isAnagram(s1, s2)) {\n        cout << \"Hai xau la bien the cua nhau (Anagram)\" << endl;\n    }\n\n    // Tính tổng các chữ số có trong xâu [3420s]\n    cout << \"Tong cac chu so trong s1: \" << sumDigitsInString(s1) << endl;\n\n    return 0;\n}"
+  }
+]

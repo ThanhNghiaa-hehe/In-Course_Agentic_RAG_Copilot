@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_tinhFibonacci_4_11",
+    "code_scope": "function_tinhFibonacci",
+    "func_name": "tinhFibonacci",
+    "start_line": 4,
+    "end_line": 11,
+    "raw_text": "int tinhFibonacci(int n) {\n    // Điểm dừng của đệ quy\n    if (n <= 1) {\n        return n;\n    }\n    // Cây đệ quy phát triển thành hai nhánh\n    return tinhFibonacci(n - 1) + tinhFibonacci(n - 2);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint tinhFibonacci(int n) {\n    // Điểm dừng của đệ quy\n    if (n <= 1) {\n        return n;\n    }\n    // Cây đệ quy phát triển thành hai nhánh\n    return tinhFibonacci(n - 1) + tinhFibonacci(n - 2);\n}"
+  },
+  {
+    "chunk_id": "func_main_13_17",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 17,
+    "raw_text": "int main() {\n    int n = 6;\n    std::cout << \"Gia tri Fibonacci cua \" << n << \" la: \" << tinhFibonacci(n) << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int n = 6;\n    std::cout << \"Gia tri Fibonacci cua \" << n << \" la: \" << tinhFibonacci(n) << std::endl;\n    return 0;\n}"
+  }
+]

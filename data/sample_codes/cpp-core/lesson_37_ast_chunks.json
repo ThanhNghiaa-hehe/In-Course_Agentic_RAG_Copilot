@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_tinhGiaiThua_4_11",
+    "code_scope": "function_tinhGiaiThua",
+    "func_name": "tinhGiaiThua",
+    "start_line": 4,
+    "end_line": 11,
+    "raw_text": "long long tinhGiaiThua(int n) {\n    // 1. Điều kiện dừng (Base case)\n    if (n <= 1) {\n        return 1;\n    }\n    // 2. Công thức truy hồi (Recursive step)\n    return n * tinhGiaiThua(n - 1);\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nlong long tinhGiaiThua(int n) {\n    // 1. Điều kiện dừng (Base case)\n    if (n <= 1) {\n        return 1;\n    }\n    // 2. Công thức truy hồi (Recursive step)\n    return n * tinhGiaiThua(n - 1);\n}"
+  },
+  {
+    "chunk_id": "func_main_13_17",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 17,
+    "raw_text": "int main() {\n    int n = 5;\n    std::cout << \"Giai thua cua \" << n << \" la: \" << tinhGiaiThua(n) << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    int n = 5;\n    std::cout << \"Giai thua cua \" << n << \" la: \" << tinhGiaiThua(n) << std::endl;\n    return 0;\n}"
+  }
+]

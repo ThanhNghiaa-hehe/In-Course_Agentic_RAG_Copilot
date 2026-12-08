@@ -1,0 +1,27 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "class_specifier_7_31",
+    "code_scope": "type_class_specifier",
+    "start_line": 7,
+    "end_line": 31,
+    "raw_text": "class SinhVien {\nprivate:\n    // Cac thuoc tinh private de dam bao tinh dong goi\n    string ma, ten, ngaySinh;\n    double gpa;\n\npublic:\n    // Ham tao (Constructor) co tham so de khoi tao doi tuong\n    SinhVien(string m, string t, string ns, double d) {\n        ma = m;\n        ten = t;\n        ngaySinh = ns;\n        gpa = d;\n    }\n\n    // Ham getter de lay thong tin ten (truy cap gian tiep qua public)\n    string getTen() {\n        return ten;\n    }\n\n    // Phuong thuc hien thi thong tin doi tuong\n    void hienThi() {\n        cout << ma << \" \" << ten << \" \" << ngaySinh << \" \" << gpa << endl;\n    }\n};",
+    "context_code": "class SinhVien {\nprivate:\n    // Cac thuoc tinh private de dam bao tinh dong goi\n    string ma, ten, ngaySinh;\n    double gpa;\n\npublic:\n    // Ham tao (Constructor) co tham so de khoi tao doi tuong\n    SinhVien(string m, string t, string ns, double d) {\n        ma = m;\n        ten = t;\n        ngaySinh = ns;\n        gpa = d;\n    }\n\n    // Ham getter de lay thong tin ten (truy cap gian tiep qua public)\n    string getTen() {\n        return ten;\n    }\n\n    // Phuong thuc hien thi thong tin doi tuong\n    void hienThi() {\n        cout << ma << \" \" << ten << \" \" << ngaySinh << \" \" << gpa << endl;\n    }\n};"
+  },
+  {
+    "chunk_id": "func_main_33_42",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 33,
+    "end_line": 42,
+    "raw_text": "int main() {\n    // Khoi tao mot doi tuong (object) cu the tu lop SinhVien\n    SinhVien sv1(\"SV001\", \"Nguyen Van A\", \"12/05/2005\", 3.6);\n\n    // Truy cap phuong thuc public de lay du lieu hoac hien thi\n    cout << \"Ten sinh vien: \" << sv1.getTen() << endl;\n    sv1.hienThi();\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Khoi tao mot doi tuong (object) cu the tu lop SinhVien\n    SinhVien sv1(\"SV001\", \"Nguyen Van A\", \"12/05/2005\", 3.6);\n\n    // Truy cap phuong thuc public de lay du lieu hoac hien thi\n    cout << \"Ten sinh vien: \" << sv1.getTen() << endl;\n    sv1.hienThi();\n\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "chunk_id": "header_1_7",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 7,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "func_checkDivisibleBy5_11_18",
+    "code_scope": "function_checkDivisibleBy5",
+    "func_name": "checkDivisibleBy5",
+    "start_line": 11,
+    "end_line": 18,
+    "raw_text": "bool checkDivisibleBy5(string s) {\n    int remainder = 0;\n    for (char bit : s) {\n        // Công thức: số mới = (số cũ * 2 + bit) % 5\n        remainder = (remainder * 2 + (bit - '0')) % 5;\n    }\n    return remainder == 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool checkDivisibleBy5(string s) {\n    int remainder = 0;\n    for (char bit : s) {\n        // Công thức: số mới = (số cũ * 2 + bit) % 5\n        remainder = (remainder * 2 + (bit - '0')) % 5;\n    }\n    return remainder == 0;\n}"
+  },
+  {
+    "chunk_id": "struct_specifier_21_30",
+    "code_scope": "type_struct_specifier",
+    "start_line": 21,
+    "end_line": 30,
+    "raw_text": "struct SinhVien {\n    string ma, ten, ngaySinh, lop;\n    double gpa;\n\n    // Hàm in thông tin sinh viên với định dạng 2 chữ số thập phân cho GPA\n    void inThongTin() {\n        cout << ma << \" \" << ten << \" \" << lop << \" \" << ngaySinh << \" \";\n        cout << fixed << setprecision(2) << gpa << endl;\n    }\n};",
+    "context_code": "struct SinhVien {\n    string ma, ten, ngaySinh, lop;\n    double gpa;\n\n    // Hàm in thông tin sinh viên với định dạng 2 chữ số thập phân cho GPA\n    void inThongTin() {\n        cout << ma << \" \" << ten << \" \" << lop << \" \" << ngaySinh << \" \";\n        cout << fixed << setprecision(2) << gpa << endl;\n    }\n};"
+  },
+  {
+    "chunk_id": "func_main_32_45",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 32,
+    "end_line": 45,
+    "raw_text": "int main() {\n    // Minh họa xử lý bài toán số nhị phân chia hết cho 5\n    string binaryStr = \"1010\"; // Số 10 trong hệ thập phân\n    if (checkDivisibleBy5(binaryStr)) {\n        // cout << \"Chia het cho 5\" << endl;\n    }\n\n    // Minh họa khởi tạo và in thông tin sinh viên\n    // Trong thực tế sẽ dùng cin.ignore() để xử lý trôi lệnh khi nhập chuỗi\n    SinhVien sv = {\"B24DCCN001\", \"Nguyen Van A\", \"20/10/2005\", \"D24CQCN01-B\", 3.5};\n    sv.inThongTin();\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <iomanip>\n#include <iomanip>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Minh họa xử lý bài toán số nhị phân chia hết cho 5\n    string binaryStr = \"1010\"; // Số 10 trong hệ thập phân\n    if (checkDivisibleBy5(binaryStr)) {\n        // cout << \"Chia het cho 5\" << endl;\n    }\n\n    // Minh họa khởi tạo và in thông tin sinh viên\n    // Trong thực tế sẽ dùng cin.ignore() để xử lý trôi lệnh khi nhập chuỗi\n    SinhVien sv = {\"B24DCCN001\", \"Nguyen Van A\", \"20/10/2005\", \"D24CQCN01-B\", 3.5};\n    sv.inThongTin();\n\n    return 0;\n}"
+  }
+]

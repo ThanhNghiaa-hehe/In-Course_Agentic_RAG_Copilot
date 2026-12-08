@@ -1,0 +1,36 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "class_specifier_9_29",
+    "code_scope": "type_class_specifier",
+    "start_line": 9,
+    "end_line": 29,
+    "raw_text": "class Student {\nprivate:\n    string id, name;\n    double gpa;\n\npublic:\n    // Constructor khoi tao thong tin sinh vien\n    Student(string id, string name, double gpa) {\n        this->id = id;\n        this->name = name;\n        this->gpa = gpa;\n    }\n\n    // Ham getter de truy cap thuoc tinh private tu ben ngoai\n    string getId() const { return id; }\n    double getGpa() const { return gpa; }\n\n    void display() const {\n        cout << id << \" \" << name << \" \" << gpa << endl;\n    }\n};",
+    "context_code": "class Student {\nprivate:\n    string id, name;\n    double gpa;\n\npublic:\n    // Constructor khoi tao thong tin sinh vien\n    Student(string id, string name, double gpa) {\n        this->id = id;\n        this->name = name;\n        this->gpa = gpa;\n    }\n\n    // Ham getter de truy cap thuoc tinh private tu ben ngoai\n    string getId() const { return id; }\n    double getGpa() const { return gpa; }\n\n    void display() const {\n        cout << id << \" \" << name << \" \" << gpa << endl;\n    }\n};"
+  },
+  {
+    "chunk_id": "func_compareStudents_32_37",
+    "code_scope": "function_compareStudents",
+    "func_name": "compareStudents",
+    "start_line": 32,
+    "end_line": 37,
+    "raw_text": "bool compareStudents(const Student& a, const Student& b) {\n    if (a.getGpa() != b.getGpa()) {\n        return a.getGpa() > b.getGpa(); // GPA giam dan\n    }\n    return a.getId() < b.getId(); // ID tang dan theo tu dien\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool compareStudents(const Student& a, const Student& b) {\n    if (a.getGpa() != b.getGpa()) {\n        return a.getGpa() > b.getGpa(); // GPA giam dan\n    }\n    return a.getId() < b.getId(); // ID tang dan theo tu dien\n}"
+  },
+  {
+    "chunk_id": "func_main_39_62",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 39,
+    "end_line": 62,
+    "raw_text": "int main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<Student> ds;\n\n    for (int i = 0; i < n; i++) {\n        string id, name;\n        double gpa;\n        cin >> id;\n        cin.ignore();\n        getline(cin, name);\n        cin >> gpa;\n        ds.push_back(Student(id, name, gpa));\n    }\n\n    // Su dung thuat toan sap xep voi ham so sanh tuy chinh\n    sort(ds.begin(), ds.end(), compareStudents);\n\n    for (const auto& s : ds) {\n        s.display();\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<Student> ds;\n\n    for (int i = 0; i < n; i++) {\n        string id, name;\n        double gpa;\n        cin >> id;\n        cin.ignore();\n        getline(cin, name);\n        cin >> gpa;\n        ds.push_back(Student(id, name, gpa));\n    }\n\n    // Su dung thuat toan sap xep voi ham so sanh tuy chinh\n    sort(ds.begin(), ds.end(), compareStudents);\n\n    for (const auto& s : ds) {\n        s.display();\n    }\n\n    return 0;\n}"
+  }
+]

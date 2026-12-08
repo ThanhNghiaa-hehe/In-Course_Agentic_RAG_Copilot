@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_5",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 5,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n#include <numeric>\n#include <numeric>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n#include <numeric>\n#include <numeric>"
+  },
+  {
+    "chunk_id": "func_inMang_7_12",
+    "code_scope": "function_inMang",
+    "func_name": "inMang",
+    "start_line": 7,
+    "end_line": 12,
+    "raw_text": "void inMang(int a[], int n) {\n    for (int i = 0; i < n; i++) {\n        std::cout << a[i] << \" \";\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n#include <numeric>\n#include <numeric>\n\n// [Function Implementation]\nvoid inMang(int a[], int n) {\n    for (int i = 0; i < n; i++) {\n        std::cout << a[i] << \" \";\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_14_36",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 14,
+    "end_line": 36,
+    "raw_text": "int main() {\n    // Khởi tạo mảng ban đầu\n    int a[] = {5, 2, 9, 1, 5, 6};\n    int n = sizeof(a) / sizeof(a[0]);\n\n    // Sử dụng thuật toán sort từ thư viện algorithm để sắp xếp tăng dần\n    std::sort(a, a + n);\n\n    std::cout << \"Mang sau khi sap xep tang dan: \";\n    inMang(a, n);\n\n    // Sử dụng hàm binary_search để tìm kiếm phần tử trong mảng đã sắp xếp\n    int timKiem = 5;\n    bool co = std::binary_search(a, a + n, timKiem);\n    \n    if (co) {\n        std::cout << \"Tim thay phan tử \" << timKiem << \" trong mang!\\n\";\n    } else {\n        std::cout << \"Khong tim thay!\\n\";\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n#include <numeric>\n#include <numeric>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng ban đầu\n    int a[] = {5, 2, 9, 1, 5, 6};\n    int n = sizeof(a) / sizeof(a[0]);\n\n    // Sử dụng thuật toán sort từ thư viện algorithm để sắp xếp tăng dần\n    std::sort(a, a + n);\n\n    std::cout << \"Mang sau khi sap xep tang dan: \";\n    inMang(a, n);\n\n    // Sử dụng hàm binary_search để tìm kiếm phần tử trong mảng đã sắp xếp\n    int timKiem = 5;\n    bool co = std::binary_search(a, a + n, timKiem);\n    \n    if (co) {\n        std::cout << \"Tim thay phan tử \" << timKiem << \" trong mang!\\n\";\n    } else {\n        std::cout << \"Khong tim thay!\\n\";\n    }\n\n    return 0;\n}"
+  }
+]

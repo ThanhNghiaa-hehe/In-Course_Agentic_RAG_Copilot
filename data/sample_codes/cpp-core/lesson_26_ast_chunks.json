@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>"
+  },
+  {
+    "chunk_id": "func_compareDescending_6_9",
+    "code_scope": "function_compareDescending",
+    "func_name": "compareDescending",
+    "start_line": 6,
+    "end_line": 9,
+    "raw_text": "bool compareDescending(int a, int b) {\n    // A đứng trước B và ta muốn A lớn hơn B\n    return a > b;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nbool compareDescending(int a, int b) {\n    // A đứng trước B và ta muốn A lớn hơn B\n    return a > b;\n}"
+  },
+  {
+    "chunk_id": "func_main_11_28",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 11,
+    "end_line": 28,
+    "raw_text": "int main() {\n    // Khởi tạo mảng số nguyên\n    std::vector<int> numbers = {10, 5, 20, 15, 8};\n\n    // Sử dụng std::sort mặc định (tăng dần)\n    std::sort(numbers.begin(), numbers.end());\n\n    // Sử dụng std::sort kết hợp với comparator tùy chỉnh (giảm dần)\n    std::sort(numbers.begin(), numbers.end(), compareDescending);\n\n    // In kết quả ra màn hình\n    for (int num : numbers) {\n        std::cout << num << \" \";\n    }\n    std::cout << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng số nguyên\n    std::vector<int> numbers = {10, 5, 20, 15, 8};\n\n    // Sử dụng std::sort mặc định (tăng dần)\n    std::sort(numbers.begin(), numbers.end());\n\n    // Sử dụng std::sort kết hợp với comparator tùy chỉnh (giảm dần)\n    std::sort(numbers.begin(), numbers.end(), compareDescending);\n\n    // In kết quả ra màn hình\n    for (int num : numbers) {\n        std::cout << num << \" \";\n    }\n    std::cout << std::endl;\n\n    return 0;\n}"
+  }
+]

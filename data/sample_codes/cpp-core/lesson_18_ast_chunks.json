@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "func_inChiTietXau_5_12",
+    "code_scope": "function_inChiTietXau",
+    "func_name": "inChiTietXau",
+    "start_line": 5,
+    "end_line": 12,
+    "raw_text": "void inChiTietXau(const std::string& s) {\n    std::cout << \"Do dai xau la: \" << s.length() << std::endl;\n    std::cout << \"Cac ky tu trong xau la: \";\n    for (size_t i = 0; i < s.length(); ++i) {\n        std::cout << s[i] << \" \";\n    }\n    std::cout << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid inChiTietXau(const std::string& s) {\n    std::cout << \"Do dai xau la: \" << s.length() << std::endl;\n    std::cout << \"Cac ky tu trong xau la: \";\n    for (size_t i = 0; i < s.length(); ++i) {\n        std::cout << s[i] << \" \";\n    }\n    std::cout << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_14_29",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 14,
+    "end_line": 29,
+    "raw_text": "int main() {\n    // Khởi tạo xâu string ban đầu\n    std::string s = \"Python\";\n    inChiTietXau(s);\n\n    // So sánh hai xâu theo thứ tự từ điển\n    std::string a = \"abc\";\n    std::string b = \"b\";\n    if (a < b) {\n        std::cout << \"Xau a co thu tu tu dien nho hon b\" << std::endl;\n    } else {\n        std::cout << \"Xau a lon hon hoac bang b\" << std::endl;\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo xâu string ban đầu\n    std::string s = \"Python\";\n    inChiTietXau(s);\n\n    // So sánh hai xâu theo thứ tự từ điển\n    std::string a = \"abc\";\n    std::string b = \"b\";\n    if (a < b) {\n        std::cout << \"Xau a co thu tu tu dien nho hon b\" << std::endl;\n    } else {\n        std::cout << \"Xau a lon hon hoac bang b\" << std::endl;\n    }\n\n    return 0;\n}"
+  }
+]

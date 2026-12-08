@@ -1,0 +1,36 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;"
+  },
+  {
+    "chunk_id": "struct_specifier_9_15",
+    "code_scope": "type_struct_specifier",
+    "start_line": 9,
+    "end_line": 15,
+    "raw_text": "struct DoiBong {\n    string ten;\n    int diem;\n    int hieuSo;\n\n    DoiBong(string t, int d, int h) : ten(t), diem(d), hieuSo(h) {}\n};",
+    "context_code": "struct DoiBong {\n    string ten;\n    int diem;\n    int hieuSo;\n\n    DoiBong(string t, int d, int h) : ten(t), diem(d), hieuSo(h) {}\n};"
+  },
+  {
+    "chunk_id": "func_compareTeams_18_23",
+    "code_scope": "function_compareTeams",
+    "func_name": "compareTeams",
+    "start_line": 18,
+    "end_line": 23,
+    "raw_text": "bool compareTeams(const DoiBong& a, const DoiBong& b) {\n    if (a.diem != b.diem) {\n        return a.diem > b.diem; // Ưu tiên đội có điểm cao hơn\n    }\n    return a.hieuSo > b.hieuSo; // Nếu bằng điểm, xét hiệu số bàn thắng\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nbool compareTeams(const DoiBong& a, const DoiBong& b) {\n    if (a.diem != b.diem) {\n        return a.diem > b.diem; // Ưu tiên đội có điểm cao hơn\n    }\n    return a.hieuSo > b.hieuSo; // Nếu bằng điểm, xét hiệu số bàn thắng\n}"
+  },
+  {
+    "chunk_id": "func_main_25_41",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 25,
+    "end_line": 41,
+    "raw_text": "int main() {\n    // Giả lập danh sách đội bóng sau khi xử lý xâu từ input\n    vector<DoiBong> danhSach;\n    danhSach.push_back(DoiBong(\"Ha Lan\", 7, 4));\n    danhSach.push_back(DoiBong(\"My\", 5, 1));\n    danhSach.push_back(DoiBong(\"Senegal\", 7, 2));\n\n    // Sử dụng thuật toán sort với comparator tùy biến\n    sort(danhSach.begin(), danhSach.end(), compareTeams);\n\n    // In kết quả bảng xếp hạng\n    for (const auto& team : danhSach) {\n        cout << team.ten << \" \" << team.diem << \" \" << team.hieuSo << endl;\n    }\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n#include <algorithm>\n#include <algorithm>\n\nusing namespace std;\n\n// [Function Implementation]\nint main() {\n    // Giả lập danh sách đội bóng sau khi xử lý xâu từ input\n    vector<DoiBong> danhSach;\n    danhSach.push_back(DoiBong(\"Ha Lan\", 7, 4));\n    danhSach.push_back(DoiBong(\"My\", 5, 1));\n    danhSach.push_back(DoiBong(\"Senegal\", 7, 2));\n\n    // Sử dụng thuật toán sort với comparator tùy biến\n    sort(danhSach.begin(), danhSach.end(), compareTeams);\n\n    // In kết quả bảng xếp hạng\n    for (const auto& team : danhSach) {\n        cout << team.ten << \" \" << team.diem << \" \" << team.hieuSo << endl;\n    }\n\n    return 0;\n}"
+  }
+]

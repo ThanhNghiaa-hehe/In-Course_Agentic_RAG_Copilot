@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "func_sinhXauNhiPhanKeTiep_5_19",
+    "code_scope": "function_sinhXauNhiPhanKeTiep",
+    "func_name": "sinhXauNhiPhanKeTiep",
+    "start_line": 5,
+    "end_line": 19,
+    "raw_text": "void sinhXauNhiPhanKeTiep(std::string &s) {\n    int n = s.length();\n    int i = n - 1;\n    \n    // Tìm phần tử '0' đầu tiên tính từ cuối lên\n    while (i >= 0 && s[i] == '1') {\n        s[i] = '0';\n        i--;\n    }\n    \n    // Nếu chưa phải cấu hình cuối cùng\n    if (i >= 0) {\n        s[i] = '1';\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nvoid sinhXauNhiPhanKeTiep(std::string &s) {\n    int n = s.length();\n    int i = n - 1;\n    \n    // Tìm phần tử '0' đầu tiên tính từ cuối lên\n    while (i >= 0 && s[i] == '1') {\n        s[i] = '0';\n        i--;\n    }\n    \n    // Nếu chưa phải cấu hình cuối cùng\n    if (i >= 0) {\n        s[i] = '1';\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_21_30",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 21,
+    "end_line": 30,
+    "raw_text": "int main() {\n    // Khởi tạo xâu nhị phân ban đầu\n    std::string s;\n    std::cout << \"Nhap xau nhi phan: \";\n    if (std::cin >> s) {\n        sinhXauNhiPhanKeTiep(s);\n        std::cout << \"Xau nhi phan ke tiep la: \" << s << std::endl;\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo xâu nhị phân ban đầu\n    std::string s;\n    std::cout << \"Nhap xau nhi phan: \";\n    if (std::cin >> s) {\n        sinhXauNhiPhanKeTiep(s);\n        std::cout << \"Xau nhi phan ke tiep la: \" << s << std::endl;\n    }\n    return 0;\n}"
+  }
+]

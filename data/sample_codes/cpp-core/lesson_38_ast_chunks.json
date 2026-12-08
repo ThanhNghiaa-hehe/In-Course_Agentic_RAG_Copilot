@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>"
+  },
+  {
+    "chunk_id": "func_vietHoa_6_10",
+    "code_scope": "function_vietHoa",
+    "func_name": "vietHoa",
+    "start_line": 6,
+    "end_line": 10,
+    "raw_text": "void vietHoa(std::string &s) {\n    if (!s.empty()) {\n        s[0] = toupper(s[0]);\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>\n\n// [Function Implementation]\nvoid vietHoa(std::string &s) {\n    if (!s.empty()) {\n        s[0] = toupper(s[0]);\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_12_21",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 12,
+    "end_line": 21,
+    "raw_text": "int main() {\n    // Khai báo xâu kí tự string trong C++\n    std::string s;\n    std::cout << \"Nhap vao mot xau: \";\n    if (std::getline(std::cin, s)) {\n        vietHoa(s);\n        std::cout << \"Xau sau khi xu ly: \" << s << std::endl;\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <cctype>\n#include <cctype>\n\n// [Function Implementation]\nint main() {\n    // Khai báo xâu kí tự string trong C++\n    std::string s;\n    std::cout << \"Nhap vao mot xau: \";\n    if (std::getline(std::cin, s)) {\n        vietHoa(s);\n        std::cout << \"Xau sau khi xu ly: \" << s << std::endl;\n    }\n    return 0;\n}"
+  }
+]

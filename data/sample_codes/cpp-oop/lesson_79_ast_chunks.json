@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_2",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 2,
+    "raw_text": "#include <iostream>",
+    "context_code": "#include <iostream>"
+  },
+  {
+    "chunk_id": "func_thayDoiGiaTri_5_9",
+    "code_scope": "function_thayDoiGiaTri",
+    "func_name": "thayDoiGiaTri",
+    "start_line": 5,
+    "end_line": 9,
+    "raw_text": "void thayDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        *ptr = 1000; // Giải tham chiếu để cập nhật giá trị tại địa chỉ ô nhớ\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nvoid thayDoiGiaTri(int* ptr) {\n    if (ptr != nullptr) {\n        *ptr = 1000; // Giải tham chiếu để cập nhật giá trị tại địa chỉ ô nhớ\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_11_37",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 11,
+    "end_line": 37,
+    "raw_text": "int main() {\n    // Khai báo biến và con trỏ trỏ đến biến đó [383s]\n    int k = 500;\n    int* p = &k; \n\n    std::cout << \"Gia tri k truoc khi doi: \" << k << std::endl;\n    thayDoiGiaTri(&k);\n    std::cout << \"Gia tri k sau khi dung con tro: \" << k << std::endl;\n\n    // Mối quan hệ giữa mảng và con trỏ [2063s]\n    int a[] = {57, 28, 32, 9, 5};\n    int* ptr_a = a; // Tên mảng a thực chất là con trỏ trỏ đến phần tử đầu tiên\n\n    std::cout << \"Duyet mang dung con tro (a + i):\" << std::endl;\n    for (int i = 0; i < 5; ++i) {\n        // *(a + i) tương đương với a[i] [2063s]\n        std::cout << \"Phan tu tai index \" << i << \" la: \" << *(ptr_a + i) << std::endl;\n    }\n\n    // Minh họa toán tử tăng con trỏ [3797s]\n    int* p_move = a;\n    std::cout << \"Gia tri hien tai: \" << *p_move << std::endl;\n    p_move++; // Dịch chuyển con trỏ sang phần tử kế tiếp\n    std::cout << \"Gia tri sau khi p++: \" << *p_move << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n// [Function Implementation]\nint main() {\n    // Khai báo biến và con trỏ trỏ đến biến đó [383s]\n    int k = 500;\n    int* p = &k; \n\n    std::cout << \"Gia tri k truoc khi doi: \" << k << std::endl;\n    thayDoiGiaTri(&k);\n    std::cout << \"Gia tri k sau khi dung con tro: \" << k << std::endl;\n\n    // Mối quan hệ giữa mảng và con trỏ [2063s]\n    int a[] = {57, 28, 32, 9, 5};\n    int* ptr_a = a; // Tên mảng a thực chất là con trỏ trỏ đến phần tử đầu tiên\n\n    std::cout << \"Duyet mang dung con tro (a + i):\" << std::endl;\n    for (int i = 0; i < 5; ++i) {\n        // *(a + i) tương đương với a[i] [2063s]\n        std::cout << \"Phan tu tai index \" << i << \" la: \" << *(ptr_a + i) << std::endl;\n    }\n\n    // Minh họa toán tử tăng con trỏ [3797s]\n    int* p_move = a;\n    std::cout << \"Gia tri hien tai: \" << *p_move << std::endl;\n    p_move++; // Dịch chuyển con trỏ sang phần tử kế tiếp\n    std::cout << \"Gia tri sau khi p++: \" << *p_move << std::endl;\n\n    return 0;\n}"
+  }
+]

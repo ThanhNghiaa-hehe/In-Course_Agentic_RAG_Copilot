@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_4",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 4,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_demKyTuKhacNhau_6_16",
+    "code_scope": "function_demKyTuKhacNhau",
+    "func_name": "demKyTuKhacNhau",
+    "start_line": 6,
+    "end_line": 16,
+    "raw_text": "int demKyTuKhacNhau(const std::string& s) {\n    int dem = 0;\n    int danhDau[256] = {0};\n    for (char c : s) {\n        if (danhDau[(unsigned char)c] == 0) {\n            danhDau[(unsigned char)c] = 1;\n            dem++;\n        }\n    }\n    return dem;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint demKyTuKhacNhau(const std::string& s) {\n    int dem = 0;\n    int danhDau[256] = {0};\n    for (char c : s) {\n        if (danhDau[(unsigned char)c] == 0) {\n            danhDau[(unsigned char)c] = 1;\n            dem++;\n        }\n    }\n    return dem;\n}"
+  },
+  {
+    "chunk_id": "func_main_18_26",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 18,
+    "end_line": 26,
+    "raw_text": "int main() {\n    // Chữa bài tập xâu ký tự và đếm xâu con\n    std::string s;\n    if (std::cin >> s) {\n        int ketQua = demKyTuKhacNhau(s);\n        std::cout << \"So ky tu khac nhau: \" << ketQua << std::endl;\n    }\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Chữa bài tập xâu ký tự và đếm xâu con\n    std::string s;\n    if (std::cin >> s) {\n        int ketQua = demKyTuKhacNhau(s);\n        std::cout << \"So ky tu khac nhau: \" << ketQua << std::endl;\n    }\n    return 0;\n}"
+  }
+]

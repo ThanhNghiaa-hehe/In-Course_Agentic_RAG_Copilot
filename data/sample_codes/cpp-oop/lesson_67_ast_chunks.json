@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_inMang_5_11",
+    "code_scope": "function_inMang",
+    "func_name": "inMang",
+    "start_line": 5,
+    "end_line": 11,
+    "raw_text": "void inMang(const std::vector<int>& arr) {\n    // Duyệt qua từng phần tử trong mảng bằng range based for\n    for (int x : arr) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid inMang(const std::vector<int>& arr) {\n    // Duyệt qua từng phần tử trong mảng bằng range based for\n    for (int x : arr) {\n        std::cout << x << \" \";\n    }\n    std::cout << \"\\n\";\n}"
+  },
+  {
+    "chunk_id": "func_main_13_21",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 13,
+    "end_line": 21,
+    "raw_text": "int main() {\n    // Khởi tạo mảng 1 chiều với các phần tử\n    std::vector<int> arr = {3, 1, 2, 5, 8, 9};\n    \n    std::cout << \"Cac phan tu trong mang la: \";\n    inMang(arr);\n    \n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo mảng 1 chiều với các phần tử\n    std::vector<int> arr = {3, 1, 2, 5, 8, 9};\n    \n    std::cout << \"Cac phan tu trong mang la: \";\n    inMang(arr);\n    \n    return 0;\n}"
+  }
+]

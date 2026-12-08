@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_6",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 6,
+    "raw_text": "#include <iostream>\n\n#define PI 3.14\n#define INF 1000000007\n#define INF 1000000007",
+    "context_code": "#include <iostream>\n\n#define PI 3.14\n#define INF 1000000007\n#define INF 1000000007"
+  },
+  {
+    "chunk_id": "func_inSoLon_11_13",
+    "code_scope": "function_inSoLon",
+    "func_name": "inSoLon",
+    "start_line": 11,
+    "end_line": 13,
+    "raw_text": "void inSoLon(ll n) {\n    std::cout << \"So lon la: \" << n << std::endl;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n#define PI 3.14\n#define INF 1000000007\n#define INF 1000000007\n\n// [Function Implementation]\nvoid inSoLon(ll n) {\n    std::cout << \"So lon la: \" << n << std::endl;\n}"
+  },
+  {
+    "chunk_id": "func_main_15_26",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 15,
+    "end_line": 26,
+    "raw_text": "int main() {\n    // Su dung hang so tu define\n    std::cout << \"Gia tri PI: \" << PI << std::endl;\n    \n    // Su dung kieu du lieu ll tu typedef\n    ll x = 1000000000000LL;\n    inSoLon(x);\n    \n    std::cout << \"Gia tri INF: \" << INF << std::endl;\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n\n#define PI 3.14\n#define INF 1000000007\n#define INF 1000000007\n\n// [Function Implementation]\nint main() {\n    // Su dung hang so tu define\n    std::cout << \"Gia tri PI: \" << PI << std::endl;\n    \n    // Su dung kieu du lieu ll tu typedef\n    ll x = 1000000000000LL;\n    inSoLon(x);\n    \n    std::cout << \"Gia tri INF: \" << INF << std::endl;\n\n    return 0;\n}"
+  }
+]

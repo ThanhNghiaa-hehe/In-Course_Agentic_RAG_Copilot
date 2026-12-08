@@ -1,0 +1,28 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <vector>\n#include <vector>",
+    "context_code": "#include <iostream>\n#include <vector>\n#include <vector>"
+  },
+  {
+    "chunk_id": "func_selectionSort_5_19",
+    "code_scope": "function_selectionSort",
+    "func_name": "selectionSort",
+    "start_line": 5,
+    "end_line": 19,
+    "raw_text": "void selectionSort(std::vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n - 1; ++i) {\n        int min_idx = i;\n        for (int j = i + 1; j < n; ++j) {\n            if (a[j] < a[min_idx]) {\n                min_idx = j;\n            }\n        }\n        // Hoán vị phần tử nhỏ nhất về vị trí i\n        int temp = a[min_idx];\n        a[min_idx] = a[i];\n        a[i] = temp;\n    }\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nvoid selectionSort(std::vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n - 1; ++i) {\n        int min_idx = i;\n        for (int j = i + 1; j < n; ++j) {\n            if (a[j] < a[min_idx]) {\n                min_idx = j;\n            }\n        }\n        // Hoán vị phần tử nhỏ nhất về vị trí i\n        int temp = a[min_idx];\n        a[min_idx] = a[i];\n        a[i] = temp;\n    }\n}"
+  },
+  {
+    "chunk_id": "func_main_21_31",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 21,
+    "end_line": 31,
+    "raw_text": "int main() {\n    std::vector<int> a = {64, 25, 12, 22, 11};\n    selectionSort(a);\n    \n    // In mảng sau khi sắp xếp\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << std::endl;\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <vector>\n#include <vector>\n\n// [Function Implementation]\nint main() {\n    std::vector<int> a = {64, 25, 12, 22, 11};\n    selectionSort(a);\n    \n    // In mảng sau khi sắp xếp\n    for (int x : a) {\n        std::cout << x << \" \";\n    }\n    std::cout << std::endl;\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "chunk_id": "header_1_3",
+    "code_scope": "header_preamble",
+    "start_line": 1,
+    "end_line": 3,
+    "raw_text": "#include <iostream>\n#include <string>\n#include <string>",
+    "context_code": "#include <iostream>\n#include <string>\n#include <string>"
+  },
+  {
+    "chunk_id": "struct_specifier_5_14",
+    "code_scope": "type_struct_specifier",
+    "start_line": 5,
+    "end_line": 14,
+    "raw_text": "struct SinhVien {\n    std::string ma_sv;\n    std::string ten;\n    double gpa;\n\n    // Hàm thành viên để hiển thị thông tin sinh viên\n    void hien_thi() {\n        std::cout << \"Ma SV: \" << ma_sv << \", Ten: \" << ten << \", GPA: \" << gpa << std::endl;\n    }\n};",
+    "context_code": "struct SinhVien {\n    std::string ma_sv;\n    std::string ten;\n    double gpa;\n\n    // Hàm thành viên để hiển thị thông tin sinh viên\n    void hien_thi() {\n        std::cout << \"Ma SV: \" << ma_sv << \", Ten: \" << ten << \", GPA: \" << gpa << std::endl;\n    }\n};"
+  },
+  {
+    "chunk_id": "func_main_16_27",
+    "code_scope": "function_main",
+    "func_name": "main",
+    "start_line": 16,
+    "end_line": 27,
+    "raw_text": "int main() {\n    // Khởi tạo biến cấu trúc SinhVien và gán giá trị\n    SinhVien x;\n    x.ma_sv = \"SV001\";\n    x.ten = \"Nguyen Van A\";\n    x.gpa = 3.5;\n\n    // Gọi phương thức hiển thị thông tin từ struct\n    x.hien_thi();\n\n    return 0;\n}",
+    "context_code": "// [Header Context]\n#include <iostream>\n#include <string>\n#include <string>\n\n// [Function Implementation]\nint main() {\n    // Khởi tạo biến cấu trúc SinhVien và gán giá trị\n    SinhVien x;\n    x.ma_sv = \"SV001\";\n    x.ten = \"Nguyen Van A\";\n    x.gpa = 3.5;\n\n    // Gọi phương thức hiển thị thông tin từ struct\n    x.hien_thi();\n\n    return 0;\n}"
+  }
+]
