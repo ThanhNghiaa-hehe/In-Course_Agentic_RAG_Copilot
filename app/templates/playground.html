@@ -1071,6 +1071,126 @@
     }
     pre code { background: transparent; color: inherit; padding: 0; }
 
+    /* E2 Structured Debug Drawer & Thought Diagnostics */
+    .debug-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .debug-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .debug-toggle-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-heading);
+    }
+    .debug-toggle-btn.active {
+      background: #eef2ff;
+      border-color: #4f46e5;
+      color: #4338ca;
+    }
+    .debug-drawer {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .debug-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .debug-drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .debug-mini-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .debug-mini-btn:hover {
+      border-color: #4f46e5;
+      color: #4338ca;
+    }
+    .debug-code-textarea {
+      width: 100%;
+      min-height: 92px;
+      max-height: 180px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+    .debug-code-textarea:focus { border-color: #4f46e5; }
+    .debug-error-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #b91c1c;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      outline: none;
+    }
+    .debug-error-input:focus { border-color: #4f46e5; }
+    .debug-user-preview {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.25);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .ast-diag-box {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 11px;
+      color: #334155;
+    }
+
     /* Input Box */
     .chat-input-area {
       padding: 12px;
@@ -1210,6 +1330,314 @@
       color: var(--text-heading);
       border-color: var(--border-focus);
     }
+
+    /* E5 Micro-Quiz Modal & Button (UI/UX Pro Max, Light EdTech Palette) */
+    .video-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .quiz-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(79, 70, 229, 0.32);
+      background: #eef2ff;
+      color: #4338ca;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+    }
+    .quiz-trigger-btn:hover { opacity: 0.92; }
+    .quiz-trigger-btn:active { transform: scale(0.98); }
+    .quiz-trigger-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+    .quiz-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+    .quiz-modal-container {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    }
+    .quiz-modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .quiz-header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .quiz-header-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #4f46e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .quiz-header-sub {
+      font-size: 12px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .quiz-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .quiz-close-btn:active { transform: scale(0.96); }
+    .quiz-close-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+    .quiz-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quiz-setup-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quiz-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 10px;
+    }
+    .quiz-input, .quiz-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .quiz-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .quiz-nav-pill {
+      min-width: 32px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .quiz-nav-pill:active { transform: scale(0.96); }
+    .quiz-nav-pill.active { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
+    .quiz-nav-pill.selected { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+    .quiz-nav-pill.correct { border-color: #10b981; background: #ecfdf5; color: #047857; }
+    .quiz-nav-pill.hint { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+    .quiz-nav-pill.wrong { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+
+    .quiz-q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .quiz-badge-mono {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+    }
+    .quiz-q-prompt {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .quiz-code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-option-card {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #1e293b;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.12s ease;
+    }
+    .quiz-option-card:active { transform: scale(0.99); }
+    .quiz-option-card.chosen { border-color: #4f46e5; background: #eef2ff; }
+    .quiz-option-card.is-correct { border-color: #10b981; background: #ecfdf5; }
+    .quiz-option-card.is-wrong { border-color: #ef4444; background: #fef2f2; }
+    .quiz-option-key {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-weight: 700;
+      font-size: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-feedback-box {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-feedback-box.ok { border-color: rgba(16, 185, 129, 0.45); background: #ecfdf5; color: #065f46; }
+    .quiz-feedback-box.hint { border-color: rgba(245, 158, 11, 0.45); background: #fffbeb; color: #92400e; }
+    .quiz-feedback-box.fail { border-color: rgba(239, 68, 68, 0.4); background: #fef2f2; color: #991b1b; }
+    .quiz-feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .quiz-modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quiz-btn-primary, .quiz-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .quiz-btn-primary {
+      border: 1px solid #4338ca;
+      background: #4f46e5;
+      color: #ffffff;
+    }
+    .quiz-btn-secondary {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .quiz-btn-primary:disabled, .quiz-btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .quiz-btn-primary:active:not(:disabled), .quiz-btn-secondary:active:not(:disabled) { transform: scale(0.98); }
+    .quiz-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .quiz-summary-card {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+    .quiz-summary-val {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+    }
   </style>
 
   <!-- Google YouTube IFrame Player API -->
@@ -1312,9 +1740,15 @@
           <h2 id="video-lesson-title">Bài 53: Lập trình Hướng Đối Tượng (OOP Phần 1)</h2>
           <p id="video-lesson-desc">Khóa học C++ Lập trình Hướng Đối Tượng &bull; Playlist 28Tech Real-time</p>
         </div>
-        <div class="sync-status-indicator" id="sync-indicator">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          <span id="sync-text">Playlist 28Tech: Đã Kết Nối</span>
+        <div class="video-banner-actions">
+          <button class="quiz-trigger-btn" id="open-quiz-btn" onclick="openQuizModal()" aria-label="Kiểm tra nhanh 10 câu cuối bài">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Kiểm tra 10 câu</span>
+          </button>
+          <div class="sync-status-indicator" id="sync-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="sync-text">Playlist 28Tech: Đã Kết Nối</span>
+          </div>
         </div>
       </div>
 
@@ -1372,6 +1806,24 @@
 
       <!-- Input Box -->
       <div class="chat-input-area">
+        <div class="debug-toolbar">
+          <button type="button" class="debug-toggle-btn" id="debug-toggle-btn" onclick="toggleDebugDrawer()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Debug C++ (AST)</span>
+          </button>
+          <span id="debug-status-hint" style="font-size:10.5px;color:var(--text-dim);">Tách riêng code lỗi &amp; thông báo g++</span>
+        </div>
+        <div class="debug-drawer" id="debug-drawer" style="display:none;">
+          <div class="debug-drawer-head">
+            <span>Chế độ Debug Có Cấu Trúc (Tree-sitter AST)</span>
+            <div class="debug-drawer-actions">
+              <button type="button" class="debug-mini-btn" onclick="loadSampleDebugCase()">Nạp mẫu lỗi</button>
+              <button type="button" class="debug-mini-btn" onclick="clearDebugFields()">Xóa</button>
+            </div>
+          </div>
+          <textarea id="debug-code-input" class="debug-code-textarea" rows="5" placeholder="Dán đoạn mã C++ cần kiểm tra lỗi (tối đa 4000 ký tự)..."></textarea>
+          <input id="debug-error-input" class="debug-error-input" type="text" placeholder="Thông báo lỗi g++ (tùy chọn, vd: main.cpp:5:14: error: expected ';' before '}' token)" />
+        </div>
         <div class="input-box">
           <textarea id="prompt-input" placeholder="Hỏi bài tập, cú pháp C++, hoặc lỗi code... (Enter để gửi)" rows="1" onkeydown="handleInputKey(event)"></textarea>
           <button class="send-action-btn" id="send-btn" onclick="submitMessage()">
@@ -1746,13 +2198,59 @@
       }
     }
 
+    function toggleDebugDrawer(forceOpen) {
+      const drawer = document.getElementById('debug-drawer');
+      const btn = document.getElementById('debug-toggle-btn');
+      if (!drawer) return;
+      const isOpen = drawer.style.display !== 'none';
+      const nextOpen = (forceOpen !== undefined) ? Boolean(forceOpen) : !isOpen;
+      drawer.style.display = nextOpen ? 'flex' : 'none';
+      if (btn) btn.classList.toggle('active', nextOpen);
+    }
+
+    function clearDebugFields() {
+      const codeEl = document.getElementById('debug-code-input');
+      const errEl = document.getElementById('debug-error-input');
+      if (codeEl) codeEl.value = '';
+      if (errEl) errEl.value = '';
+    }
+
+    function loadSampleDebugCase() {
+      toggleDebugDrawer(true);
+      const promptEl = document.getElementById('prompt-input');
+      const codeEl = document.getElementById('debug-code-input');
+      const errEl = document.getElementById('debug-error-input');
+      if (promptEl && !promptEl.value.trim()) {
+        promptEl.value = 'Đoạn code vòng lặp kiểm tra giá trị của em bị lỗi biên dịch và chạy sai logic, thầy gợi ý chỗ sai giúp em?';
+      }
+      if (codeEl) {
+        codeEl.value = 'int dem = 0;\nfor (int i = 0; i < n; i++);\n{\n    if (i = 5) {\n        dem++\n    }\n}';
+      }
+      if (errEl) {
+        errEl.value = "main.cpp:5:14: error: expected ';' before '}' token";
+      }
+    }
+
     async function submitMessage() {
       const input = document.getElementById('prompt-input');
-      const text = input.value.trim();
-      if (!text || isStreaming) return;
+      const codeEl = document.getElementById('debug-code-input');
+      const errEl = document.getElementById('debug-error-input');
+      let text = input ? input.value.trim() : '';
+      const studentCode = codeEl ? codeEl.value.trim() : '';
+      const compilerError = errEl ? errEl.value.trim() : '';
 
-      input.value = '';
-      await sendChatMsg(text);
+      if ((!text && !studentCode && !compilerError) || isStreaming) return;
+      if (!text && (studentCode || compilerError)) {
+        text = 'Giúp mình kiểm tra lỗi trong đoạn code C++ này theo kiến thức bài học.';
+      }
+
+      if (input) input.value = '';
+      clearDebugFields();
+      toggleDebugDrawer(false);
+      await sendChatMsg(text, {
+        student_code: studentCode || null,
+        compiler_error: compilerError || null
+      });
     }
 
     // --- SESSION TELEMETRY LOG (MLOps & Debug Observability) ---
@@ -1772,14 +2270,16 @@
       return null;
     }
 
-    async function sendChatMsg(text) {
+    async function sendChatMsg(text, debugPayload = null) {
       if (!text || isStreaming) return;
       isStreaming = true;
       document.getElementById('send-btn').disabled = true;
 
+      const sCode = debugPayload && debugPayload.student_code ? debugPayload.student_code : null;
+      const cErr = debugPayload && debugPayload.compiler_error ? debugPayload.compiler_error : null;
 
       // 1. User Message
-      appendMsg(text, 'user');
+      appendMsg(text, 'user', sCode, cErr);
 
       // 2. Assistant Bubble
       const assistantElem = createAssistantBubble();
@@ -1797,16 +2297,20 @@
       let currentMetadata = null;
 
       try {
+        const reqBody = {
+          prompt: text,
+          course_id: reqCourse,
+          lesson_seq: reqLessonSeq,
+          session_id: currentSid,
+          current_video_sec: reqVideoSec
+        };
+        if (sCode) reqBody.student_code = sCode;
+        if (cErr) reqBody.compiler_error = cErr;
+
         const response = await fetch('/api/v1/chat/stream', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: text,
-            course_id: reqCourse,
-            lesson_seq: reqLessonSeq,
-            session_id: currentSid,
-            current_video_sec: reqVideoSec
-          })
+          body: JSON.stringify(reqBody)
         });
 
         if (!response.ok) {
@@ -2232,11 +2736,21 @@
     }
 
 
-    function appendMsg(text, sender) {
+    function appendMsg(text, sender, studentCode = null, compilerError = null) {
       const box = document.getElementById('chat-messages-box');
       const row = document.createElement('div');
       row.className = `msg-row ${sender}`;
-      row.innerHTML = `<div class="msg-bubble">${escapeHtml(text)}</div>`;
+      let extraHtml = '';
+      if (sender === 'user' && (studentCode || compilerError)) {
+        const codeBlock = studentCode
+          ? `<div class="debug-user-preview">${escapeHtml(studentCode)}</div>`
+          : '';
+        const errBlock = compilerError
+          ? `<div class="debug-user-preview" style="color:#fecaca;">${escapeHtml(compilerError)}</div>`
+          : '';
+        extraHtml = codeBlock + errBlock;
+      }
+      row.innerHTML = `<div class="msg-bubble">${escapeHtml(text)}${extraHtml}</div>`;
       box.appendChild(row);
       scrollChatToBottom();
     }
@@ -2284,14 +2798,36 @@
         tagLabel = 'Coverage-Gap (Ngoài phạm vi)';
       }
 
+      let astHtml = '';
+      if (meta.is_debug_mode && meta.ast_diagnostics) {
+        const diag = meta.ast_diagnostics;
+        const issues = Array.isArray(diag.issues) ? diag.issues : [];
+        const issueSummary = issues.length > 0
+          ? issues.map(it => `<div>&bull; Dòng ${escapeHtml(it.line)}:${escapeHtml(it.col)} [${escapeHtml(it.kind)}]: ${escapeHtml(it.message)}</div>`).join('')
+          : '<div>&bull; AST cú pháp hợp lệ (tập trung kiểm tra logic/biên).</div>';
+        const concepts = Array.isArray(diag.detected_concepts) && diag.detected_concepts.length > 0
+          ? `<div style="margin-top:4px;color:#475569;"><strong>Khái niệm AST:</strong> ${escapeHtml(diag.detected_concepts.join(', '))}</div>`
+          : '';
+        astHtml = `
+          <div class="ast-diag-box">
+            <div><strong>Tree-sitter C++ AST Pre-Check</strong> (${escapeHtml(diag.parse_time_ms || 0)}ms &bull; ${issues.length} cảnh báo)</div>
+            ${issueSummary}
+            ${concepts}
+          </div>
+        `;
+      }
+
       bodyEl.innerHTML = `
         <div>
           <span class="tag-chip ${tagClass}">${tagLabel}</span>
           ${meta.turn_count ? `<span class="tag-chip" style="background:#e0e7ff;color:#4338ca;font-weight:700;">Lượt ${meta.turn_count}</span>` : ''}
+          ${meta.is_debug_mode ? '<span class="tag-chip" style="background:#ecfeff;color:#0e7490;font-weight:700;">E2 Debug AST</span>' : ''}
+          ${meta.is_socratic_reply ? `<span class="tag-chip" style="background:#fef3c7;color:#b45309;font-weight:700;">E1 Socratic Cấp ${meta.hint_level || 1}/3</span>` : ''}
           <span class="tag-chip" style="background:#f1f5f9;color:#334155;">Intent: ${meta.intent}</span>
           <span class="tag-chip" style="background:#f1f5f9;color:#334155;">Chunks: ${meta.retrieved_chunk_count || (meta.sources ? meta.sources.length : 0)}</span>
           ${meta.is_approximate ? '<span class="tag-chip" style="background:#fff7ed;color:#ea580c">Fallback Video</span>' : ''}
         </div>
+        ${astHtml}
         ${meta.sources && meta.sources.length > 0 ? `
           <div style="margin-top:6px;color:var(--text-muted);">
             <strong>Nguồn học liệu:</strong>
@@ -2500,5 +3036,380 @@
     <span>Hỏi Trợ Giảng AI</span>
     <span class="chat-fab-indicator"></span>
   </button>
+
+  <!-- E5 End-of-Lesson 10-Question Active Recall Micro-Quiz Modal -->
+  <div id="quiz-modal" class="quiz-modal-backdrop" style="display:none;" onclick="if(event.target === this) closeQuizModal()">
+    <div class="quiz-modal-container" onclick="event.stopPropagation()">
+      <div class="quiz-modal-header">
+        <div class="quiz-header-title-wrap">
+          <div class="quiz-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="quiz-header-title">Kiểm tra nhanh Active Recall (10 câu)</div>
+            <div id="quiz-lesson-subtitle" class="quiz-header-sub">Kéo trực tiếp chunks bài giảng từ Qdrant</div>
+          </div>
+        </div>
+        <button class="quiz-close-btn" onclick="closeQuizModal()" aria-label="Đóng hộp thoại kiểm tra">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="quiz-modal-body" class="quiz-modal-body"></div>
+
+      <div id="quiz-modal-footer" class="quiz-modal-footer"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizState = {
+      phase: 'setup',
+      quizData: null,
+      currentIndex: 0,
+      selections: {},
+      attempts: {},
+      checkResults: {},
+      submitResult: null,
+      loading: false,
+      errorMsg: '',
+    };
+
+    function openQuizModal() {
+      const modal = document.getElementById('quiz-modal');
+      if (!modal) return;
+      if (!quizState.quizData || quizState.quizData.lesson_seq !== currentLesson.seq) {
+        quizState.phase = 'setup';
+        quizState.quizData = null;
+        quizState.currentIndex = 0;
+        quizState.selections = {};
+        quizState.attempts = {};
+        quizState.checkResults = {};
+        quizState.submitResult = null;
+        quizState.errorMsg = '';
+      }
+      document.getElementById('quiz-lesson-subtitle').innerText =
+        `${currentLesson.title} (${activeCourse} • Bài ${currentLesson.seq})`;
+      modal.style.display = 'flex';
+      renderQuizModal();
+    }
+
+    function closeQuizModal() {
+      const modal = document.getElementById('quiz-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function renderQuizModal() {
+      const body = document.getElementById('quiz-modal-body');
+      const footer = document.getElementById('quiz-modal-footer');
+      if (!body || !footer) return;
+
+      if (quizState.phase === 'setup') {
+        body.innerHTML = `
+          <div class="quiz-setup-card">
+            <div style="font-size:13px;color:#334155;line-height:1.55;">
+              Hệ thống sẽ kéo trực tiếp toàn bộ chunks bài giảng (<strong>Video Transcript</strong> + <strong>Code AST</strong>) của
+              <strong>${escapeHtml(currentLesson.title)}</strong> từ <code>Qdrant</code>, chuẩn hóa đầu vào và tạo bộ <strong>10 câu hỏi Active Recall</strong>.
+            </div>
+            <div class="quiz-form-grid">
+              <input id="quiz-focus-input" class="quiz-input" type="text" maxlength="160" placeholder="Chủ đề muốn nhấn mạnh (tùy chọn, vd: điều kiện dừng, con trỏ)..." />
+              <select id="quiz-diff-select" class="quiz-select" aria-label="Mức độ câu hỏi">
+                <option value="mixed" selected>Tổng hợp (10 câu)</option>
+                <option value="basic">Cơ bản (Nền tảng)</option>
+                <option value="standard">Vận dụng & Trace code</option>
+              </select>
+            </div>
+            ${quizState.errorMsg ? `<div class="quiz-feedback-box fail">${escapeHtml(quizState.errorMsg)}</div>` : ''}
+          </div>
+        `;
+        footer.innerHTML = `
+          <span style="font-size:12px;color:#64748b;">Chấm từng câu kiểu Socratic &bull; Khóa timestamp theo Qdrant</span>
+          <button class="quiz-btn-primary" id="quiz-start-btn" onclick="startQuizGeneration()" ${quizState.loading ? 'disabled' : ''}>
+            ${quizState.loading ? 'Đang kéo Qdrant & tạo 10 câu...' : 'Tạo đề 10 câu từ Qdrant'}
+          </button>
+        `;
+        return;
+      }
+
+      if (quizState.phase === 'active' && quizState.quizData) {
+        const qs = quizState.quizData.questions || [];
+        const q = qs[quizState.currentIndex];
+        const chosen = quizState.selections[q.question_id] || null;
+        const chk = quizState.checkResults[q.question_id] || null;
+
+        const pillsHtml = qs.map((item, idx) => {
+          const itemChk = quizState.checkResults[item.question_id];
+          const itemSel = quizState.selections[item.question_id];
+          let cls = 'quiz-nav-pill';
+          if (idx === quizState.currentIndex) cls += ' active';
+          else if (itemChk && itemChk.is_correct) cls += ' correct';
+          else if (itemChk && !itemChk.answer_revealed) cls += ' hint';
+          else if (itemChk && itemChk.answer_revealed && !itemChk.is_correct) cls += ' wrong';
+          else if (itemSel) cls += ' selected';
+          return `<button class="${cls}" onclick="goToQuizQuestion(${idx})">${idx + 1}</button>`;
+        }).join('');
+
+        const codeHtml = q.code_snippet
+          ? `<pre class="quiz-code-block">${escapeHtml(q.code_snippet)}</pre>`
+          : '';
+
+        const optionsHtml = (q.options || []).map(opt => {
+          let cls = 'quiz-option-card';
+          if (chk && chk.answer_revealed) {
+            if (opt.key === chk.correct_option) cls += ' is-correct';
+            else if (opt.key === chosen && !chk.is_correct) cls += ' is-wrong';
+          } else if (opt.key === chosen) {
+            cls += ' chosen';
+          }
+          return `
+            <button class="${cls}" onclick="selectQuizOption('${q.question_id}', '${opt.key}')">
+              <span class="quiz-option-key">${opt.key}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (chk) {
+          const boxCls = chk.is_correct ? 'ok' : (chk.answer_revealed ? 'fail' : 'hint');
+          const tsBtn = (chk.timestamp_sec !== null && chk.timestamp_sec !== undefined)
+            ? `<button class="quiz-btn-secondary" onclick="jumpToQuizTimestamp(${chk.timestamp_sec})">Xem video (${escapeHtml(chk.timestamp_label || '')})</button>`
+            : '';
+          const revealBtn = (!chk.is_correct && !chk.answer_revealed)
+            ? `<button class="quiz-btn-secondary" onclick="checkCurrentQuizItem(true)">Xem đáp án & giải thích</button>`
+            : '';
+          const askTutorBtn = `<button class="quiz-btn-secondary" onclick="askTutorAboutQuizQuestion(${quizState.currentIndex})">Hỏi Trợ Giảng về câu này</button>`;
+          feedbackHtml = `
+            <div class="quiz-feedback-box ${boxCls}">
+              <div>${escapeHtml(chk.feedback)}</div>
+              <div class="quiz-feedback-actions">${revealBtn}${tsBtn}${askTutorBtn}</div>
+            </div>
+          `;
+        }
+
+        const answeredCount = Object.keys(quizState.selections).length;
+        body.innerHTML = `
+          <div class="quiz-nav-pills">${pillsHtml}</div>
+          <div class="quiz-q-meta">
+            <span>Câu <strong>${q.index}/${qs.length}</strong> &bull; Nguồn Qdrant: ${quizState.quizData.source_chunk_count} chunks</span>
+            <span class="quiz-badge-mono">${escapeHtml(q.question_type)} &bull; ${escapeHtml(q.difficulty)}</span>
+          </div>
+          <div class="quiz-q-prompt">${escapeHtml(q.prompt)}</div>
+          ${codeHtml}
+          <div class="quiz-options-list">${optionsHtml}</div>
+          ${feedbackHtml}
+          ${quizState.errorMsg ? `<div class="quiz-feedback-box fail">${escapeHtml(quizState.errorMsg)}</div>` : ''}
+        `;
+
+        footer.innerHTML = `
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="quiz-btn-secondary" onclick="goToQuizQuestion(${quizState.currentIndex - 1})" ${quizState.currentIndex === 0 ? 'disabled' : ''}>Câu trước</button>
+            <button class="quiz-btn-secondary" onclick="goToQuizQuestion(${quizState.currentIndex + 1})" ${quizState.currentIndex >= qs.length - 1 ? 'disabled' : ''}>Câu tiếp</button>
+            <button class="quiz-btn-secondary" onclick="checkCurrentQuizItem(false)" ${!chosen || quizState.loading ? 'disabled' : ''}>Kiểm tra câu này</button>
+          </div>
+          <button class="quiz-btn-primary" onclick="submitFullQuiz()" ${quizState.loading ? 'disabled' : ''}>
+            Nộp bài & Chấm điểm (${answeredCount}/${qs.length})
+          </button>
+        `;
+        return;
+      }
+
+      if (quizState.phase === 'summary' && quizState.submitResult) {
+        const res = quizState.submitResult;
+        const weakHtml = (res.review_timestamps || []).length > 0
+          ? res.review_timestamps.map(w => `
+              <button class="quiz-btn-secondary" onclick="jumpToQuizTimestamp(${w.sec})">
+                Xem lại ${escapeHtml(w.label)} (Câu ${(w.question_indices || []).join(', ')})
+              </button>
+            `).join('')
+          : '<span style="font-size:13px;color:#047857;">Không có câu sai — bạn đã nắm chắc toàn bộ bài học.</span>';
+
+        const detailHtml = (res.results || []).map(item => `
+          <div class="quiz-feedback-box ${item.is_correct ? 'ok' : 'fail'}">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;">
+              <span>Câu ${item.index}: Chọn ${item.selected_option || '--'} / Đúng ${item.correct_option}</span>
+              ${item.timestamp_sec !== null && item.timestamp_sec !== undefined ? `<button class="quiz-btn-secondary" style="padding:2px 8px;font-size:11.5px;" onclick="jumpToQuizTimestamp(${item.timestamp_sec})">${escapeHtml(item.timestamp_label || '')}</button>` : ''}
+            </div>
+            <div>${escapeHtml(item.explanation)}</div>
+          </div>
+        `).join('');
+
+        body.innerHTML = `
+          <div class="quiz-summary-grid">
+            <div class="quiz-summary-card">
+              <div style="font-size:12px;color:#64748b;">Điểm số</div>
+              <div class="quiz-summary-val">${res.score}/${res.total_questions}</div>
+            </div>
+            <div class="quiz-summary-card">
+              <div style="font-size:12px;color:#64748b;">Tỷ lệ chính xác</div>
+              <div class="quiz-summary-val">${res.accuracy_pct}%</div>
+            </div>
+            <div class="quiz-summary-card">
+              <div style="font-size:12px;color:#64748b;">Đánh giá</div>
+              <div class="quiz-summary-val" style="font-size:16px;font-family:inherit;">${escapeHtml(res.mastery_label)}</div>
+            </div>
+          </div>
+          <div class="quiz-feedback-box ${res.accuracy_pct >= 70 ? 'ok' : 'hint'}">${escapeHtml(res.summary_feedback)}</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:6px;">Mốc video cần ôn lại</div>
+            <div class="quiz-feedback-actions">${weakHtml}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">${detailHtml}</div>
+        `;
+
+        footer.innerHTML = `
+          <button class="quiz-btn-secondary" onclick="closeQuizModal()">Đóng</button>
+          <button class="quiz-btn-primary" onclick="resetQuizToSetup()">Tạo bộ đề mới</button>
+        `;
+      }
+    }
+
+    function resetQuizToSetup() {
+      quizState.phase = 'setup';
+      quizState.quizData = null;
+      quizState.selections = {};
+      quizState.attempts = {};
+      quizState.checkResults = {};
+      quizState.submitResult = null;
+      quizState.errorMsg = '';
+      renderQuizModal();
+    }
+
+    async function startQuizGeneration() {
+      const focusEl = document.getElementById('quiz-focus-input');
+      const diffEl = document.getElementById('quiz-diff-select');
+      const focusTopic = focusEl ? focusEl.value.trim() : '';
+      const difficulty = diffEl ? diffEl.value : 'mixed';
+      quizState.loading = true;
+      quizState.errorMsg = '';
+      renderQuizModal();
+      try {
+        const resp = await fetch('/api/v1/quiz/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lesson_seq: currentLesson.seq,
+            course_id: activeCourse,
+            num_questions: 10,
+            difficulty,
+            focus_topic: focusTopic || null,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.detail || 'Không thể tạo bộ câu hỏi.');
+        }
+        quizState.quizData = data;
+        quizState.phase = 'active';
+        quizState.currentIndex = 0;
+        quizState.selections = {};
+        quizState.attempts = {};
+        quizState.checkResults = {};
+      } catch (err) {
+        quizState.errorMsg = err.message || 'Lỗi kết nối máy chủ.';
+      } finally {
+        quizState.loading = false;
+        renderQuizModal();
+      }
+    }
+
+    function goToQuizQuestion(idx) {
+      if (!quizState.quizData) return;
+      const total = quizState.quizData.questions.length;
+      if (idx < 0 || idx >= total) return;
+      quizState.currentIndex = idx;
+      quizState.errorMsg = '';
+      renderQuizModal();
+    }
+
+    function selectQuizOption(questionId, optionKey) {
+      quizState.selections[questionId] = optionKey;
+      quizState.errorMsg = '';
+      renderQuizModal();
+    }
+
+    async function checkCurrentQuizItem(revealAnswer) {
+      if (!quizState.quizData) return;
+      const q = quizState.quizData.questions[quizState.currentIndex];
+      const chosen = quizState.selections[q.question_id];
+      if (!chosen) return;
+      const nextAttempt = revealAnswer ? 2 : ((quizState.attempts[q.question_id] || 0) + 1);
+      quizState.attempts[q.question_id] = nextAttempt;
+      quizState.loading = true;
+      quizState.errorMsg = '';
+      renderQuizModal();
+      try {
+        const resp = await fetch('/api/v1/quiz/check-item', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            quiz_id: quizState.quizData.quiz_id,
+            question_id: q.question_id,
+            selected_option: chosen,
+            attempt: nextAttempt,
+            reveal_answer: Boolean(revealAnswer),
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.detail || 'Không thể kiểm tra câu hỏi.');
+        }
+        quizState.checkResults[q.question_id] = data;
+      } catch (err) {
+        quizState.errorMsg = err.message || 'Lỗi kiểm tra câu hỏi.';
+      } finally {
+        quizState.loading = false;
+        renderQuizModal();
+      }
+    }
+
+    async function submitFullQuiz() {
+      if (!quizState.quizData) return;
+      const answers = Object.entries(quizState.selections).map(([question_id, selected_option]) => ({
+        question_id,
+        selected_option,
+      }));
+      quizState.loading = true;
+      quizState.errorMsg = '';
+      renderQuizModal();
+      try {
+        const resp = await fetch('/api/v1/quiz/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            quiz_id: quizState.quizData.quiz_id,
+            answers,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.detail || 'Không thể chấm điểm bài kiểm tra.');
+        }
+        quizState.submitResult = data;
+        quizState.phase = 'summary';
+      } catch (err) {
+        quizState.errorMsg = err.message || 'Lỗi nộp bài.';
+      } finally {
+        quizState.loading = false;
+        renderQuizModal();
+      }
+    }
+
+    function jumpToQuizTimestamp(sec) {
+      closeQuizModal();
+      seekVideo(sec, currentLesson.seq);
+    }
+
+    function askTutorAboutQuizQuestion(idx) {
+      if (!quizState.quizData) return;
+      const q = quizState.quizData.questions[idx];
+      if (!q) return;
+      closeQuizModal();
+      if (typeof toggleChat === 'function') {
+        toggleChat(true);
+      }
+      const askText = `Em đang làm câu trắc nghiệm trong bài: "${q.prompt}" — giải thích giúp em bản chất phần này theo hướng gợi mở được không?`;
+      quickAsk(askText);
+    }
+  </script>
 </body>
 </html>
