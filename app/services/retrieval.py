@@ -1986,7 +1986,7 @@ class RetrievalService:
         if only_boilerplate_code and not valid_video_items:
             valid_ast_items = []
 
-        intro_seqs = set(getattr(c_svc, "_introductory_lesson_seqs", [1, 2]))
+        intro_seqs = set(getattr(c_svc, "_introductory_lesson_seqs", [1]))
         has_intro_overview_only = (
             bool(valid_video_items)
             and all(

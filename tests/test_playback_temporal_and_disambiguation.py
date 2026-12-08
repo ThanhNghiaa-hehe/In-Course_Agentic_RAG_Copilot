@@ -523,25 +523,34 @@ def test_playground_html_wires_current_video_sec_safely():
     assert "current_video_sec:" in html
     assert "fetch('/api/v1/chat/stream'" in html
 
-    # Extract inline script block and validate JS syntax with node --check when available
-    script_start = html.rfind("<script>")
-    script_end = html.rfind("</script>")
-    assert script_start != -1 and script_end > script_start
-    js_code = html[script_start + len("<script>") : script_end]
+    # Extract inline script blocks and validate JS syntax with node --check when available
+    script_blocks: list[str] = []
+    search_pos = 0
+    while True:
+        start = html.find("<script>", search_pos)
+        if start == -1:
+            break
+        end = html.find("</script>", start + len("<script>"))
+        assert end != -1
+        script_blocks.append(html[start + len("<script>") : end])
+        search_pos = end + len("</script>")
+    assert script_blocks
+    js_code = "\n".join(script_blocks)
 
     # Verify getSafeCurrentVideoSec and stream payload appear inside the active script
     assert "current_video_sec: reqVideoSec" in js_code or "current_video_sec:" in js_code
 
     node_bin = shutil.which("node")
     if node_bin:
-        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
-            tmp.write(js_code)
-            tmp_path = Path(tmp.name)
-        try:
-            proc = subprocess.run([node_bin, "--check", str(tmp_path)], capture_output=True, text=True)
-            assert proc.returncode == 0, f"JS syntax error: {proc.stderr}"
-        finally:
-            tmp_path.unlink(missing_ok=True)
+        for block in script_blocks:
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
+                tmp.write(block)
+                tmp_path = Path(tmp.name)
+            try:
+                proc = subprocess.run([node_bin, "--check", str(tmp_path)], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error: {proc.stderr}"
+            finally:
+                tmp_path.unlink(missing_ok=True)
 
 
 # ---------------------------------------------------------------------------

@@ -1316,8 +1316,6 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
     is_curriculum_nav = bool(state.get("is_curriculum_navigation", False))
     is_compound_concept_nav = c_svc.is_compound_concept_navigation_query(raw_prompt)
     is_overview_q = (time_ref_for_link is None) and c_svc.is_overview_query(raw_prompt)
-    norm_for_split = normalize_user_input(raw_prompt, lowercase=True, preserve_newlines=False)
-    has_disjunction = len(c_svc._split_disjunction_branches(norm_for_split)) >= 2
 
     ambiguous_res: Dict[str, Any] = {
         "is_ambiguous": False,
@@ -1325,7 +1323,7 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
         "branches": [],
         "candidates": [],
     }
-    if retrieval_status == "out_of_lesson" or is_curriculum_nav or is_overview_q or has_disjunction:
+    if retrieval_status == "out_of_lesson" or is_curriculum_nav or is_overview_q:
         try:
             ambiguous_res = c_svc.find_ambiguous_candidates(
                 raw_prompt,
@@ -1351,6 +1349,7 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
     is_disjunction_ambiguous = is_ambiguous and ambiguous_res.get("reason") == "multi_topic_disjunction"
     is_ambiguous_grounded_nav = bool(
         retrieval_status == "grounded"
+        and is_curriculum_nav
         and is_disjunction_ambiguous
     )
     missing_deictic_sec = bool(state.get("missing_deictic_sec", False))
@@ -1687,6 +1686,39 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
                     "title": cand.get("title", f"Bài {c_seq}"),
                     "sec": c_sec,
                     "label": c_lbl,
+                })
+            if (
+                ambiguous_res.get("reason") == "competing_lessons"
+                and isinstance(f_chunk, dict)
+                and f_chunk.get("start_sec") is not None
+                and target_lesson_seq is not None
+            ):
+                f_sec = int(f_chunk["start_sec"])
+                f_lbl = f_chunk.get("start_label", f"{f_sec // 60:02d}:{f_sec % 60:02d}")
+                if bool(f_chunk.get("is_approximate", False)):
+                    has_approximate = True
+                suggested_timestamps.append({
+                    "sec": f_sec,
+                    "label": f_lbl,
+                    "title": f_chunk.get("video_title", f"Bài {target_lesson_seq}"),
+                    "lesson_seq": int(target_lesson_seq),
+                })
+                f_conf = round(float(f_chunk.get("confidence_score", f_chunk.get("score", 0.42))), 4)
+                sources.append({
+                    "id": f_chunk.get("id") or f"future_l{target_lesson_seq}_{f_sec}",
+                    "content_type": f_chunk.get("content_type", "video_transcript"),
+                    "confidence_pct": f_chunk.get("confidence_pct", round(f_conf * 100, 2)),
+                    "confidence_score": f_conf,
+                    "is_approximate": bool(f_chunk.get("is_approximate", False)),
+                    "lesson_id": f_chunk.get("lesson_id") or f"lesson-{int(target_lesson_seq):02d}",
+                    "lesson_seq": int(target_lesson_seq),
+                    "start_sec": f_sec,
+                    "start_label": f_lbl,
+                    "timestamp_tag": f_chunk.get("timestamp_tag") or f'<timestamp sec="{f_sec}" lesson="{target_lesson_seq}">{f_lbl}</timestamp>',
+                    "file_path": f_chunk.get("file_path"),
+                    "code_scope": f_chunk.get("code_scope"),
+                    "context_code": f_chunk.get("context_code"),
+                    "approx_video_sec": f_chunk.get("approx_video_sec"),
                 })
         elif not is_ambiguous and target_lesson_seq is not None:
             if f_chunk and f_chunk.get("start_sec") is not None:

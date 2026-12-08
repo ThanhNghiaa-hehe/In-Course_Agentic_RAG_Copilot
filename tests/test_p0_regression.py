@@ -260,3 +260,127 @@ async def test_p0_stream_chat_no_duplicate_footer_and_preserves_lesson_attr():
     assert 'sec="56"' not in full_text
     assert full_text.count("Mốc video bài giảng:") == 1
     assert '<timestamp sec="0" lesson="3">00:00</timestamp>' in full_text
+
+
+@pytest.mark.asyncio
+async def test_p0_grounded_technical_comparison_with_hay_hoac_keeps_timestamps():
+    """
+    Grounded technical comparison questions containing 'hay' / 'hoặc' (without
+    is_curriculum_navigation=True) must NOT be hijacked into is_ambiguous_grounded_nav
+    and must preserve suggested_timestamps & sources.
+    """
+    from app.agent.prompts import SOCRATIC_GROUNDED_PROMPT
+    from app.services.chat_graph import crag_grader_node
+
+    for prompt in (
+        "Nó có nạp chồng để hoán vị cho kiểu double hay float được không?",
+        "Nghĩa là nó chỉ so sánh bằng với các hằng số nguyên hoặc ký tự đúng không?",
+        "Thứ tự gọi hàm tạo: lớp cha chạy trước hay lớp con chạy trước?",
+    ):
+        state = {
+            "prompt": prompt,
+            "search_query": prompt,
+            "course_id": "cpp-core",
+            "lesson_seq": 8,
+            "retrieved_chunks": [
+                {
+                    "id": "chunk_tech_1",
+                    "content_type": "video_transcript",
+                    "start_sec": 320,
+                    "start_label": "05:20",
+                    "video_title": "Bài giảng kỹ thuật C++",
+                    "lesson_seq": 8,
+                    "confidence_score": 0.65,
+                    "confidence_pct": 65.0,
+                    "raw_text": "Giải thích chi tiết cú pháp và cơ chế trong C++.",
+                }
+            ],
+            "retrieval_status": "grounded",
+            "is_curriculum_navigation": False,
+            "is_low_confidence": False,
+            "is_approximate": False,
+        }
+        res = await crag_grader_node(state)
+        assert res["system_prompt"] == SOCRATIC_GROUNDED_PROMPT
+        assert len(res["suggested_timestamps"]) == 1
+        assert res["suggested_timestamps"][0]["sec"] == 320
+        assert len(res["sources"]) == 1
+
+
+@pytest.mark.asyncio
+async def test_p0_competing_lessons_preserves_verified_f_chunk_timestamp_while_disjunction_clears():
+    """
+    Single-topic out_of_lesson navigation with reason='competing_lessons' keeps
+    last_offered_lessons and pending_navigation=None while preserving verified
+    f_chunk timestamp in suggested_timestamps; multi_topic_disjunction still clears it.
+    """
+    from app.services.chat_graph import crag_grader_node
+    from app.services.curriculum import get_curriculum_service
+
+    c_svc = get_curriculum_service()
+    f_chunk_ptr = {
+        "id": "fut_ptr_3848",
+        "lesson_id": "lesson-48",
+        "course_id": "cpp-core",
+        "lesson_seq": 48,
+        "content_type": "video_transcript",
+        "score": 0.42,
+        "confidence_score": 0.42,
+        "confidence_pct": 42.0,
+        "is_approximate": False,
+        "start_sec": 3848,
+        "start_label": "64:08",
+        "video_title": "Con trỏ trong C++",
+        "timestamp_tag": '<timestamp sec="3848" lesson="48">64:08</timestamp>',
+        "raw_text": "Giới thiệu con trỏ pointer trong C++.",
+        "scoring_source": "lightweight_nav_hit",
+    }
+
+    competing_amb = {
+        "is_ambiguous": True,
+        "reason": "competing_lessons",
+        "branches": [],
+        "candidates": [
+            {"course_id": "cpp-core", "seq": 48, "title": "Bài 48", "score": 0.85},
+            {"course_id": "cpp-oop", "seq": 57, "title": "Bài 57", "score": 0.84},
+        ],
+    }
+    state_comp = {
+        "prompt": "Môn này học về con trỏ pointer ở bài nào vậy bot?",
+        "search_query": "Môn này học về con trỏ pointer ở bài nào vậy bot?",
+        "course_id": "cpp-core",
+        "lesson_seq": 6,
+        "retrieval_status": "out_of_lesson",
+        "is_curriculum_navigation": True,
+        "target_lesson_seq": 48,
+        "future_best_chunk": f_chunk_ptr,
+        "retrieved_chunks": [],
+    }
+    with patch.object(c_svc, "find_ambiguous_candidates", return_value=competing_amb):
+        res_comp = await crag_grader_node(state_comp)
+    assert res_comp["pending_navigation"] is None
+    assert len(res_comp["last_offered_lessons"]) == 2
+    assert len(res_comp["suggested_timestamps"]) == 1
+    assert res_comp["suggested_timestamps"][0]["sec"] == 3848
+    assert res_comp["suggested_timestamps"][0]["lesson_seq"] == 48
+
+    disj_amb = {
+        "is_ambiguous": True,
+        "reason": "multi_topic_disjunction",
+        "branches": ["con trỏ", "vòng lặp"],
+        "candidates": [
+            {"course_id": "cpp-oop", "seq": 57, "title": "Con trỏ", "score": 0.90},
+            {"course_id": "cpp-core", "seq": 6, "title": "Vòng lặp", "score": 0.89},
+        ],
+    }
+    with patch.object(c_svc, "find_ambiguous_candidates", return_value=disj_amb):
+        res_disj = await crag_grader_node({**state_comp, "prompt": "tôi muốn con trỏ hay vòng lặp"})
+    assert res_disj["suggested_timestamps"] == []
+    assert res_disj["sources"] == []
+
+
+def test_p0_lesson2_not_in_introductory_lesson_seqs():
+    from app.services.curriculum import get_curriculum_service
+
+    c_svc = get_curriculum_service()
+    assert c_svc._introductory_lesson_seqs == [1]
