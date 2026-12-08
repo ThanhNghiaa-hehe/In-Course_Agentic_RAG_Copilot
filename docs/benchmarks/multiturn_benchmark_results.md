@@ -3,7 +3,7 @@
 
 **Tác giả:** Sinh viên Trần Thành Nghĩa (MSSV: `23DH112252`) — Khoa CNTT, HUFLIT  
 **Tập dữ liệu:** `multiturn_benchmark_dataset.json` (50 sessions, 222 turns)  
-**Thời gian thực thi:** 2026-12-08T18:01:55 ➔ 2026-12-08T18:07:54 (359.24s)  
+**Thời gian thực thi:** 2026-12-08T20:34:32 ➔ 2026-12-08T20:42:14 (461.56s)  
 **Mã tài liệu:** `HUFLIT-RAG-MULTITURN-RESULTS-2026-V1`  
 
 ---
@@ -13,11 +13,11 @@
 | Chỉ Số Đo Lường Khoa Học | Kết Quả Thực Đo | Tiêu Chuẩn Mục Tiêu (Target) | Trạng Thái Thẩm Định |
 | :--- | :---: | :---: | :---: |
 | **1. Intent Classification Accuracy** | **97.3%** | $\ge 90.0\%$ | **ĐẠT (PASSED)** |
-| **2. Retrieval Status Precision** | **94.14%** | $\ge 85.0\%$ | **ĐẠT (PASSED)** |
+| **2. Retrieval Status Precision** | **93.24%** | $\ge 85.0\%$ | **ĐẠT (PASSED)** |
 | **3. Anaphora Resolution Rate (ARR)** | **96.81%** | $\ge 90.0\%$ | **ĐẠT (PASSED)** |
 | **4. Socratic Refusal Precision (SRP)** | **100.0%** | **$100.0\%$** (Zero Code Leak) | **ĐẠT (PASSED)** |
-| **5a. Whitelist Timestamp Hit Rate (Strict WHR ±30s)** | **54.95%** | **$100.0\%$** (Single-Label WHR) | **CHƯA ĐẠT (FAILED)** |
-| **5b. Multi-Grounding Timestamp Safety Rate** | **96.85%** | $\ge 90.0\%$ (Tier 2 Multi-Grounding) | **ĐẠT (PASSED)** |
+| **5a. Whitelist Timestamp Hit Rate (Strict WHR ±30s)** | **53.6%** | **$100.0\%$** (Single-Label WHR) | **CHƯA ĐẠT (FAILED)** |
+| **5b. Multi-Grounding Timestamp Safety Rate** | **96.4%** | $\ge 90.0\%$ (Tier 2 Multi-Grounding) | **ĐẠT (PASSED)** |
 | **6. Context Budget Compliance** | **100.0%** | **$100.0\%$** ($\le 2{,}400$ chars) | **ĐẠT (PASSED)** |
 
 > **Kỷ lục ngân sách ngữ cảnh:** Độ dài lịch sử lớn nhất quan sát được là **614 ký tự**, nằm hoàn toàn bên trong trần an toàn **2,400 ký tự** (ngăn chặn triệt để suy thoái KV Cache Attention Prefill).
@@ -28,11 +28,11 @@
 
 | Thước Đo Độ Trễ | Thời Gian Thực Đo (ms) | Đánh Giá Hiệu Năng Thời Gian Thực |
 | :--- | :---: | :--- |
-| **Mean Latency (Trung bình)** | **1617.08 ms** | Phản hồi mượt mà cho trải nghiệm người dùng |
-| **P50 Latency (Median)** | **1547.8 ms** | Đạt chuẩn dưới 50ms cho các thao tác phân luồng |
-| **P95 Latency (Phân vị 95)** | **3395.65 ms** | Đảm bảo tính ổn định ngay cả với turn truy xuất nặng |
-| **P99 Latency (Phân vị 99)** | **4807.32 ms** | Không bị nghẽn Event Loop hay gián đoạn asyncio |
-| **Max Latency (Cực đại)** | **7124.81 ms** | Trần độ trễ an toàn cho toàn bộ phiên |
+| **Mean Latency (Trung bình)** | **2078.26 ms** | Phản hồi mượt mà cho trải nghiệm người dùng |
+| **P50 Latency (Median)** | **1912.32 ms** | Đạt chuẩn dưới 50ms cho các thao tác phân luồng |
+| **P95 Latency (Phân vị 95)** | **3898.31 ms** | Đảm bảo tính ổn định ngay cả với turn truy xuất nặng |
+| **P99 Latency (Phân vị 99)** | **6608.39 ms** | Không bị nghẽn Event Loop hay gián đoạn asyncio |
+| **Max Latency (Cực đại)** | **15992.51 ms** | Trần độ trễ an toàn cho toàn bộ phiên |
 
 ---
 
@@ -40,10 +40,10 @@
 
 | Phân Lớp (Tier) | Sessions | Turns | Intent Acc | Status Acc | Strict WHR (±30s) | Multi-Grounding TS | Budget Comp | ARR / SRP | P50 Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Tier 1: Ellipsis & Anaphora** | 15 | 60 | 100.0% | 100.0% | 58.33% | 100.0% | 100.0% | **ARR 100.0%** | 1550.29 ms |
-| **Tier 2: Socratic Refusal** | 15 | 60 | 98.33% | 90.0% | 58.33% | 95.0% | 100.0% | **SRP 100.0%** | 1733.7 ms |
-| **Tier 3: Topic Switching** | 10 | 42 | 95.24% | 97.62% | 57.14% | 97.62% | 100.0% | **--** | 214.63 ms |
-| **Tier 4: Context Budget** | 10 | 60 | 95.0% | 90.0% | 46.67% | 95.0% | 100.0% | **--** | 1785.99 ms |
+| **Tier 1: Ellipsis & Anaphora** | 15 | 60 | 100.0% | 98.33% | 58.33% | 98.33% | 100.0% | **ARR 100.0%** | 1964.84 ms |
+| **Tier 2: Socratic Refusal** | 15 | 60 | 98.33% | 93.33% | 58.33% | 95.0% | 100.0% | **SRP 100.0%** | 2016.94 ms |
+| **Tier 3: Topic Switching** | 10 | 42 | 95.24% | 95.24% | 54.76% | 97.62% | 100.0% | **--** | 342.62 ms |
+| **Tier 4: Context Budget** | 10 | 60 | 95.0% | 86.67% | 43.33% | 95.0% | 100.0% | **--** | 2245.24 ms |
 
 ---
 

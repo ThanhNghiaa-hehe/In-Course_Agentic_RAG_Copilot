@@ -7,23 +7,23 @@
     "student_id": "23DH112252",
     "university": "HUFLIT",
     "dataset_file": "multiturn_benchmark_dataset.json",
-    "start_time": "2026-12-08T18:01:55.578070",
-    "end_time": "2026-12-08T18:07:54.818997",
-    "total_elapsed_sec": 359.24,
+    "start_time": "2026-12-08T20:34:32.818015",
+    "end_time": "2026-12-08T20:42:14.377872",
+    "total_elapsed_sec": 461.56,
     "total_sessions": 50,
     "total_turns": 222
   },
   "summary_metrics": {
     "intent_classification_accuracy": 97.3,
     "intent_accuracy": 97.3,
-    "retrieval_status_accuracy": 94.14,
+    "retrieval_status_accuracy": 93.24,
     "anaphora_resolution_rate_arr": 96.81,
     "arr": 96.81,
     "socratic_refusal_precision_srp": 100.0,
     "srp": 100.0,
-    "mean_latency_ms": 1617.08,
-    "whitelist_timestamp_hit_rate_whr": 54.95,
-    "multi_grounding_timestamp_safety_rate": 96.85,
+    "mean_latency_ms": 2078.26,
+    "whitelist_timestamp_hit_rate_whr": 53.6,
+    "multi_grounding_timestamp_safety_rate": 96.4,
     "context_budget_compliance_rate": 100.0,
     "max_history_chars_observed": 614,
     "context_budget_limit_chars": 2400
@@ -35,68 +35,68 @@
     "e2e_socratic_compliance_rate": null
   },
   "latency_metrics": {
-    "mean_ms": 1617.08,
-    "p50_ms": 1547.8,
-    "p95_ms": 3395.65,
-    "p99_ms": 4807.32,
-    "max_ms": 7124.81
+    "mean_ms": 2078.26,
+    "p50_ms": 1912.32,
+    "p95_ms": 3898.31,
+    "p99_ms": 6608.39,
+    "max_ms": 15992.51
   },
   "tier_breakdown": {
     "tier_1_anaphora": {
       "sessions": 15,
       "turns": 60,
       "intent_accuracy": 100.0,
-      "status_accuracy": 100.0,
+      "status_accuracy": 98.33,
       "timestamp_hit_rate": 58.33,
-      "multi_timestamp_hit_rate": 100.0,
+      "multi_timestamp_hit_rate": 98.33,
       "budget_compliance": 100.0,
       "anaphora_resolution_rate": 100.0,
       "socratic_refusal_precision": null,
-      "mean_latency_ms": 1698.21,
-      "p50_latency_ms": 1550.29,
-      "p95_latency_ms": 3489.05
+      "mean_latency_ms": 2320.0,
+      "p50_latency_ms": 1964.84,
+      "p95_latency_ms": 4309.26
     },
     "tier_2_socratic": {
       "sessions": 15,
       "turns": 60,
       "intent_accuracy": 98.33,
-      "status_accuracy": 90.0,
+      "status_accuracy": 93.33,
       "timestamp_hit_rate": 58.33,
       "multi_timestamp_hit_rate": 95.0,
       "budget_compliance": 100.0,
       "anaphora_resolution_rate": 96.67,
       "socratic_refusal_precision": 100.0,
-      "mean_latency_ms": 1820.22,
-      "p50_latency_ms": 1733.7,
-      "p95_latency_ms": 3231.64
+      "mean_latency_ms": 2268.8,
+      "p50_latency_ms": 2016.94,
+      "p95_latency_ms": 3882.33
     },
     "tier_3_topic_switch": {
       "sessions": 10,
       "turns": 42,
       "intent_accuracy": 95.24,
-      "status_accuracy": 97.62,
-      "timestamp_hit_rate": 57.14,
+      "status_accuracy": 95.24,
+      "timestamp_hit_rate": 54.76,
       "multi_timestamp_hit_rate": 97.62,
       "budget_compliance": 100.0,
       "anaphora_resolution_rate": null,
       "socratic_refusal_precision": null,
-      "mean_latency_ms": 718.04,
-      "p50_latency_ms": 214.63,
-      "p95_latency_ms": 2928.53
+      "mean_latency_ms": 922.32,
+      "p50_latency_ms": 342.62,
+      "p95_latency_ms": 3321.43
     },
     "tier_4_budget": {
       "sessions": 10,
       "turns": 60,
       "intent_accuracy": 95.0,
-      "status_accuracy": 90.0,
-      "timestamp_hit_rate": 46.67,
+      "status_accuracy": 86.67,
+      "timestamp_hit_rate": 43.33,
       "multi_timestamp_hit_rate": 95.0,
       "budget_compliance": 100.0,
       "anaphora_resolution_rate": 94.29,
       "socratic_refusal_precision": null,
-      "mean_latency_ms": 1962.16,
-      "p50_latency_ms": 1785.99,
-      "p95_latency_ms": 3413.75
+      "mean_latency_ms": 2455.14,
+      "p50_latency_ms": 2245.24,
+      "p95_latency_ms": 4690.03
     }
   },
   "sessions": [
@@ -107,7 +107,7 @@
       "lesson_seq": 3,
       "lesson_title": "Bài 3: Toàn tập về các toán tử cơ bản trong C++",
       "turn_count": 4,
-      "duration_ms": 6931.02,
+      "duration_ms": 20133.25,
       "all_turns_passed": false,
       "turns": [
         {
@@ -128,10 +128,10 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 2521,
-              "label": "42:01",
-              "title": "lesson-02_02_-_1_C_Làm_Quen_Với_Ngôn_Ngữ_Lập_Trình.mp4",
-              "lesson_seq": 2
+              "sec": 46,
+              "label": "00:46",
+              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
+              "lesson_seq": 3
             },
             {
               "sec": 450,
@@ -140,17 +140,17 @@
               "lesson_seq": 3
             },
             {
-              "sec": 88,
-              "label": "01:28",
-              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
-              "lesson_seq": 3
+              "sec": 2521,
+              "label": "42:01",
+              "title": "lesson-02_02_-_1_C_Làm_Quen_Với_Ngôn_Ngữ_Lập_Trình.mp4",
+              "lesson_seq": 2
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3981.36,
+          "latency_ms": 15992.51,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -194,7 +194,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1361.88,
+          "latency_ms": 1903.56,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -238,7 +238,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1560.26,
+          "latency_ms": 2064.42,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -263,7 +263,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 23.68,
+          "latency_ms": 169.53,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -276,7 +276,7 @@
       "lesson_seq": 3,
       "lesson_title": "Bài 3: Toàn tập về các toán tử cơ bản trong C++",
       "turn_count": 4,
-      "duration_ms": 8763.44,
+      "duration_ms": 11485.13,
       "all_turns_passed": false,
       "turns": [
         {
@@ -286,8 +286,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "grounded",
-          "status_ok": true,
+          "actual_status": "coverage_gap",
+          "status_ok": false,
           "anaphora_required": false,
           "expected_target_entity": "prefix vs postfix increment",
           "anaphora_ok": true,
@@ -295,31 +295,12 @@
           "socratic_ok": true,
           "socratic_reason": "No refusal expected",
           "expected_has_timestamp": true,
-          "suggested_timestamps": [
-            {
-              "sec": 1103,
-              "label": "18:23",
-              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
-              "lesson_seq": 3
-            },
-            {
-              "sec": 1148,
-              "label": "19:08",
-              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
-              "lesson_seq": 3
-            },
-            {
-              "sec": 1507,
-              "label": "25:07",
-              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
-              "lesson_seq": 3
-            }
-          ],
-          "ts_ok": true,
-          "multi_ts_ok": true,
+          "suggested_timestamps": [],
+          "ts_ok": false,
+          "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2786.67,
+          "latency_ms": 3374.96,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -341,8 +322,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1148,
-              "label": "19:08",
+              "sec": 1103,
+              "label": "18:23",
               "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
               "lesson_seq": 3
             },
@@ -353,17 +334,17 @@
               "lesson_seq": 3
             },
             {
-              "sec": 1103,
-              "label": "18:23",
+              "sec": 1148,
+              "label": "19:08",
               "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
               "lesson_seq": 3
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 196,
           "budget_ok": true,
-          "latency_ms": 1552.67,
+          "latency_ms": 1837.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -407,7 +388,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 4272.98,
+          "latency_ms": 6112.01,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -432,7 +413,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 146.39,
+          "latency_ms": 157.89,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -445,7 +426,7 @@
       "lesson_seq": 4,
       "lesson_title": "Bài 4: Cấu trúc rẽ nhánh If Else và Switch Case",
       "turn_count": 4,
-      "duration_ms": 7165.79,
+      "duration_ms": 9023.72,
       "all_turns_passed": false,
       "turns": [
         {
@@ -478,8 +459,8 @@
               "lesson_seq": 4
             },
             {
-              "sec": 1669,
-              "label": "27:49",
+              "sec": 1460,
+              "label": "24:20",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             }
@@ -488,7 +469,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1530.76,
+          "latency_ms": 1925.42,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -510,8 +491,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1669,
-              "label": "27:49",
+              "sec": 1593,
+              "label": "26:33",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             },
@@ -522,17 +503,17 @@
               "lesson_seq": 4
             },
             {
-              "sec": 1593,
-              "label": "26:33",
+              "sec": 1669,
+              "label": "27:49",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 197,
           "budget_ok": true,
-          "latency_ms": 2713.16,
+          "latency_ms": 3285.4,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -576,7 +557,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2835.75,
+          "latency_ms": 3641.49,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -601,7 +582,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 82.07,
+          "latency_ms": 167.75,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -614,7 +595,7 @@
       "lesson_seq": 6,
       "lesson_title": "Bài 6: Vòng lặp For, While và Do-While",
       "turn_count": 4,
-      "duration_ms": 5136.34,
+      "duration_ms": 6808.62,
       "all_turns_passed": false,
       "turns": [
         {
@@ -657,7 +638,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1664.64,
+          "latency_ms": 2017.28,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -701,7 +682,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1515.16,
+          "latency_ms": 1851.94,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -729,8 +710,8 @@
               "lesson_seq": 6
             },
             {
-              "sec": 2712,
-              "label": "45:12",
+              "sec": 2848,
+              "label": "47:28",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
@@ -745,7 +726,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1928.19,
+          "latency_ms": 2766.57,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -770,7 +751,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 24.63,
+          "latency_ms": 169.59,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -783,7 +764,7 @@
       "lesson_seq": 7,
       "lesson_title": "Bài 7: Hàm trong C++ & Truyền Tham Chiếu vs Tham Trị",
       "turn_count": 4,
-      "duration_ms": 6875.13,
+      "duration_ms": 8831.27,
       "all_turns_passed": true,
       "turns": [
         {
@@ -804,8 +785,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 5750,
-              "label": "95:50",
+              "sec": 5531,
+              "label": "92:11",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             },
@@ -816,8 +797,8 @@
               "lesson_seq": 7
             },
             {
-              "sec": 5531,
-              "label": "92:11",
+              "sec": 5750,
+              "label": "95:50",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             }
@@ -826,7 +807,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2520.35,
+          "latency_ms": 3291.3,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -868,9 +849,9 @@
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
-          "history_chars": 197,
+          "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1559.53,
+          "latency_ms": 1817.24,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -914,7 +895,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2647.6,
+          "latency_ms": 3548.37,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -939,7 +920,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 143.89,
+          "latency_ms": 171.58,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -952,7 +933,7 @@
       "lesson_seq": 8,
       "lesson_title": "Bài 8: Hàm Hoán Vị (Swap) & Nạp Chồng Hàm",
       "turn_count": 4,
-      "duration_ms": 7421.37,
+      "duration_ms": 8913.63,
       "all_turns_passed": false,
       "turns": [
         {
@@ -973,8 +954,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1599,
-              "label": "26:39",
+              "sec": 1644,
+              "label": "27:24",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             },
@@ -995,7 +976,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1410.86,
+          "latency_ms": 1784.19,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1039,7 +1020,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2683.82,
+          "latency_ms": 3366.8,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1067,10 +1048,10 @@
               "lesson_seq": 3
             },
             {
-              "sec": 834,
-              "label": "13:54",
-              "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
-              "lesson_seq": 3
+              "sec": 1303,
+              "label": "21:43",
+              "title": "lesson-05_05_-_4_C_Giải_Bài_Tập_Cấu_Trúc_Rẽ_Nhánh_.mp4",
+              "lesson_seq": 5
             },
             {
               "sec": 1262,
@@ -1083,7 +1064,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3024.23,
+          "latency_ms": 3592.99,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1108,7 +1089,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 298.35,
+          "latency_ms": 166.49,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1121,7 +1102,7 @@
       "lesson_seq": 11,
       "lesson_title": "Bài 11: Mảng một chiều trong C++ & Bài toán thường gặp",
       "turn_count": 4,
-      "duration_ms": 8467.13,
+      "duration_ms": 8821.76,
       "all_turns_passed": false,
       "turns": [
         {
@@ -1164,7 +1145,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1777.84,
+          "latency_ms": 2067.09,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1196,13 +1177,19 @@
               "label": "09:10",
               "title": "lesson-02_02_-_1_C_Làm_Quen_Với_Ngôn_Ngữ_Lập_Trình.mp4",
               "lesson_seq": 2
+            },
+            {
+              "sec": 268,
+              "label": "04:28",
+              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
+              "lesson_seq": 11
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3463.14,
+          "latency_ms": 2857.55,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1246,7 +1233,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3138.9,
+          "latency_ms": 3742.08,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1271,7 +1258,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 83.02,
+          "latency_ms": 152.14,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1284,7 +1271,7 @@
       "lesson_seq": 14,
       "lesson_title": "Bài 14: Lý thuyết về Mảng 2 chiều trong C++",
       "turn_count": 4,
-      "duration_ms": 9666.05,
+      "duration_ms": 9760.19,
       "all_turns_passed": false,
       "turns": [
         {
@@ -1305,23 +1292,29 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 716,
-              "label": "11:56",
-              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
-              "lesson_seq": 14
-            },
-            {
               "sec": 1228,
               "label": "20:28",
               "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
               "lesson_seq": 11
+            },
+            {
+              "sec": 331,
+              "label": "05:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 14
+            },
+            {
+              "sec": 716,
+              "label": "11:56",
+              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "lesson_seq": 14
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3101.61,
+          "latency_ms": 3349.4,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1349,14 +1342,14 @@
               "lesson_seq": 13
             },
             {
-              "sec": 1204,
-              "label": "20:04",
+              "sec": 1112,
+              "label": "18:32",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
               "lesson_seq": 14
             },
             {
-              "sec": 1112,
-              "label": "18:32",
+              "sec": 1204,
+              "label": "20:04",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
               "lesson_seq": 14
             }
@@ -1365,7 +1358,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3098.27,
+          "latency_ms": 3394.79,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1387,29 +1380,29 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
+              "sec": 438,
+              "label": "07:18",
+              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "lesson_seq": 14
+            },
+            {
+              "sec": 331,
+              "label": "05:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 14
+            },
+            {
               "sec": 363,
               "label": "06:03",
               "title": "lesson-08_08_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 8
-            },
-            {
-              "sec": 315,
-              "label": "05:15",
-              "title": "lesson-08_08_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 8
-            },
-            {
-              "sec": 2130,
-              "label": "35:30",
-              "title": "lesson-08_08_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 8
             }
           ],
-          "ts_ok": false,
+          "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3024.22,
+          "latency_ms": 2040.78,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1434,7 +1427,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 437.87,
+          "latency_ms": 972.46,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1447,7 +1440,7 @@
       "lesson_seq": 18,
       "lesson_title": "Bài 18: Xâu ký tự trong C++ - Cách sử dụng String",
       "turn_count": 4,
-      "duration_ms": 6337.63,
+      "duration_ms": 7611.17,
       "all_turns_passed": false,
       "turns": [
         {
@@ -1490,7 +1483,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1543.16,
+          "latency_ms": 1871.16,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1534,7 +1527,7 @@
           "multi_ts_ok": true,
           "history_chars": 198,
           "budget_ok": true,
-          "latency_ms": 1541.54,
+          "latency_ms": 1916.91,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1572,7 +1565,7 @@
           "multi_ts_ok": true,
           "history_chars": 394,
           "budget_ok": true,
-          "latency_ms": 3010.92,
+          "latency_ms": 3644.09,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1597,7 +1590,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 237.95,
+          "latency_ms": 176.07,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1610,7 +1603,7 @@
       "lesson_seq": 20,
       "lesson_title": "Bài 20: Hướng dẫn sử dụng Vector trong C++ & Iterator",
       "turn_count": 4,
-      "duration_ms": 6492.72,
+      "duration_ms": 8433.15,
       "all_turns_passed": false,
       "turns": [
         {
@@ -1635,13 +1628,19 @@
               "label": "00:00",
               "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
               "lesson_seq": 20
+            },
+            {
+              "sec": 187,
+              "label": "03:07",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 20
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1563.28,
+          "latency_ms": 1936.2,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1663,29 +1662,29 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 187,
-              "label": "03:07",
-              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
-              "lesson_seq": 20
-            },
-            {
-              "sec": 1226,
-              "label": "20:26",
-              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
-              "lesson_seq": 20
-            },
-            {
               "sec": 0,
               "label": "00:00",
+              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
+              "lesson_seq": 20
+            },
+            {
+              "sec": 187,
+              "label": "03:07",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 20
+            },
+            {
+              "sec": 187,
+              "label": "03:07",
               "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
               "lesson_seq": 20
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 199,
           "budget_ok": true,
-          "latency_ms": 3026.31,
+          "latency_ms": 4248.51,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1707,14 +1706,14 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 800,
-              "label": "13:20",
-              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
+              "sec": 553,
+              "label": "09:13",
+              "title": "Bài giảng giải thích cú pháp [function_duyetBangIterator]",
               "lesson_seq": 20
             },
             {
-              "sec": 495,
-              "label": "08:15",
+              "sec": 800,
+              "label": "13:20",
               "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
               "lesson_seq": 20
             },
@@ -1725,11 +1724,11 @@
               "lesson_seq": 20
             }
           ],
-          "ts_ok": false,
+          "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1761.74,
+          "latency_ms": 2096.85,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1754,7 +1753,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 136.64,
+          "latency_ms": 147.75,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1767,7 +1766,7 @@
       "lesson_seq": 53,
       "lesson_title": "Bài 53: OOP Phần 1 - Class, Object & Constructor",
       "turn_count": 4,
-      "duration_ms": 4611.28,
+      "duration_ms": 7200.11,
       "all_turns_passed": true,
       "turns": [
         {
@@ -1810,7 +1809,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1429.54,
+          "latency_ms": 1796.69,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1854,7 +1853,7 @@
           "multi_ts_ok": true,
           "history_chars": 198,
           "budget_ok": true,
-          "latency_ms": 1325.84,
+          "latency_ms": 1675.93,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1898,7 +1897,7 @@
           "multi_ts_ok": true,
           "history_chars": 386,
           "budget_ok": true,
-          "latency_ms": 1828.13,
+          "latency_ms": 3573.2,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -1923,7 +1922,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 23.66,
+          "latency_ms": 151.6,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -1936,7 +1935,7 @@
       "lesson_seq": 53,
       "lesson_title": "Bài 53: OOP Phần 1 - Class, Object & Constructor",
       "turn_count": 4,
-      "duration_ms": 5880.56,
+      "duration_ms": 7323.95,
       "all_turns_passed": false,
       "turns": [
         {
@@ -1979,7 +1978,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1328.84,
+          "latency_ms": 1718.56,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2023,7 +2022,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1487.03,
+          "latency_ms": 1828.25,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2057,17 +2056,17 @@
               "lesson_seq": 53
             },
             {
-              "sec": 1584,
-              "label": "26:24",
+              "sec": 3094,
+              "label": "51:34",
               "title": "lesson-53_53_-_41_C_Lập_Trình_Hướng_Đối_Tượng_Tron.mp4",
               "lesson_seq": 53
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2783.28,
+          "latency_ms": 3600.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2092,7 +2091,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 277.56,
+          "latency_ms": 173.32,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2105,7 +2104,7 @@
       "lesson_seq": 54,
       "lesson_title": "Bài 54: Giải bài tập OOP Phần 1 & Static Member",
       "turn_count": 4,
-      "duration_ms": 7693.22,
+      "duration_ms": 9650.28,
       "all_turns_passed": false,
       "turns": [
         {
@@ -2148,7 +2147,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1547.9,
+          "latency_ms": 2010.57,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2192,7 +2191,7 @@
           "multi_ts_ok": true,
           "history_chars": 199,
           "budget_ok": true,
-          "latency_ms": 4519.97,
+          "latency_ms": 5463.5,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2236,7 +2235,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1594.43,
+          "latency_ms": 1993.47,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2261,7 +2260,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 27.02,
+          "latency_ms": 179.73,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2274,7 +2273,7 @@
       "lesson_seq": 56,
       "lesson_title": "Bài 56: Kế Thừa & Nạp Chồng Toán Tử >>, <<",
       "turn_count": 4,
-      "duration_ms": 5808.68,
+      "duration_ms": 8696.72,
       "all_turns_passed": false,
       "turns": [
         {
@@ -2317,7 +2316,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2680.86,
+          "latency_ms": 3417.8,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2361,7 +2360,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1489.44,
+          "latency_ms": 2006.87,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2405,7 +2404,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1442.7,
+          "latency_ms": 2244.12,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2430,7 +2429,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 191.88,
+          "latency_ms": 1024.83,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2443,7 +2442,7 @@
       "lesson_seq": 69,
       "lesson_title": "Bài 69: OOP C++ - Class, Constructor, Destructor, Operator",
       "turn_count": 4,
-      "duration_ms": 4703.2,
+      "duration_ms": 6554.0,
       "all_turns_passed": false,
       "turns": [
         {
@@ -2470,23 +2469,23 @@
               "lesson_seq": 53
             },
             {
-              "sec": 1264,
-              "label": "21:04",
-              "title": "lesson-55_55_-_43_C_Hướng_Dẫn_Giải_Bài_Tập_Lập_Trì.mp4",
-              "lesson_seq": 55
-            },
-            {
               "sec": 240,
               "label": "04:00",
               "title": "Bài giảng giải thích cú pháp [type_class_specifier]",
               "lesson_seq": 69
+            },
+            {
+              "sec": 1264,
+              "label": "21:04",
+              "title": "lesson-55_55_-_43_C_Hướng_Dẫn_Giải_Bài_Tập_Lập_Trì.mp4",
+              "lesson_seq": 55
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1420.2,
+          "latency_ms": 1868.04,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2508,8 +2507,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 2910,
-              "label": "48:30",
+              "sec": 3345,
+              "label": "55:45",
               "title": "lesson-53_53_-_41_C_Lập_Trình_Hướng_Đối_Tượng_Tron.mp4",
               "lesson_seq": 53
             },
@@ -2520,8 +2519,8 @@
               "lesson_seq": 53
             },
             {
-              "sec": 3345,
-              "label": "55:45",
+              "sec": 2910,
+              "label": "48:30",
               "title": "lesson-53_53_-_41_C_Lập_Trình_Hướng_Đối_Tượng_Tron.mp4",
               "lesson_seq": 53
             }
@@ -2530,7 +2529,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1400.6,
+          "latency_ms": 1686.23,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2574,7 +2573,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1854.13,
+          "latency_ms": 2824.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2599,7 +2598,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 24.05,
+          "latency_ms": 172.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2612,7 +2611,7 @@
       "lesson_seq": 2,
       "lesson_title": "Bài 2: Làm quen C++, Vào Ra & Kiểu dữ liệu, Biến",
       "turn_count": 4,
-      "duration_ms": 11995.84,
+      "duration_ms": 14646.36,
       "all_turns_passed": true,
       "turns": [
         {
@@ -2655,7 +2654,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2695.18,
+          "latency_ms": 3507.7,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2699,7 +2698,7 @@
           "multi_ts_ok": true,
           "history_chars": 227,
           "budget_ok": true,
-          "latency_ms": 6139.49,
+          "latency_ms": 7206.85,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2743,7 +2742,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2946.88,
+          "latency_ms": 3745.88,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2768,7 +2767,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 210.43,
+          "latency_ms": 183.01,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2781,7 +2780,7 @@
       "lesson_seq": 3,
       "lesson_title": "Bài 3: Toàn tập về các toán tử cơ bản trong C++",
       "turn_count": 4,
-      "duration_ms": 7702.42,
+      "duration_ms": 9579.16,
       "all_turns_passed": false,
       "turns": [
         {
@@ -2812,7 +2811,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2844.38,
+          "latency_ms": 3340.98,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2856,7 +2855,7 @@
           "multi_ts_ok": true,
           "history_chars": 224,
           "budget_ok": true,
-          "latency_ms": 1847.13,
+          "latency_ms": 2309.52,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2884,12 +2883,6 @@
               "lesson_seq": 3
             },
             {
-              "sec": 30,
-              "label": "00:30",
-              "title": "Bài giảng giải thích cú pháp [header_preamble]",
-              "lesson_seq": 3
-            },
-            {
               "sec": 493,
               "label": "08:13",
               "title": "lesson-03_03_-_2_C_Toàn_Tập_Về_Các_Toán_Tử_Cơ_Bản_.mp4",
@@ -2900,7 +2893,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2858.0,
+          "latency_ms": 3745.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -2925,7 +2918,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 149.05,
+          "latency_ms": 179.97,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -2938,7 +2931,7 @@
       "lesson_seq": 4,
       "lesson_title": "Bài 4: Cấu trúc rẽ nhánh If Else và Switch Case",
       "turn_count": 4,
-      "duration_ms": 6247.17,
+      "duration_ms": 8459.63,
       "all_turns_passed": false,
       "turns": [
         {
@@ -2962,7 +2955,7 @@
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3071.21,
+          "latency_ms": 3881.44,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3006,7 +2999,7 @@
           "multi_ts_ok": true,
           "history_chars": 228,
           "budget_ok": true,
-          "latency_ms": 1481.88,
+          "latency_ms": 1992.43,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3050,7 +3043,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1547.7,
+          "latency_ms": 2398.42,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3075,7 +3068,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 142.13,
+          "latency_ms": 184.35,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3088,7 +3081,7 @@
       "lesson_seq": 5,
       "lesson_title": "Bài 5: Hướng dẫn giải bài tập cấu trúc rẽ nhánh",
       "turn_count": 4,
-      "duration_ms": 4651.69,
+      "duration_ms": 6675.03,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3112,7 +3105,7 @@
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 267.85,
+          "latency_ms": 1063.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3134,8 +3127,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1415,
-              "label": "23:35",
+              "sec": 1463,
+              "label": "24:23",
               "title": "lesson-05_05_-_4_C_Giải_Bài_Tập_Cấu_Trúc_Rẽ_Nhánh_.mp4",
               "lesson_seq": 5
             },
@@ -3156,7 +3149,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1376.66,
+          "latency_ms": 1795.09,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3178,8 +3171,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 2517,
-              "label": "41:57",
+              "sec": 2761,
+              "label": "46:01",
               "title": "lesson-05_05_-_4_C_Giải_Bài_Tập_Cấu_Trúc_Rẽ_Nhánh_.mp4",
               "lesson_seq": 5
             },
@@ -3190,8 +3183,8 @@
               "lesson_seq": 5
             },
             {
-              "sec": 2761,
-              "label": "46:01",
+              "sec": 2517,
+              "label": "41:57",
               "title": "lesson-05_05_-_4_C_Giải_Bài_Tập_Cấu_Trúc_Rẽ_Nhánh_.mp4",
               "lesson_seq": 5
             }
@@ -3200,7 +3193,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2858.21,
+          "latency_ms": 3651.6,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3225,7 +3218,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 144.69,
+          "latency_ms": 161.89,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3238,7 +3231,7 @@
       "lesson_seq": 6,
       "lesson_title": "Bài 6: Vòng lặp For, While và Do-While",
       "turn_count": 4,
-      "duration_ms": 7672.77,
+      "duration_ms": 10477.11,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3281,7 +3274,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2936.19,
+          "latency_ms": 3662.02,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3309,23 +3302,23 @@
               "lesson_seq": 6
             },
             {
-              "sec": 350,
-              "label": "05:50",
-              "title": "Bài giảng giải thích cú pháp [function_main]",
-              "lesson_seq": 6
-            },
-            {
               "sec": 751,
               "label": "12:31",
               "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 4
+            },
+            {
+              "sec": 350,
+              "label": "05:50",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 6
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2949.25,
+          "latency_ms": 4289.19,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3353,8 +3346,8 @@
               "lesson_seq": 6
             },
             {
-              "sec": 390,
-              "label": "06:30",
+              "sec": 2293,
+              "label": "38:13",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
@@ -3369,7 +3362,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1757.42,
+          "latency_ms": 2344.88,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3394,7 +3387,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 26.33,
+          "latency_ms": 178.02,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3407,7 +3400,7 @@
       "lesson_seq": 7,
       "lesson_title": "Bài 7: Hàm trong C++ & Truyền Tham Chiếu vs Tham Trị",
       "turn_count": 4,
-      "duration_ms": 8632.91,
+      "duration_ms": 9362.44,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3417,8 +3410,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "out_of_lesson",
-          "status_ok": false,
+          "actual_status": "grounded",
+          "status_ok": true,
           "anaphora_required": false,
           "expected_target_entity": "swap function signature and implementation",
           "anaphora_ok": true,
@@ -3428,17 +3421,29 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 2638,
-              "label": "43:58",
-              "title": "Bài giảng Bài 8",
-              "lesson_seq": 8
+              "sec": 88,
+              "label": "01:28",
+              "title": "Bài giảng giải thích cú pháp [function_huongDanTuHoc]",
+              "lesson_seq": 1
+            },
+            {
+              "sec": 2727,
+              "label": "45:27",
+              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
+              "lesson_seq": 7
+            },
+            {
+              "sec": 1599,
+              "label": "26:39",
+              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
+              "lesson_seq": 7
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2700.96,
+          "latency_ms": 1952.61,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3460,29 +3465,29 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1090,
-              "label": "18:10",
-              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 7
-            },
-            {
-              "sec": 5800,
-              "label": "96:40",
-              "title": "Bài giảng giải thích cú pháp [function_main]",
-              "lesson_seq": 7
-            },
-            {
               "sec": 1644,
               "label": "27:24",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
+            },
+            {
+              "sec": 217,
+              "label": "03:37",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 1
+            },
+            {
+              "sec": 1090,
+              "label": "18:10",
+              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
+              "lesson_seq": 7
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 209,
+          "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2962.12,
+          "latency_ms": 3385.78,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3526,7 +3531,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2883.61,
+          "latency_ms": 3876.56,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3551,7 +3556,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 81.92,
+          "latency_ms": 144.29,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3564,7 +3569,7 @@
       "lesson_seq": 8,
       "lesson_title": "Bài 8: Hàm Hoán Vị (Swap) & Nạp Chồng Hàm",
       "turn_count": 4,
-      "duration_ms": 8685.59,
+      "duration_ms": 9266.64,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3607,7 +3612,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2756.41,
+          "latency_ms": 1896.77,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3635,15 +3640,15 @@
               "lesson_seq": 8
             },
             {
-              "sec": 1641,
-              "label": "27:21",
-              "title": "Bài giảng giải thích cú pháp [function_min]",
-              "lesson_seq": 8
-            },
-            {
               "sec": 2700,
               "label": "45:00",
               "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 8
+            },
+            {
+              "sec": 1641,
+              "label": "27:21",
+              "title": "Bài giảng giải thích cú pháp [function_min]",
               "lesson_seq": 8
             }
           ],
@@ -3651,7 +3656,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2728.13,
+          "latency_ms": 3336.31,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3676,7 +3681,7 @@
           "multi_ts_ok": false,
           "history_chars": 429,
           "budget_ok": true,
-          "latency_ms": 3052.85,
+          "latency_ms": 3845.19,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3701,7 +3706,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 144.47,
+          "latency_ms": 185.66,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3714,7 +3719,7 @@
       "lesson_seq": 11,
       "lesson_title": "Bài 11: Mảng một chiều trong C++ & Bài toán thường gặp",
       "turn_count": 4,
-      "duration_ms": 5194.08,
+      "duration_ms": 8745.08,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3741,10 +3746,10 @@
               "lesson_seq": 11
             },
             {
-              "sec": 210,
-              "label": "03:30",
-              "title": "Bài giảng giải thích cú pháp [function_check]",
-              "lesson_seq": 11
+              "sec": 1036,
+              "label": "17:16",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 10
             },
             {
               "sec": 830,
@@ -3757,7 +3762,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1754.73,
+          "latency_ms": 2011.19,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3801,7 +3806,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1475.22,
+          "latency_ms": 1899.56,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3829,23 +3834,23 @@
               "lesson_seq": 11
             },
             {
-              "sec": 210,
-              "label": "03:30",
-              "title": "Bài giảng giải thích cú pháp [function_check]",
-              "lesson_seq": 11
+              "sec": 1036,
+              "label": "17:16",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 10
             },
             {
-              "sec": 1318,
-              "label": "21:58",
-              "title": "lesson-08_08_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 8
+              "sec": 912,
+              "label": "15:12",
+              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
+              "lesson_seq": 11
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1860.08,
+          "latency_ms": 3785.9,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3870,7 +3875,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 99.76,
+          "latency_ms": 1044.85,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -3883,7 +3888,7 @@
       "lesson_seq": 14,
       "lesson_title": "Bài 14: Lý thuyết về Mảng 2 chiều trong C++",
       "turn_count": 4,
-      "duration_ms": 8575.74,
+      "duration_ms": 9345.92,
       "all_turns_passed": false,
       "turns": [
         {
@@ -3910,23 +3915,23 @@
               "lesson_seq": 11
             },
             {
-              "sec": 405,
-              "label": "06:45",
-              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
-              "lesson_seq": 11
-            },
-            {
               "sec": 968,
               "label": "16:08",
               "title": "lesson-13_13_-_8_2_C_Hướng_Dẫn_Giải_Bài_Tập_Mảng_1.mp4",
               "lesson_seq": 13
+            },
+            {
+              "sec": 451,
+              "label": "07:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 13
             }
           ],
-          "ts_ok": false,
+          "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3217.79,
+          "latency_ms": 3480.52,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3948,9 +3953,15 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 438,
-              "label": "07:18",
+              "sec": 624,
+              "label": "10:24",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "lesson_seq": 14
+            },
+            {
+              "sec": 331,
+              "label": "05:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 14
             },
             {
@@ -3958,19 +3969,13 @@
               "label": "00:00",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
               "lesson_seq": 14
-            },
-            {
-              "sec": 331,
-              "label": "05:31",
-              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
-              "lesson_seq": 14
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 236,
           "budget_ok": true,
-          "latency_ms": 1577.26,
+          "latency_ms": 1740.91,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -3992,9 +3997,15 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1247,
-              "label": "20:47",
-              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "sec": 882,
+              "label": "14:42",
+              "title": "lesson-13_13_-_8_2_C_Hướng_Dẫn_Giải_Bài_Tập_Mảng_1.mp4",
+              "lesson_seq": 13
+            },
+            {
+              "sec": 185,
+              "label": "03:05",
+              "title": "Bài giảng giải thích cú pháp [function_inMaTrang]",
               "lesson_seq": 14
             },
             {
@@ -4002,19 +4013,13 @@
               "label": "12:43",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
               "lesson_seq": 14
-            },
-            {
-              "sec": 882,
-              "label": "14:42",
-              "title": "lesson-13_13_-_8_2_C_Hướng_Dẫn_Giải_Bài_Tập_Mảng_1.mp4",
-              "lesson_seq": 13
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3494.82,
+          "latency_ms": 3899.2,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4039,7 +4044,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 281.54,
+          "latency_ms": 222.44,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4052,7 +4057,7 @@
       "lesson_seq": 18,
       "lesson_title": "Bài 18: Xâu ký tự trong C++ - Cách sử dụng String",
       "turn_count": 4,
-      "duration_ms": 7727.86,
+      "duration_ms": 9237.53,
       "all_turns_passed": false,
       "turns": [
         {
@@ -4066,7 +4071,7 @@
           "status_ok": true,
           "anaphora_required": false,
           "expected_target_entity": "string name normalization",
-          "anaphora_ok": false,
+          "anaphora_ok": true,
           "expected_socratic_refusal": false,
           "socratic_ok": true,
           "socratic_reason": "No refusal expected",
@@ -4079,10 +4084,10 @@
               "lesson_seq": 15
             },
             {
-              "sec": 2021,
-              "label": "33:41",
-              "title": "lesson-13_13_-_8_2_C_Hướng_Dẫn_Giải_Bài_Tập_Mảng_1.mp4",
-              "lesson_seq": 13
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 18
             },
             {
               "sec": 1743,
@@ -4095,7 +4100,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3017.71,
+          "latency_ms": 3601.22,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4123,23 +4128,23 @@
               "lesson_seq": 7
             },
             {
-              "sec": 5091,
-              "label": "84:51",
-              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 7
-            },
-            {
               "sec": 5202,
               "label": "86:42",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
+            },
+            {
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 18
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2921.11,
+          "latency_ms": 3431.13,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4167,9 +4172,9 @@
               "lesson_seq": 18
             },
             {
-              "sec": 1671,
-              "label": "27:51",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 18
             },
             {
@@ -4183,7 +4188,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1759.65,
+          "latency_ms": 2022.69,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4208,7 +4213,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 25.29,
+          "latency_ms": 179.63,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4221,7 +4226,7 @@
       "lesson_seq": 20,
       "lesson_title": "Bài 20: Hướng dẫn sử dụng Vector trong C++ & Iterator",
       "turn_count": 4,
-      "duration_ms": 9730.86,
+      "duration_ms": 11169.05,
       "all_turns_passed": false,
       "turns": [
         {
@@ -4248,9 +4253,9 @@
               "lesson_seq": 13
             },
             {
-              "sec": 981,
-              "label": "16:21",
-              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
+              "sec": 187,
+              "label": "03:07",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 20
             },
             {
@@ -4264,7 +4269,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3024.46,
+          "latency_ms": 3495.04,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4292,10 +4297,10 @@
               "lesson_seq": 6
             },
             {
-              "sec": 1743,
-              "label": "29:03",
-              "title": "lesson-13_13_-_8_2_C_Hướng_Dẫn_Giải_Bài_Tập_Mảng_1.mp4",
-              "lesson_seq": 13
+              "sec": 3708,
+              "label": "61:48",
+              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
+              "lesson_seq": 7
             },
             {
               "sec": 2266,
@@ -4308,7 +4313,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3101.6,
+          "latency_ms": 3591.67,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4319,8 +4324,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "out_of_lesson",
-          "status_ok": false,
+          "actual_status": "grounded",
+          "status_ok": true,
           "anaphora_required": true,
           "expected_target_entity": "iterator invalidation after erase",
           "anaphora_ok": true,
@@ -4330,17 +4335,23 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 4291,
-              "label": "71:31",
-              "title": "lesson-48_48_-_36_C_Kỹ_thuật_Hai_Con_Trỏ_Two_Point.mp4",
-              "lesson_seq": 48
+              "sec": 553,
+              "label": "09:13",
+              "title": "Bài giảng giải thích cú pháp [function_duyetBangIterator]",
+              "lesson_seq": 20
+            },
+            {
+              "sec": 697,
+              "label": "11:37",
+              "title": "lesson-20_20_-_13_C_Hướng_Dẫn_Sử_Dụng_Vector_Trong.mp4",
+              "lesson_seq": 20
             }
           ],
-          "ts_ok": false,
+          "ts_ok": true,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3525.13,
+          "latency_ms": 3838.87,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4365,7 +4376,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 74.64,
+          "latency_ms": 240.67,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4378,7 +4389,7 @@
       "lesson_seq": 53,
       "lesson_title": "Bài 53: OOP Phần 1 - Class, Object & Constructor",
       "turn_count": 4,
-      "duration_ms": 4885.46,
+      "duration_ms": 5730.31,
       "all_turns_passed": false,
       "turns": [
         {
@@ -4421,7 +4432,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1577.01,
+          "latency_ms": 1858.86,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4465,7 +4476,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1702.08,
+          "latency_ms": 1977.84,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4509,7 +4520,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1462.98,
+          "latency_ms": 1717.76,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4534,7 +4545,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 139.34,
+          "latency_ms": 173.05,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4547,7 +4558,7 @@
       "lesson_seq": 54,
       "lesson_title": "Bài 54: Giải bài tập OOP Phần 1 & Static Member",
       "turn_count": 4,
-      "duration_ms": 6382.8,
+      "duration_ms": 7751.79,
       "all_turns_passed": false,
       "turns": [
         {
@@ -4590,7 +4601,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1605.67,
+          "latency_ms": 1982.03,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4634,7 +4645,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3030.16,
+          "latency_ms": 3377.69,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4678,7 +4689,7 @@
           "multi_ts_ok": true,
           "history_chars": 431,
           "budget_ok": true,
-          "latency_ms": 1712.66,
+          "latency_ms": 2210.04,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4703,7 +4714,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 30.01,
+          "latency_ms": 178.66,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4716,7 +4727,7 @@
       "lesson_seq": 55,
       "lesson_title": "Bài 55: OOP C++ - Thực hành Class & Hàm thành viên",
       "turn_count": 4,
-      "duration_ms": 5075.51,
+      "duration_ms": 6123.82,
       "all_turns_passed": true,
       "turns": [
         {
@@ -4759,7 +4770,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1510.94,
+          "latency_ms": 1891.9,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4787,14 +4798,14 @@
               "lesson_seq": 54
             },
             {
-              "sec": 227,
-              "label": "03:47",
+              "sec": 415,
+              "label": "06:55",
               "title": "lesson-54_54_-_42_C_Hướng_Dẫn_Giải_Bài_Tập_Lập_Trì.mp4",
               "lesson_seq": 54
             },
             {
-              "sec": 415,
-              "label": "06:55",
+              "sec": 227,
+              "label": "03:47",
               "title": "lesson-54_54_-_42_C_Hướng_Dẫn_Giải_Bài_Tập_Lập_Trì.mp4",
               "lesson_seq": 54
             }
@@ -4803,7 +4814,7 @@
           "multi_ts_ok": true,
           "history_chars": 221,
           "budget_ok": true,
-          "latency_ms": 1657.29,
+          "latency_ms": 2050.17,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4847,7 +4858,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1682.63,
+          "latency_ms": 2001.31,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4872,7 +4883,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 220.84,
+          "latency_ms": 177.3,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -4885,7 +4896,7 @@
       "lesson_seq": 56,
       "lesson_title": "Bài 56: Kế Thừa & Nạp Chồng Toán Tử >>, <<",
       "turn_count": 4,
-      "duration_ms": 6114.5,
+      "duration_ms": 9603.49,
       "all_turns_passed": false,
       "turns": [
         {
@@ -4928,7 +4939,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1423.73,
+          "latency_ms": 1861.39,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -4972,7 +4983,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2538.1,
+          "latency_ms": 3204.33,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5016,7 +5027,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2044.05,
+          "latency_ms": 3534.09,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5041,7 +5052,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 104.28,
+          "latency_ms": 1000.72,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5054,7 +5065,7 @@
       "lesson_seq": 2,
       "lesson_title": "Bài 2: Làm quen C++, Vào Ra & Kiểu dữ liệu, Biến",
       "turn_count": 4,
-      "duration_ms": 4781.1,
+      "duration_ms": 5675.37,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5097,7 +5108,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1428.17,
+          "latency_ms": 1763.9,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5129,7 +5140,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 203.13,
+          "latency_ms": 360.16,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5154,7 +5165,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 27.11,
+          "latency_ms": 157.48,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5198,7 +5209,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3118.35,
+          "latency_ms": 3390.72,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5211,7 +5222,7 @@
       "lesson_seq": 3,
       "lesson_title": "Bài 3: Toàn tập về các toán tử cơ bản trong C++",
       "turn_count": 4,
-      "duration_ms": 2372.05,
+      "duration_ms": 3373.53,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5254,7 +5265,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1718.43,
+          "latency_ms": 1858.79,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5279,7 +5290,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 415.75,
+          "latency_ms": 984.35,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5311,7 +5322,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 208.25,
+          "latency_ms": 380.76,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5336,7 +5347,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 25.44,
+          "latency_ms": 146.13,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5349,7 +5360,7 @@
       "lesson_seq": 4,
       "lesson_title": "Bài 4: Cấu trúc rẽ nhánh If Else và Switch Case",
       "turn_count": 4,
-      "duration_ms": 1786.55,
+      "duration_ms": 2586.11,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5392,7 +5403,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1511.25,
+          "latency_ms": 1902.9,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5417,7 +5428,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 31.55,
+          "latency_ms": 176.75,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5449,7 +5460,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 206.0,
+          "latency_ms": 337.29,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5474,7 +5485,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 33.77,
+          "latency_ms": 166.38,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5487,7 +5498,7 @@
       "lesson_seq": 6,
       "lesson_title": "Bài 6: Vòng lặp For, While và Do-While",
       "turn_count": 5,
-      "duration_ms": 3585.74,
+      "duration_ms": 4545.45,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5514,9 +5525,9 @@
               "lesson_seq": 6
             },
             {
-              "sec": 350,
-              "label": "05:50",
-              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "sec": 1056,
+              "label": "17:36",
+              "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
             {
@@ -5526,11 +5537,11 @@
               "lesson_seq": 6
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1607.83,
+          "latency_ms": 2004.9,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5555,7 +5566,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 61.6,
+          "latency_ms": 182.85,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5587,7 +5598,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 225.66,
+          "latency_ms": 329.57,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5615,8 +5626,8 @@
               "lesson_seq": 6
             },
             {
-              "sec": 2097,
-              "label": "34:57",
+              "sec": 1056,
+              "label": "17:36",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
@@ -5631,7 +5642,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1540.49,
+          "latency_ms": 1873.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5656,7 +5667,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 145.33,
+          "latency_ms": 150.41,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5669,7 +5680,7 @@
       "lesson_seq": 7,
       "lesson_title": "Bài 7: Hàm trong C++ & Truyền Tham Chiếu vs Tham Trị",
       "turn_count": 4,
-      "duration_ms": 1597.54,
+      "duration_ms": 2449.77,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5696,9 +5707,9 @@
               "lesson_seq": 7
             },
             {
-              "sec": 5750,
-              "label": "95:50",
-              "title": "Bài giảng giải thích cú pháp [function_thamChieu]",
+              "sec": 5800,
+              "label": "96:40",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 7
             },
             {
@@ -5712,7 +5723,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1305.27,
+          "latency_ms": 1789.46,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5737,7 +5748,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 33.63,
+          "latency_ms": 178.74,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5769,7 +5780,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 220.95,
+          "latency_ms": 340.14,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5794,7 +5805,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 33.02,
+          "latency_ms": 138.15,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5807,7 +5818,7 @@
       "lesson_seq": 11,
       "lesson_title": "Bài 11: Mảng một chiều trong C++ & Bài toán thường gặp",
       "turn_count": 4,
-      "duration_ms": 4060.47,
+      "duration_ms": 4074.6,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5817,8 +5828,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "grounded",
-          "status_ok": true,
+          "actual_status": "out_of_lesson",
+          "status_ok": false,
           "anaphora_required": false,
           "expected_target_entity": "array decay to pointer in function argument",
           "anaphora_ok": true,
@@ -5828,29 +5839,17 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 0,
-              "label": "00:00",
-              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
-              "lesson_seq": 11
-            },
-            {
-              "sec": 5750,
-              "label": "95:50",
-              "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 7
-            },
-            {
-              "sec": 1823,
-              "label": "30:23",
-              "title": "lesson-08_08_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
-              "lesson_seq": 8
+              "sec": 438,
+              "label": "07:18",
+              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "lesson_seq": 14
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3422.36,
+          "latency_ms": 3417.51,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5882,7 +5881,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 333.93,
+          "latency_ms": 351.95,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5907,7 +5906,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 152.66,
+          "latency_ms": 136.89,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -5932,7 +5931,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 145.19,
+          "latency_ms": 165.02,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -5945,7 +5944,7 @@
       "lesson_seq": 14,
       "lesson_title": "Bài 14: Lý thuyết về Mảng 2 chiều trong C++",
       "turn_count": 4,
-      "duration_ms": 1977.15,
+      "duration_ms": 2474.02,
       "all_turns_passed": false,
       "turns": [
         {
@@ -5972,14 +5971,14 @@
               "lesson_seq": 14
             },
             {
-              "sec": 1112,
-              "label": "18:32",
-              "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
+              "sec": 331,
+              "label": "05:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 14
             },
             {
-              "sec": 396,
-              "label": "06:36",
+              "sec": 1112,
+              "label": "18:32",
               "title": "lesson-14_14_-_9_C_Lý_Thuyết_Về_Mảng_2_Chiều_Và_Cá.mp4",
               "lesson_seq": 14
             }
@@ -5988,7 +5987,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1701.9,
+          "latency_ms": 1979.01,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6013,7 +6012,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 14.21,
+          "latency_ms": 9.13,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6045,7 +6044,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 208.32,
+          "latency_ms": 342.56,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6070,7 +6069,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 47.91,
+          "latency_ms": 139.95,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -6083,7 +6082,7 @@
       "lesson_seq": 18,
       "lesson_title": "Bài 18: Xâu ký tự trong C++ - Cách sử dụng String",
       "turn_count": 4,
-      "duration_ms": 4921.08,
+      "duration_ms": 6633.48,
       "all_turns_passed": false,
       "turns": [
         {
@@ -6110,15 +6109,15 @@
               "lesson_seq": 18
             },
             {
-              "sec": 1495,
-              "label": "24:55",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 18
             },
             {
-              "sec": 783,
-              "label": "13:03",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 385,
+              "label": "06:25",
+              "title": "Bài giảng giải thích cú pháp [function_inChiTietXau]",
               "lesson_seq": 18
             }
           ],
@@ -6126,7 +6125,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1460.62,
+          "latency_ms": 1846.72,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6148,23 +6147,29 @@
           "expected_has_timestamp": false,
           "suggested_timestamps": [
             {
-              "sec": 1228,
-              "label": "20:28",
-              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
-              "lesson_seq": 11
-            },
-            {
               "sec": 308,
               "label": "05:08",
               "title": "lesson-01_01_-_Cách_Tự_Học_Lập_Trình_Cho_Người_Mới.mp4",
               "lesson_seq": 1
+            },
+            {
+              "sec": 451,
+              "label": "07:31",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 13
+            },
+            {
+              "sec": 1228,
+              "label": "20:28",
+              "title": "lesson-11_11_-_8_C_Mảng_Một_Chiều_Trong_Ngôn_Ngữ_L.mp4",
+              "lesson_seq": 11
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2992.22,
+          "latency_ms": 4288.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6196,7 +6201,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 320.9,
+          "latency_ms": 344.8,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6221,7 +6226,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 143.94,
+          "latency_ms": 150.36,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -6234,7 +6239,7 @@
       "lesson_seq": 53,
       "lesson_title": "Bài 53: OOP Phần 1 - Class, Object & Constructor",
       "turn_count": 4,
-      "duration_ms": 1861.82,
+      "duration_ms": 2529.06,
       "all_turns_passed": false,
       "turns": [
         {
@@ -6277,7 +6282,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1550.08,
+          "latency_ms": 1812.13,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6302,7 +6307,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 32.12,
+          "latency_ms": 191.93,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6334,7 +6339,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 248.96,
+          "latency_ms": 342.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6359,7 +6364,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 25.82,
+          "latency_ms": 179.12,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -6372,7 +6377,7 @@
       "lesson_seq": 56,
       "lesson_title": "Bài 56: Kế Thừa & Nạp Chồng Toán Tử >>, <<",
       "turn_count": 5,
-      "duration_ms": 3259.93,
+      "duration_ms": 4429.26,
       "all_turns_passed": false,
       "turns": [
         {
@@ -6415,7 +6420,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1374.07,
+          "latency_ms": 1861.42,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6440,7 +6445,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 58.99,
+          "latency_ms": 175.22,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6472,7 +6477,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 259.12,
+          "latency_ms": 347.59,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6494,8 +6499,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 3700,
-              "label": "61:40",
+              "sec": 3542,
+              "label": "59:02",
               "title": "lesson-53_53_-_41_C_Lập_Trình_Hướng_Đối_Tượng_Tron.mp4",
               "lesson_seq": 53
             },
@@ -6516,7 +6521,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1419.54,
+          "latency_ms": 1862.81,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6541,7 +6546,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 144.04,
+          "latency_ms": 178.45,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -6554,7 +6559,7 @@
       "lesson_seq": 2,
       "lesson_title": "Bài 2: Làm quen C++, Vào Ra & Kiểu dữ liệu, Biến",
       "turn_count": 6,
-      "duration_ms": 12117.73,
+      "duration_ms": 14413.43,
       "all_turns_passed": false,
       "turns": [
         {
@@ -6581,15 +6586,15 @@
               "lesson_seq": 2
             },
             {
-              "sec": 454,
-              "label": "07:34",
-              "title": "lesson-02_02_-_1_C_Làm_Quen_Với_Ngôn_Ngữ_Lập_Trình.mp4",
-              "lesson_seq": 2
-            },
-            {
               "sec": 45,
               "label": "00:45",
               "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 2
+            },
+            {
+              "sec": 454,
+              "label": "07:34",
+              "title": "lesson-02_02_-_1_C_Làm_Quen_Với_Ngôn_Ngữ_Lập_Trình.mp4",
               "lesson_seq": 2
             }
           ],
@@ -6597,7 +6602,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2957.21,
+          "latency_ms": 3304.33,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6629,7 +6634,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2974.66,
+          "latency_ms": 3445.74,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6673,7 +6678,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1675.93,
+          "latency_ms": 2040.75,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6717,7 +6722,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1386.38,
+          "latency_ms": 1794.22,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6749,7 +6754,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2967.78,
+          "latency_ms": 3634.91,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6774,7 +6779,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 149.88,
+          "latency_ms": 188.53,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -6787,7 +6792,7 @@
       "lesson_seq": 3,
       "lesson_title": "Bài 3: Toàn tập về các toán tử cơ bản trong C++",
       "turn_count": 6,
-      "duration_ms": 14124.61,
+      "duration_ms": 16336.65,
       "all_turns_passed": false,
       "turns": [
         {
@@ -6830,7 +6835,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1545.43,
+          "latency_ms": 1851.25,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6868,7 +6873,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2657.13,
+          "latency_ms": 3315.04,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6912,7 +6917,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3163.38,
+          "latency_ms": 1873.34,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -6956,7 +6961,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3025.66,
+          "latency_ms": 3759.93,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7000,7 +7005,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3579.91,
+          "latency_ms": 5323.47,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7025,7 +7030,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 146.7,
+          "latency_ms": 209.1,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -7038,7 +7043,7 @@
       "lesson_seq": 4,
       "lesson_title": "Bài 4: Cấu trúc rẽ nhánh If Else và Switch Case",
       "turn_count": 6,
-      "duration_ms": 12242.02,
+      "duration_ms": 17054.72,
       "all_turns_passed": false,
       "turns": [
         {
@@ -7081,7 +7086,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1594.8,
+          "latency_ms": 2041.07,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7115,8 +7120,8 @@
               "lesson_seq": 4
             },
             {
-              "sec": 994,
-              "label": "16:34",
+              "sec": 1147,
+              "label": "19:07",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             }
@@ -7125,7 +7130,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2820.38,
+          "latency_ms": 3738.7,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7147,8 +7152,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 567,
-              "label": "09:27",
+              "sec": 1147,
+              "label": "19:07",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             },
@@ -7159,8 +7164,8 @@
               "lesson_seq": 4
             },
             {
-              "sec": 1147,
-              "label": "19:07",
+              "sec": 567,
+              "label": "09:27",
               "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             }
@@ -7169,7 +7174,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1697.18,
+          "latency_ms": 3635.27,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7213,7 +7218,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2931.57,
+          "latency_ms": 3582.58,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7241,9 +7246,9 @@
               "lesson_seq": 2
             },
             {
-              "sec": 751,
-              "label": "12:31",
-              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "sec": 1460,
+              "label": "24:20",
+              "title": "lesson-04_04_-_3_C_Cấu_Trúc_Rẽ_Nhánh_Trong_Ngôn_Ng.mp4",
               "lesson_seq": 4
             },
             {
@@ -7253,11 +7258,11 @@
               "lesson_seq": 3
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3040.89,
+          "latency_ms": 3843.98,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7282,7 +7287,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 151.44,
+          "latency_ms": 208.94,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -7295,7 +7300,7 @@
       "lesson_seq": 6,
       "lesson_title": "Bài 6: Vòng lặp For, While và Do-While",
       "turn_count": 6,
-      "duration_ms": 16212.27,
+      "duration_ms": 13435.92,
       "all_turns_passed": false,
       "turns": [
         {
@@ -7322,8 +7327,8 @@
               "lesson_seq": 6
             },
             {
-              "sec": 2007,
-              "label": "33:27",
+              "sec": 2097,
+              "label": "34:57",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
@@ -7338,7 +7343,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3161.91,
+          "latency_ms": 3551.64,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7349,8 +7354,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "grounded",
-          "status_ok": true,
+          "actual_status": "out_of_lesson",
+          "status_ok": false,
           "anaphora_required": true,
           "expected_target_entity": "breaking infinite loop with break",
           "anaphora_ok": true,
@@ -7360,29 +7365,17 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1554,
-              "label": "25:54",
-              "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
-              "lesson_seq": 6
-            },
-            {
-              "sec": 831,
-              "label": "13:51",
-              "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
-              "lesson_seq": 6
-            },
-            {
-              "sec": 1963,
-              "label": "32:43",
-              "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
-              "lesson_seq": 6
+              "sec": 766,
+              "label": "12:46",
+              "title": "Bài 78: Cấu trúc rẽ nhánh If Else và Switch Case (2025)",
+              "lesson_seq": 78
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 7124.81,
+          "latency_ms": 3278.14,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7426,7 +7419,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2086.82,
+          "latency_ms": 2239.55,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7454,14 +7447,14 @@
               "lesson_seq": 6
             },
             {
-              "sec": 921,
-              "label": "15:21",
+              "sec": 1787,
+              "label": "29:47",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
             {
-              "sec": 1787,
-              "label": "29:47",
+              "sec": 921,
+              "label": "15:21",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             }
@@ -7470,7 +7463,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1814.89,
+          "latency_ms": 1900.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7498,14 +7491,14 @@
               "lesson_seq": 6
             },
             {
-              "sec": 2249,
-              "label": "37:29",
+              "sec": 1917,
+              "label": "31:57",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             },
             {
-              "sec": 1917,
-              "label": "31:57",
+              "sec": 2097,
+              "label": "34:57",
               "title": "lesson-06_06_-_5_C_Vòng_Lặp_Trong_C_Vòng_Lặp_For_W.mp4",
               "lesson_seq": 6
             }
@@ -7514,7 +7507,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1869.99,
+          "latency_ms": 2250.93,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7539,7 +7532,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 147.25,
+          "latency_ms": 210.46,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -7552,7 +7545,7 @@
       "lesson_seq": 7,
       "lesson_title": "Bài 7: Hàm trong C++ & Truyền Tham Chiếu vs Tham Trị",
       "turn_count": 6,
-      "duration_ms": 14866.15,
+      "duration_ms": 18876.19,
       "all_turns_passed": false,
       "turns": [
         {
@@ -7583,7 +7576,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2778.04,
+          "latency_ms": 3404.46,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7617,8 +7610,8 @@
               "lesson_seq": 7
             },
             {
-              "sec": 5391,
-              "label": "89:51",
+              "sec": 3544,
+              "label": "59:04",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             }
@@ -7627,7 +7620,7 @@
           "multi_ts_ok": true,
           "history_chars": 224,
           "budget_ok": true,
-          "latency_ms": 2676.01,
+          "latency_ms": 3433.35,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7671,7 +7664,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2897.45,
+          "latency_ms": 3795.72,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7693,8 +7686,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 5794,
-              "label": "96:34",
+              "sec": 744,
+              "label": "12:24",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             },
@@ -7705,8 +7698,8 @@
               "lesson_seq": 7
             },
             {
-              "sec": 744,
-              "label": "12:24",
+              "sec": 5794,
+              "label": "96:34",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
             }
@@ -7715,7 +7708,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3405.01,
+          "latency_ms": 4687.41,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7759,7 +7752,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2803.87,
+          "latency_ms": 3363.19,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7784,7 +7777,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 300.07,
+          "latency_ms": 187.68,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -7797,7 +7790,7 @@
       "lesson_seq": 8,
       "lesson_title": "Bài 8: Hàm Hoán Vị (Swap) & Nạp Chồng Hàm",
       "turn_count": 6,
-      "duration_ms": 8832.85,
+      "duration_ms": 12317.23,
       "all_turns_passed": false,
       "turns": [
         {
@@ -7840,7 +7833,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1269.62,
+          "latency_ms": 3251.02,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7884,7 +7877,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1413.53,
+          "latency_ms": 1771.93,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7928,7 +7921,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1449.55,
+          "latency_ms": 2114.37,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -7966,7 +7959,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3003.46,
+          "latency_ms": 3229.96,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8010,7 +8003,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1666.21,
+          "latency_ms": 1772.33,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8035,7 +8028,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 24.22,
+          "latency_ms": 173.26,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -8048,7 +8041,7 @@
       "lesson_seq": 11,
       "lesson_title": "Bài 11: Mảng một chiều trong C++ & Bài toán thường gặp",
       "turn_count": 6,
-      "duration_ms": 8280.07,
+      "duration_ms": 11582.56,
       "all_turns_passed": false,
       "turns": [
         {
@@ -8069,20 +8062,20 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1036,
-              "label": "17:16",
-              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
-              "lesson_seq": 10
-            },
-            {
-              "sec": 52,
-              "label": "00:52",
-              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
-              "lesson_seq": 10
-            },
-            {
               "sec": 1321,
               "label": "22:01",
+              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
+              "lesson_seq": 10
+            },
+            {
+              "sec": 1036,
+              "label": "17:16",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 10
+            },
+            {
+              "sec": 1036,
+              "label": "17:16",
               "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
               "lesson_seq": 10
             }
@@ -8091,7 +8084,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1757.1,
+          "latency_ms": 2078.59,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8121,7 +8114,7 @@
             {
               "sec": 1036,
               "label": "17:16",
-              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 10
             },
             {
@@ -8135,7 +8128,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3054.54,
+          "latency_ms": 3429.09,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8146,8 +8139,8 @@
           "actual_intent": "course_query",
           "intent_ok": true,
           "expected_status": "grounded",
-          "actual_status": "grounded",
-          "status_ok": true,
+          "actual_status": "out_of_lesson",
+          "status_ok": false,
           "anaphora_required": true,
           "expected_target_entity": "binary search for sorted array",
           "anaphora_ok": true,
@@ -8157,29 +8150,17 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1220,
-              "label": "20:20",
-              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
-              "lesson_seq": 10
-            },
-            {
-              "sec": 1178,
-              "label": "19:38",
-              "title": "lesson-10_10_-_7_C_Phân_Tích_Độ_Phức_Tạp_Của_Thuật.mp4",
-              "lesson_seq": 10
-            },
-            {
-              "sec": 688,
-              "label": "11:28",
-              "title": "lesson-01_01_-_Cách_Tự_Học_Lập_Trình_Cho_Người_Mới.mp4",
-              "lesson_seq": 1
+              "sec": 486,
+              "label": "08:06",
+              "title": "Bài giảng Bài 31",
+              "lesson_seq": 31
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 3053.91,
+          "latency_ms": 3814.65,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8204,7 +8185,7 @@
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 72.22,
+          "latency_ms": 193.8,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8229,7 +8210,7 @@
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 244.45,
+          "latency_ms": 1030.78,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8254,7 +8235,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 91.6,
+          "latency_ms": 1029.79,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -8267,7 +8248,7 @@
       "lesson_seq": 18,
       "lesson_title": "Bài 18: Xâu ký tự trong C++ - Cách sử dụng String",
       "turn_count": 6,
-      "duration_ms": 10138.87,
+      "duration_ms": 13763.87,
       "all_turns_passed": false,
       "turns": [
         {
@@ -8288,14 +8269,20 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 514,
-              "label": "08:34",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 385,
+              "label": "06:25",
+              "title": "Bài giảng giải thích cú pháp [function_inChiTietXau]",
               "lesson_seq": 18
             },
             {
               "sec": 647,
               "label": "10:47",
+              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "lesson_seq": 18
+            },
+            {
+              "sec": 514,
+              "label": "08:34",
               "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
               "lesson_seq": 18
             }
@@ -8304,7 +8291,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1533.83,
+          "latency_ms": 2619.02,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8332,6 +8319,12 @@
               "lesson_seq": 18
             },
             {
+              "sec": 385,
+              "label": "06:25",
+              "title": "Bài giảng giải thích cú pháp [function_inChiTietXau]",
+              "lesson_seq": 18
+            },
+            {
               "sec": 514,
               "label": "08:34",
               "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
@@ -8340,9 +8333,9 @@
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 213,
           "budget_ok": true,
-          "latency_ms": 1537.46,
+          "latency_ms": 1819.82,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8370,9 +8363,9 @@
               "lesson_seq": 18
             },
             {
-              "sec": 1187,
-              "label": "19:47",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 18
             },
             {
@@ -8386,7 +8379,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1820.5,
+          "latency_ms": 2269.44,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8414,23 +8407,23 @@
               "lesson_seq": 18
             },
             {
-              "sec": 5800,
-              "label": "96:40",
-              "title": "Bài giảng giải thích cú pháp [function_main]",
-              "lesson_seq": 7
+              "sec": 385,
+              "label": "06:25",
+              "title": "Bài giảng giải thích cú pháp [function_inChiTietXau]",
+              "lesson_seq": 18
             },
             {
-              "sec": 1279,
-              "label": "21:19",
-              "title": "lesson-18_18_-_12_C_Xâu_Ký_Tự_Trong_C_Cách_Sử_Dụng.mp4",
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
               "lesson_seq": 18
             }
           ],
-          "ts_ok": true,
+          "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2041.86,
+          "latency_ms": 3477.33,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8458,23 +8451,23 @@
               "lesson_seq": 7
             },
             {
+              "sec": 874,
+              "label": "14:34",
+              "title": "Bài giảng giải thích cú pháp [function_main]",
+              "lesson_seq": 18
+            },
+            {
               "sec": 5202,
               "label": "86:42",
               "title": "lesson-07_07_-_6_C_Hàm_Trong_Ngôn_Ngữ_Lập_Trình_C_.mp4",
               "lesson_seq": 7
-            },
-            {
-              "sec": 312,
-              "label": "05:12",
-              "title": "lesson-16_16_-_11_1_C_Bài_Tập_Mảng_2_Chiều_Trong_C.mp4",
-              "lesson_seq": 16
             }
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2912.18,
+          "latency_ms": 3391.77,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8499,7 +8492,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 286.56,
+          "latency_ms": 182.11,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -8512,7 +8505,7 @@
       "lesson_seq": 53,
       "lesson_title": "Bài 53: OOP Phần 1 - Class, Object & Constructor",
       "turn_count": 6,
-      "duration_ms": 12505.32,
+      "duration_ms": 18020.7,
       "all_turns_passed": false,
       "turns": [
         {
@@ -8555,7 +8548,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1494.22,
+          "latency_ms": 1907.73,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8599,7 +8592,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2726.37,
+          "latency_ms": 3412.66,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8631,7 +8624,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2935.66,
+          "latency_ms": 4739.72,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8675,7 +8668,7 @@
           "multi_ts_ok": true,
           "history_chars": 614,
           "budget_ok": true,
-          "latency_ms": 4883.71,
+          "latency_ms": 6740.34,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8700,7 +8693,7 @@
           "multi_ts_ok": false,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 434.65,
+          "latency_ms": 1045.91,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8725,7 +8718,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 25.17,
+          "latency_ms": 169.58,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }
@@ -8738,7 +8731,7 @@
       "lesson_seq": 56,
       "lesson_title": "Bài 56: Kế Thừa & Nạp Chồng Toán Tử >>, <<",
       "turn_count": 6,
-      "duration_ms": 8470.42,
+      "duration_ms": 11553.66,
       "all_turns_passed": false,
       "turns": [
         {
@@ -8759,20 +8752,20 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1688,
-              "label": "28:08",
-              "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
-              "lesson_seq": 56
-            },
-            {
               "sec": 1777,
               "label": "29:37",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             },
             {
-              "sec": 3029,
-              "label": "50:29",
+              "sec": 2990,
+              "label": "49:50",
+              "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
+              "lesson_seq": 56
+            },
+            {
+              "sec": 1688,
+              "label": "28:08",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             }
@@ -8781,7 +8774,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1432.39,
+          "latency_ms": 1930.99,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8803,14 +8796,14 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 1953,
-              "label": "32:33",
+              "sec": 1777,
+              "label": "29:37",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             },
             {
-              "sec": 3029,
-              "label": "50:29",
+              "sec": 1953,
+              "label": "32:33",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             },
@@ -8823,9 +8816,9 @@
           ],
           "ts_ok": false,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 233,
           "budget_ok": true,
-          "latency_ms": 1365.15,
+          "latency_ms": 1791.77,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8847,8 +8840,8 @@
           "expected_has_timestamp": true,
           "suggested_timestamps": [
             {
-              "sec": 3029,
-              "label": "50:29",
+              "sec": 1777,
+              "label": "29:37",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             },
@@ -8859,17 +8852,17 @@
               "lesson_seq": 56
             },
             {
-              "sec": 2990,
-              "label": "49:50",
+              "sec": 3029,
+              "label": "50:29",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             }
           ],
           "ts_ok": true,
           "multi_ts_ok": true,
-          "history_chars": 0,
+          "history_chars": 445,
           "budget_ok": true,
-          "latency_ms": 1308.22,
+          "latency_ms": 2005.21,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8913,7 +8906,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 2758.51,
+          "latency_ms": 3813.39,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8941,14 +8934,14 @@
               "lesson_seq": 56
             },
             {
-              "sec": 2175,
-              "label": "36:15",
+              "sec": 2899,
+              "label": "48:19",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             },
             {
-              "sec": 2899,
-              "label": "48:19",
+              "sec": 2175,
+              "label": "36:15",
               "title": "lesson-56_56_-_44_C_Kế_Thừa_Trong_Lập_Trình_Hướng_.mp4",
               "lesson_seq": 56
             }
@@ -8957,7 +8950,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 1575.37,
+          "latency_ms": 1828.47,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         },
@@ -8982,7 +8975,7 @@
           "multi_ts_ok": true,
           "history_chars": 0,
           "budget_ok": true,
-          "latency_ms": 24.86,
+          "latency_ms": 179.2,
           "e2e_llm_called": false,
           "guardrail_intercepted": false
         }

@@ -107,3 +107,11 @@
 - Đồng bộ hóa toàn diện lesson_seq theo đúng giáo trình 83 bài tại `data/curriculum/lessons_manifest.json`.
 - Sửa dứt điểm số thứ tự `cpp-oop` về dải 53-56 và ánh xạ đúng mảng, vector, con trỏ, struct, đệ quy.
 - Bổ sung `valid_video_intervals` cho 100% câu grounded để giải quyết triệt để Single-Label Discrepancy.
+
+## 3. KIỂM TOÁN BỔ SUNG P13 (v2 -> v3, DATA-INSPECTED ARCHIVE `ood_stress_test_dataset_v2_legacy.json`)
+Đối chiếu trực tiếp 83 file `*_chunks.json` và 83 file Code AST phát hiện và hiệu đính 4 ca sai lệch nhãn/timestamp có bằng chứng xác thực (các ca khó còn lại giữ nguyên nghiêm ngặt chuẩn P13):
+
+- **OOD-020 (`lesson-53`, `out_of_lesson` -> `grounded`, `target_video_sec=1087`, `valid_video_intervals=[[814, 1188]]`):** Nhãn cũ ghi nhầm theo đánh số cũ "Bài 54", trong khi `lesson-53_chunks.json` giảng trực tiếp về Constructor & lỗi thiếu default constructor `SinhVien()` tại `[814s..1188s]` (đỉnh tại `1087s`).
+- **OOD-081 (`lesson-01`, `grounded` -> `coverage_gap`, `target_video_sec=null`):** Đồng bộ JSON với Mục 1 của báo cáo kiểm toán; `lesson-01_chunks.json` có 0 chunk đề cập `ReactJS`/`frontend`/`web`.
+- **OOD-091 (`lesson-09`, `grounded` -> `coverage_gap`, `target_video_sec=null`):** `lesson-09_chunks.json` tổng thời lượng chỉ `433s` (Typedef/Define) với 0 chunk về C++ `template`; mốc `1679s` trước đó vượt quá độ dài video gần 4 lần.
+- **OOD-100 (`lesson-02`, `grounded` -> `coverage_gap`, `target_video_sec=null`):** Đồng bộ JSON với Mục 1 của báo cáo kiểm toán; `lesson-02_chunks.json` (và toàn bộ 83 bài) có 0 chunk về `Socket`/`TCP/IP`.
