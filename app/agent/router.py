@@ -164,6 +164,30 @@ class NLIArbiter:
         self._temporal_labels: List[str] = [in_video_lbl, off_topic_lbl]
         self._temporal_offtopic_label: str = off_topic_lbl
 
+        raw_soc_tpl = data.get("socratic_reply_nli_template")
+        raw_soc_lbls = data.get("socratic_reply_nli_labels")
+        if (
+            isinstance(raw_soc_tpl, str)
+            and raw_soc_tpl.strip()
+            and isinstance(raw_soc_lbls, dict)
+            and raw_soc_lbls.get("answer_attempt")
+            and raw_soc_lbls.get("off_topic_unrelated")
+        ):
+            self._socratic_nli_template: str = raw_soc_tpl
+            soc_map = {
+                "answer_attempt": str(raw_soc_lbls["answer_attempt"]),
+                "off_topic_unrelated": str(raw_soc_lbls["off_topic_unrelated"]),
+            }
+        else:
+            self._socratic_nli_template = "Câu này là {}."
+            soc_map = {
+                "answer_attempt": "câu trả lời ngắn, giá trị số, đúng sai, lựa chọn hoặc giải thích học tập",
+                "off_topic_unrelated": "thể thao, bóng đá, món ăn, nấu ăn, thời tiết, giải trí hoặc đời sống ngoài lề",
+            }
+        self._socratic_nli_labels: List[str] = list(soc_map.values())
+        self._socratic_nli_label_to_key: Dict[str, str] = {v: k for k, v in soc_map.items()}
+        self._socratic_nli_offtopic_label: str = soc_map["off_topic_unrelated"]
+
     def _get_pipeline(self):
         """Khởi tạo trễ (Lazy Loading) để không làm chậm thời gian khởi động server."""
         if self._pipeline is None:
@@ -246,6 +270,49 @@ class NLIArbiter:
                 f"[NLIArbiter] Lỗi verify_in_video_temporal_query ({e}); trả fail-closed (False, 1.0)."
             )
             return False, 1.0
+
+    def verify_socratic_reply(self, socratic_question: str, student_reply: str) -> tuple[str, float, float]:
+        """
+        Kiểm định NLI nhị phân trên riêng chuỗi phản hồi của học viên (tránh nhiễu attention
+        do lặp lại từ khóa C++ của câu hỏi trong premise), phân tách câu trả lời học tập với ngoài lề.
+        Trả về `(best_label_key, best_score, off_topic_score)`.
+        Áp dụng cơ chế fail-closed `("off_topic_unrelated", 1.0, 1.0)` khi NLI không khả dụng hoặc lỗi.
+        """
+        pipe = self._get_pipeline()
+        if pipe is None or len(self._socratic_nli_labels) < 2:
+            logger.warning(
+                "[NLIArbiter] Pipeline NLI không khả dụng trong verify_socratic_reply; "
+                "trả fail-closed ('off_topic_unrelated', 1.0, 1.0)."
+            )
+            return "off_topic_unrelated", 1.0, 1.0
+        try:
+            res = pipe(
+                student_reply,
+                candidate_labels=self._socratic_nli_labels,
+                hypothesis_template=self._socratic_nli_template,
+                multi_label=False,
+            )
+            labels = res.get("labels", [])
+            scores = res.get("scores", [])
+            if not labels or not scores:
+                return "off_topic_unrelated", 1.0, 1.0
+            best_key = self._socratic_nli_label_to_key.get(labels[0], "off_topic_unrelated")
+            best_score = float(scores[0])
+            off_topic_score = 0.0
+            for lbl, sc in zip(labels, scores):
+                if lbl == self._socratic_nli_offtopic_label:
+                    off_topic_score = float(sc)
+                    break
+            logger.info(
+                f"[NLIArbiter:SocraticReply] '{student_reply[:35]}' -> "
+                f"{best_key} ({best_score*100:.1f}%, off_topic={off_topic_score*100:.1f}%)"
+            )
+            return best_key, best_score, off_topic_score
+        except Exception as e:
+            logger.warning(
+                f"[NLIArbiter] Lỗi verify_socratic_reply ({e}); trả fail-closed ('off_topic_unrelated', 1.0, 1.0)."
+            )
+            return "off_topic_unrelated", 1.0, 1.0
 
     def is_confirmation(self, prompt: str) -> tuple[bool, float]:
         """
@@ -332,6 +399,7 @@ class IntentRouter:
         self._ack_proto_matrix: Optional[np.ndarray] = None
         self._curriculum_nav_proto_matrix: Optional[np.ndarray] = None
         self._curriculum_nav_folded_proto_matrix: Optional[np.ndarray] = None
+        self._socratic_stuck_proto_matrix: Optional[np.ndarray] = None
 
         # 1. Nạp Fast-Path SLM ONNX INT8 Router (Temperature-Scaled T*)
         slm_path = PROJECT_ROOT / "app" / "agent" / "models" / "slm_router_int8.onnx"
@@ -353,6 +421,7 @@ class IntentRouter:
         """Khởi động nóng mô hình NLI Arbiter và các ma trận prototype để triệt tiêu Cold-Start."""
         self._nli_arbiter.warmup()
         self._ensure_chitchat_prototypes()
+        self._ensure_socratic_stuck_prototypes()
         self._security_guardrail._ensure_embeddings()
         from app.services.curriculum import get_curriculum_service
         get_curriculum_service()._ensure_nav_embeddings()
@@ -571,6 +640,66 @@ class IntentRouter:
         # KHÔNG gộp get_pure_social_similarity ở đây để tránh anisotropic cone của E5
         is_ack = has_ack_sig and (max_sim >= settings.ROUTER_SOCIAL_ACK_THRESHOLD)
         return (is_ack, max_sim)
+
+    def _ensure_socratic_stuck_prototypes(self) -> None:
+        """Khởi tạo ma trận prototype E5 1024-dim cho tín hiệu học viên bị bí / chưa nghĩ ra đáp án."""
+        if self._socratic_stuck_proto_matrix is not None:
+            return
+        stuck_protos = self._manifest_data.get("socratic_stuck_prototypes", [])
+        if stuck_protos:
+            try:
+                emb_svc = get_embedding_service()
+                self._socratic_stuck_proto_matrix = emb_svc.embed_queries_dense_batch(stuck_protos)
+            except Exception as e:
+                logger.warning(f"[IntentRouter] Không thể khởi tạo ma trận socratic_stuck_prototypes ({e}).")
+
+    def is_socratic_stuck_reply(self, prompt: str) -> tuple[bool, float]:
+        """
+        Nhận diện học viên thừa nhận bị bí, chưa biết hoặc xin thêm gợi ý cho câu hỏi Socratic.
+        Kết hợp signature từ manifest và E5 Cosine Prototype Similarity (0% regex).
+        """
+        clean_p = self._normalize_text(prompt)
+        if not clean_p:
+            return (False, 0.0)
+        if self.is_code_solicitation(clean_p) or self.is_social_acknowledgment(clean_p)[0]:
+            return (False, 0.0)
+        if clean_p.endswith("?") and self.has_domain_entity(clean_p):
+            return (False, 0.0)
+
+        lower_p = clean_p.lower()
+        alpha_clean = " ".join("".join(c if c.isalnum() else " " for c in lower_p).split())
+        padded_alpha = f" {alpha_clean} "
+        folded_clean = " ".join(
+            "".join(c if c.isalnum() else " " for c in self._fold_vietnamese_accents(lower_p)).split()
+        )
+        padded_folded = f" {folded_clean} "
+
+        stuck_sigs = self._manifest_data.get("socratic_stuck_signatures", [])
+        for sig in stuck_sigs:
+            sig_str = str(sig).strip().lower()
+            if not sig_str:
+                continue
+            sig_norm = " ".join("".join(c if c.isalnum() else " " for c in sig_str).split())
+            sig_folded = " ".join(
+                "".join(c if c.isalnum() else " " for c in self._fold_vietnamese_accents(sig_str)).split()
+            )
+            if (sig_norm and f" {sig_norm} " in padded_alpha) or (sig_folded and f" {sig_folded} " in padded_folded):
+                return (True, 1.0)
+
+        self._ensure_socratic_stuck_prototypes()
+        if self._socratic_stuck_proto_matrix is None or len(self._socratic_stuck_proto_matrix) == 0:
+            return (False, 0.0)
+        try:
+            emb_svc = get_embedding_service()
+            qv = np.array(emb_svc.embed_query_dense(clean_p), dtype=np.float32)
+            norm_q = np.linalg.norm(qv)
+            if norm_q > 0:
+                qv /= norm_q
+            max_sim = float(np.max(np.dot(self._socratic_stuck_proto_matrix, qv)))
+            return (max_sim >= settings.ROUTER_SOCRATIC_STUCK_THRESHOLD, max_sim)
+        except Exception as e:
+            logger.warning(f"[IntentRouter] Lỗi tính socratic_stuck similarity: {e}")
+            return (False, 0.0)
 
     def is_curriculum_navigation(self, prompt: str) -> tuple[bool, float]:
         """
@@ -979,7 +1108,7 @@ class IntentRouter:
     def classify(self, prompt: str) -> RouterClassification:
         """
         Phân loại câu hỏi của học viên thuần túy bằng Machine Learning (Zero-Regex / Zero-Hardcoded-Triggers):
-        - Tầng 1: Calibrated Convex-Neural Soft-Voting Ensemble (0.45 * P_SLM(T*) + 0.55 * P_SVC)
+        - Tầng 1: Fast-Path Deep Neural SLM Router ONNX INT8 (Temperature-Scaled T*, 0% LinearSVC)
         - Tầng 2: Cross-Encoder NLI Arbiter (mDeBERTa-v3-base-xnli) qua cổng Bi-Directional Entropy/Margin Gate
         - Tầng 3: An toàn mặc định (Abstention) -> Đẩy vào RAG (course_query)
         """
@@ -1043,14 +1172,17 @@ class IntentRouter:
             and not self.is_social_acknowledgment(clean_prompt)[0]
             and self.get_system_identity_similarity(clean_prompt) < 0.88
         ):
-            logger.info(
-                f"[IntentRouter] Tầng 0c2 Current-Lesson Overview/Section Gate: '{clean_prompt[:40]}...' -> course_query"
-            )
-            return RouterClassification(
-                intent="course_query",
-                direct_response=None,
-                is_course_query=True,
-            )
+            slm_probs_0c2 = self._get_slm_probs(clean_prompt)
+            p_oos_0c2 = float(slm_probs_0c2[2]) if slm_probs_0c2 is not None else 0.0
+            if p_oos_0c2 < 0.35:
+                logger.info(
+                    f"[IntentRouter] Tầng 0c2 Current-Lesson Overview/Section Gate (P_oos={p_oos_0c2:.3f}): '{clean_prompt[:40]}...' -> course_query"
+                )
+                return RouterClassification(
+                    intent="course_query",
+                    direct_response=None,
+                    is_course_query=True,
+                )
 
         # ----------------------------------------------------
         # 1. TẦNG 1: Fast-Path SLM ONNX INT8 Deep Neural Classifier (0% LinearSVC)
@@ -1101,7 +1233,7 @@ class IntentRouter:
                         )
 
                     # ----------------------------------------------------
-                    # ĐIỀU PHỐI CASCADE: STAGE 1 (ENSEMBLE) -> STAGE 2 (NLI ARBITER)
+                    # ĐIỀU PHỐI CASCADE: STAGE 1 (SLM ONNX INT8) -> STAGE 2 (NLI ARBITER)
                     # Cổng độ trễ đa chiều Bi-Directional Entropy/Margin Gate (Mục 2.2 - Nhịp 1B / Nhịp 2)
                     # ----------------------------------------------------
                     has_curriculum_topic = False
@@ -1232,7 +1364,7 @@ class IntentRouter:
                             is_course_query=False
                         )
             except Exception as err:
-                logger.warning(f"[IntentRouter] Lỗi tính toán Ensemble Router ({err}).")
+                logger.warning(f"[IntentRouter] Lỗi suy luận SLM Router ({err}).")
 
         # ----------------------------------------------------
         # 3. TẦNG 3: Mặc định an toàn chuyển tiếp vào RAG Pipeline

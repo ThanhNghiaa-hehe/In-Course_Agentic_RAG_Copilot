@@ -88,6 +88,11 @@ class Settings(BaseSettings):
     ROUTER_CONFIRM_COSINE_THRESHOLD: float = 0.88
     ROUTER_CONFIRM_MARGIN: float = 0.05
     ROUTER_CONFIRM_NLI_THRESHOLD: float = 0.70
+    ROUTER_SOCRATIC_STUCK_THRESHOLD: float = 0.89
+    ROUTER_SOCRATIC_OFFTOPIC_THRESHOLD: float = 0.50
+    ROUTER_SOCRATIC_REPLY_MIN_CONF: float = 0.55
+    ROUTER_SOCRATIC_SLM_OOS_VETO: float = 0.70
+    SOCRATIC_MAX_HINT_LEVEL: int = 3
 
     # Telemetry Critic Rigor & Multi-Turn Intent Fidelity Settings
     CRITIC_TOPIC_INTRUSION_PENALTY: int = 50

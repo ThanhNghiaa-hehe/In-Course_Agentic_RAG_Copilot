@@ -30,6 +30,14 @@ async def stream_socratic_chat(
     Endpoint phát luồng Server-Sent Events (SSE) theo chuẩn W3C EventSource.
     """
     request.prompt = normalize_user_input(request.prompt)
+    if request.student_code is not None:
+        cleaned_code = normalize_user_input(request.student_code, preserve_newlines=True)
+        request.student_code = cleaned_code or None
+    if request.compiler_error is not None:
+        cleaned_err = normalize_user_input(request.compiler_error, preserve_newlines=True)
+        request.compiler_error = cleaned_err or None
+    if not request.prompt and (request.student_code or request.compiler_error):
+        request.prompt = "Giúp mình kiểm tra lỗi trong đoạn code C++ này theo kiến thức bài học."
     event_generator = chat_service.stream_chat(request)
     return EventSourceResponse(
         event_generator,

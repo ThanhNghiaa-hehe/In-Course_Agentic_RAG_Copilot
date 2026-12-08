@@ -31,7 +31,11 @@ except Exception:
 from app.agent.router import get_intent_router, RouterClassification, OFFTOPIC_CASUAL_RESPONSES
 from app.services.curriculum import get_curriculum_service
 from app.services.retrieval import get_retrieval_service, RetrievalResult
-from app.agent.guardrails import get_session_rate_limiter, normalize_user_input
+from app.agent.guardrails import (
+    _detect_student_cpp_ast,
+    get_session_rate_limiter,
+    normalize_user_input,
+)
 from app.agent.prompts import (
     SOCRATIC_GROUNDED_PROMPT,
     OUT_OF_LESSON_PROMPT,
@@ -61,6 +65,10 @@ class AgentState(TypedDict):
     lesson_seq: int
     current_lesson_seq: Optional[int]
     current_video_sec: Optional[int]
+    student_code: Optional[str]
+    compiler_error: Optional[str]
+    is_debug_mode: bool
+    ast_diagnostics: Optional[Dict[str, Any]]
 
     # 3. Định tuyến ý định (Intent Routing)
     intent: str
@@ -71,6 +79,12 @@ class AgentState(TypedDict):
     last_turn_intent: Optional[str]
     is_curriculum_navigation: bool
     is_overview_query: bool
+    last_socratic_question: Optional[str]
+    last_retrieval_status: Optional[str]
+    is_socratic_reply: bool
+    socratic_reply_kind: Optional[str]
+    stuck_turns: int
+    hint_level: int
 
     # 4. Kết quả truy xuất & Thẩm định CRAG
     retrieval_status: str
@@ -216,10 +230,29 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
     curr_svc = get_curriculum_service()
     history = state.get("messages", [])
     raw_prompt = normalize_user_input(state.get("prompt", ""))
+    student_code = normalize_user_input(state.get("student_code") or "", preserve_newlines=True)
+    compiler_error = normalize_user_input(state.get("compiler_error") or "", preserve_newlines=True)
+    if (student_code or compiler_error) and not raw_prompt:
+        raw_prompt = "Giúp mình kiểm tra lỗi trong đoạn code C++ này theo kiến thức bài học."
+
+    socratic_reset: Dict[str, Any] = {
+        "is_socratic_reply": False,
+        "socratic_reply_kind": None,
+        "stuck_turns": 0,
+        "hint_level": 0,
+    }
+    debug_reset: Dict[str, Any] = {
+        "is_debug_mode": False,
+        "ast_diagnostics": None,
+    }
     pending_nav = state.get("pending_navigation")
 
     # Tầng 0 ưu tiên tối cao (OWASP LLM01): Chặn Prompt Injection TRƯỚC mọi nhánh Action/Confirmation Dispatcher
     is_safe_early, refusal_reason_early = router._security_guardrail.validate_input(raw_prompt)
+    if is_safe_early and (student_code or compiler_error):
+        is_safe_early, refusal_reason_early = router._security_guardrail.validate_debug_payload(
+            student_code, compiler_error
+        )
     if not is_safe_early:
         logger.warning(
             f"[LangGraph:router_node] SecurityInputGuardrail Tầng 0 chặn đầu vào trước Dispatcher: '{raw_prompt[:40]}...'"
@@ -235,6 +268,8 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "is_curriculum_navigation": False,
             "pending_navigation": None,
             "action": None,
+            **socratic_reset,
+            **debug_reset,
         }
 
     # 0. Nhận diện Mệnh Lệnh Chuyển Bài Trực Tiếp (Conversational UI Action Dispatcher - Mục 3.2 & 4.1)
@@ -257,6 +292,8 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                 "last_turn_intent": "out_of_scope",
                 "action": None,
                 "pending_navigation": None,
+                **socratic_reset,
+                **debug_reset,
             }
         logger.info(
             f"[LangGraph:router_node] Nhận diện Mệnh Lệnh Chuyển Bài Trực Tiếp: "
@@ -281,7 +318,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                 "sec": 0,
                 "label": "00:00"
             },
-            "pending_navigation": None
+            "pending_navigation": None,
+            **socratic_reset,
+            **debug_reset,
         }
 
     # Kiểm tra xác nhận đàm thoại hoặc mệnh lệnh hồi chỉ ('chuyển cho tôi đến bài đó') từ trạng thái có cấu trúc
@@ -315,7 +354,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                     "sec": target_sec,
                     "label": target_lbl
                 },
-                "pending_navigation": None
+                "pending_navigation": None,
+                **socratic_reset,
+                **debug_reset,
             }
         else:
             logger.info("[LangGraph:router_node] Học viên đặt câu hỏi khác, tự động xóa pending_navigation.")
@@ -354,6 +395,8 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                         "label": target_lbl,
                     },
                     "pending_navigation": None,
+                    **socratic_reset,
+                    **debug_reset,
                 }
         elif len(offered_lessons) > 1:
             choices_lines = []
@@ -385,6 +428,36 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                 "last_offered_lessons": offered_lessons,
                 "action": None,
                 "pending_navigation": None,
+                **socratic_reset,
+                **debug_reset,
+            }
+
+    # 0.5. E2 Structured Debug Mode Gate (Tree-sitter AST Pre-Check, trước Fast-Path & Router)
+    if student_code or compiler_error:
+        from app.services.debug_ast import analyze_cpp_debug_input
+
+        debug_diag = analyze_cpp_debug_input(raw_prompt, student_code, compiler_error)
+        if debug_diag.get("is_cpp_debug_signal"):
+            debug_q = debug_diag.get("debug_retrieval_query") or raw_prompt
+            logger.info(
+                f"[LangGraph:router_node] Bước 0.5 E2 Structured Debug Mode kích hoạt "
+                f"(issues={debug_diag.get('issue_count', 0)}, ast_ms={debug_diag.get('parse_time_ms')}ms): "
+                f"query='{debug_q[:55]}...'"
+            )
+            return {
+                "prompt": raw_prompt,
+                "intent": "course_query",
+                "direct_response": None,
+                "is_course_query": True,
+                "search_query": debug_q,
+                "last_course_query": debug_q,
+                "last_turn_intent": "course_query",
+                "is_curriculum_navigation": False,
+                "pending_navigation": None,
+                "action": None,
+                "is_debug_mode": True,
+                "ast_diagnostics": debug_diag,
+                **socratic_reset,
             }
 
     # 1. Phân loại ý định thô qua Router Machine Learning
@@ -451,6 +524,8 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "is_curriculum_navigation": False,
             "pending_navigation": None,
             "action": None,
+            **socratic_reset,
+            **debug_reset,
         }
 
     # -------------------------------------------------------------------------
@@ -465,9 +540,28 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
         and state.get("current_video_sec") is not None
     )
 
+    last_socratic_q = None if lesson_switched else state.get("last_socratic_question")
+    last_ret_status = None if lesson_switched else state.get("last_retrieval_status")
+    has_active_socratic_ctx = bool(
+        not lesson_switched
+        and prev_turn_intent == "course_query"
+        and last_ret_status == "grounded"
+        and last_socratic_q
+        and anchor_query
+    )
     is_soc_ack, ack_sim = router.is_social_acknowledgment(raw_prompt)
     is_pure_soc, soc_sim = router.is_pure_social(raw_prompt)
-    if is_soc_ack or ((not raw_clf.is_course_query) and is_pure_soc and not is_in_video_time_ref):
+    is_active_socratic_stuck = bool(
+        has_active_socratic_ctx
+        and not is_soc_ack
+        and router.is_socratic_stuck_reply(raw_prompt)[0]
+    )
+    if is_soc_ack or (
+        (not raw_clf.is_course_query)
+        and is_pure_soc
+        and not is_in_video_time_ref
+        and not is_active_socratic_stuck
+    ):
         max_social_sim = max(ack_sim, soc_sim)
         logger.info(
             f"[LangGraph:router_node] Bước 1 Social Acknowledgment Gate (Sim={max_social_sim:.3f}): "
@@ -483,7 +577,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "last_turn_intent": "chit_chat",
             "is_curriculum_navigation": False,
             "pending_navigation": None,
-            "action": None
+            "action": None,
+            **socratic_reset,
+            **debug_reset,
         }
 
     # -------------------------------------------------------------------------
@@ -526,8 +622,110 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "last_turn_intent": "course_query",
             "is_curriculum_navigation": True,
             "pending_navigation": None,
-            "action": None
+            "action": None,
+            **socratic_reset,
+            **debug_reset,
         }
+
+    # -------------------------------------------------------------------------
+    # BƯỚC 2.5: SOCRATIC REPLY GATE (E1 - NHẬN DIỆN TRẢ LỜI / BÍ CÂU HỎI GỢI MỞ)
+    # -------------------------------------------------------------------------
+    sim_sys_early = router.get_system_identity_similarity(raw_prompt)
+    prompt_words = raw_prompt.split()
+    can_check_socratic_reply = (
+        has_active_socratic_ctx
+        and (1 <= len(prompt_words) <= 20)
+        and not raw_prompt.endswith("?")
+        and not router.is_code_solicitation(raw_prompt)
+        and not router.is_pseudocode_request(raw_prompt)
+        and not is_in_video_time_ref
+        and sim_sys_early < 0.88
+    )
+    if can_check_socratic_reply:
+        is_new_long_topic = (
+            len(prompt_words) >= 4
+            and (router.has_domain_entity(raw_prompt) or _detect_student_cpp_ast(raw_prompt))
+            and not router.is_context_dependent(raw_prompt, anchor_query=anchor_query)
+            and router.compute_drift_similarity(raw_prompt, last_socratic_q) < 0.45
+        )
+        if not is_new_long_topic:
+            reply_kind: Optional[str] = None
+            is_stuck_sig, stuck_sim = router.is_socratic_stuck_reply(raw_prompt)
+            if is_stuck_sig:
+                reply_kind = "stuck"
+                logger.info(
+                    f"[LangGraph:router_node] Bước 2.5 Socratic Stuck Signature/Prototype (Sim={stuck_sim:.3f}): '{raw_prompt[:40]}'"
+                )
+            else:
+                slm_probs_soc = router._get_slm_probs(raw_prompt)
+                p_oos_soc = float(slm_probs_soc[2]) if slm_probs_soc is not None else 0.0
+                if p_oos_soc < settings.ROUTER_SOCRATIC_SLM_OOS_VETO:
+                    nli_lbl, nli_conf, off_score = router._nli_arbiter.verify_socratic_reply(
+                        last_socratic_q, raw_prompt
+                    )
+                    if (
+                        off_score >= 0.70
+                        and not router.has_domain_entity(raw_prompt)
+                        and not _detect_student_cpp_ast(raw_prompt)
+                    ):
+                        logger.info(
+                            f"[LangGraph:router_node] Bước 2.5 Chặn ngoài lề trong mạch Socratic (NLI off_topic={off_score:.3f}): '{raw_prompt[:35]}'"
+                        )
+                        return {
+                            "prompt": raw_prompt,
+                            "intent": "out_of_scope",
+                            "direct_response": OFFTOPIC_CASUAL_RESPONSES,
+                            "is_course_query": False,
+                            "search_query": None,
+                            "last_course_query": anchor_query,
+                            "last_turn_intent": "out_of_scope",
+                            "is_curriculum_navigation": False,
+                            "pending_navigation": None,
+                            "action": None,
+                            **socratic_reset,
+                            **debug_reset,
+                        }
+                    if (
+                        off_score < settings.ROUTER_SOCRATIC_OFFTOPIC_THRESHOLD
+                        and nli_lbl == "answer_attempt"
+                        and nli_conf >= settings.ROUTER_SOCRATIC_REPLY_MIN_CONF
+                    ):
+                        reply_kind = "answer_attempt"
+
+            if reply_kind is not None:
+                prev_stuck = 0 if lesson_switched else int(state.get("stuck_turns") or 0)
+                max_lvl = int(getattr(settings, "SOCRATIC_MAX_HINT_LEVEL", 3))
+                if reply_kind == "stuck":
+                    next_stuck = min(max_lvl, prev_stuck + 1)
+                else:
+                    next_stuck = min(max_lvl, prev_stuck + 1) if prev_stuck > 0 else 1
+
+                if len(prompt_words) <= 12 or reply_kind == "stuck":
+                    soc_search_q = f"{anchor_query} — {last_socratic_q}"
+                else:
+                    soc_search_q = f"{anchor_query} — {raw_prompt}"
+
+                logger.info(
+                    f"[LangGraph:router_node] Bước 2.5 Socratic Reply Gate kích hoạt: "
+                    f"kind={reply_kind}, stuck_turns={next_stuck}, hint_level={next_stuck}, reply='{raw_prompt[:35]}'"
+                )
+                return {
+                    "prompt": raw_prompt,
+                    "intent": "course_query",
+                    "direct_response": None,
+                    "is_course_query": True,
+                    "search_query": soc_search_q,
+                    "last_course_query": anchor_query,
+                    "last_turn_intent": "course_query",
+                    "is_curriculum_navigation": False,
+                    "pending_navigation": None,
+                    "action": None,
+                    "is_socratic_reply": True,
+                    "socratic_reply_kind": reply_kind,
+                    "stuck_turns": next_stuck,
+                    "hint_level": next_stuck,
+                    **debug_reset,
+                }
 
     # -------------------------------------------------------------------------
     # BƯỚC 3: PHÂN NHÁNH THEO raw_clf VÀ anchor_query (CHỐNG Ô NHIỄM NGỮ CẢNH - MỤC 5.2)
@@ -550,6 +748,34 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             else:
                 logger.info(f"[LangGraph:router_node] Bước 3 Course Query đơn lập: '{raw_prompt[:40]}...'")
 
+        # Hỗ trợ câu trả lời Socratic đầy đủ (> 20 từ) vẫn giữ được chỉ thị xác nhận đáp án đúng/sai
+        long_socratic_update = dict(socratic_reset)
+        if (
+            not lesson_switched
+            and prev_turn_intent == "course_query"
+            and last_ret_status == "grounded"
+            and bool(last_socratic_q)
+            and len(prompt_words) > 20
+            and not raw_prompt.endswith("?")
+            and not is_in_video_time_ref
+            and not router.is_code_solicitation(raw_prompt)
+            and not is_shift
+        ):
+            nli_lbl, nli_conf, off_score = router._nli_arbiter.verify_socratic_reply(
+                last_socratic_q, raw_prompt
+            )
+            if (
+                off_score < settings.ROUTER_SOCRATIC_OFFTOPIC_THRESHOLD
+                and nli_lbl == "answer_attempt"
+                and nli_conf >= settings.ROUTER_SOCRATIC_REPLY_MIN_CONF
+            ):
+                long_socratic_update = {
+                    "is_socratic_reply": True,
+                    "socratic_reply_kind": "answer_attempt",
+                    "stuck_turns": 1,
+                    "hint_level": 1,
+                }
+
         return {
             "prompt": raw_prompt,
             "intent": "course_query",
@@ -560,7 +786,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "last_turn_intent": "course_query",
             "is_curriculum_navigation": False,
             "pending_navigation": None,
-            "action": None
+            "action": None,
+            **long_socratic_update,
+            **debug_reset,
         }
     else:
         # raw_clf.is_course_query == False
@@ -586,7 +814,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                     "last_turn_intent": "course_query",
                     "is_curriculum_navigation": False,
                     "pending_navigation": None,
-                    "action": None
+                    "action": None,
+                    **socratic_reset,
+                    **debug_reset,
                 }
             else:
                 non_course_clf = classification
@@ -612,7 +842,7 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
         # Bước 3b: In-Video Temporal & 2-Slot Section-Seeking NLI Gate
         # Cứu câu hỏi mốc/đoạn video thiếu từ khóa C++ ("phút thứ 6...", "khoảng phút bao nhiêu thì nói về lý thuyết")
         # đồng thời chặn câu thể thao/đời sống và bảo vệ danh tính/xã giao (sim_sys < 0.88, not is_soc_ack, not is_pure_soc).
-        sim_sys = router.get_system_identity_similarity(raw_prompt)
+        sim_sys = sim_sys_early
         is_section_seeking = (
             curr_svc.is_video_section_seeking_query(raw_prompt)
             and not is_curriculum_nav
@@ -653,7 +883,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
                         "last_turn_intent": "course_query",
                         "is_curriculum_navigation": False,
                         "pending_navigation": None,
-                        "action": None
+                        "action": None,
+                        **socratic_reset,
+                        **debug_reset,
                     }
 
         logger.info(f"[LangGraph:router_node] Bước 3 Non-course classification ({non_course_clf.intent}): '{raw_prompt[:35]}...'")
@@ -667,7 +899,9 @@ async def router_node(state: AgentState) -> Dict[str, Any]:
             "last_turn_intent": non_course_clf.intent,
             "is_curriculum_navigation": False,
             "pending_navigation": None,
-            "action": None
+            "action": None,
+            **socratic_reset,
+            **debug_reset,
         }
 
 
@@ -750,6 +984,49 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
         except Exception as e:
             logger.error(f"[LangGraph:retrieval_node] Lỗi truy xuất Qdrant/RAG khi tìm lộ trình: {e}")
             retrieval_res = RetrievalResult(chunks=[], status="coverage_gap")
+    elif state.get("is_debug_mode"):
+        # E2 Structured Debug Mode: Truy xuất trực tiếp bằng debug_retrieval_query cô đọng, tránh loãng vector vì code thô
+        try:
+            retrieval_res: RetrievalResult = await retrieval_service.hybrid_search(
+                query_text=search_query,
+                course_id=state["course_id"],
+                current_lesson_seq=state["lesson_seq"],
+                top_candidates=settings.DEFAULT_TOP_CANDIDATES,
+                final_top_k=settings.DEFAULT_FINAL_TOP_K,
+                is_curriculum_navigation=False,
+                is_continuation_turn=False,
+                current_video_sec=effective_video_sec,
+            )
+        except Exception as e:
+            logger.error(f"[LangGraph:retrieval_node] Lỗi truy xuất Qdrant cho E2 Debug Mode: {e}")
+            retrieval_res = RetrievalResult(chunks=[], status="coverage_gap")
+
+        if retrieval_res.status == "coverage_gap":
+            diag = state.get("ast_diagnostics") or {}
+            concepts = [str(c) for c in (diag.get("detected_concepts") or []) if c]
+            les_obj = c_svc.get_lesson_by_seq(
+                state["lesson_seq"],
+                course_id=state.get("course_id"),
+            )
+            les_title = (les_obj or {}).get("title", "")
+            fallback_parts = [p for p in [les_title, ", ".join(concepts[:3])] if p]
+            if fallback_parts:
+                fallback_debug_q = " — ".join(fallback_parts)[:200]
+                try:
+                    fb_debug_res: RetrievalResult = await retrieval_service.hybrid_search(
+                        query_text=fallback_debug_q,
+                        course_id=state["course_id"],
+                        current_lesson_seq=state["lesson_seq"],
+                        top_candidates=settings.DEFAULT_TOP_CANDIDATES,
+                        final_top_k=settings.DEFAULT_FINAL_TOP_K,
+                        is_curriculum_navigation=False,
+                        is_continuation_turn=False,
+                        current_video_sec=effective_video_sec,
+                    )
+                    if fb_debug_res.status == "grounded":
+                        retrieval_res = fb_debug_res
+                except Exception as fb_err:
+                    logger.warning(f"[LangGraph:retrieval_node] Lỗi fallback Debug Mode: {fb_err}")
     else:
         router = get_intent_router()
         is_pure_followup = (
@@ -758,12 +1035,21 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
             and (not router.has_domain_entity(raw_prompt))
             and (time_ref is None)
         )
-        if is_pure_followup:
+        is_socratic_short_reply = bool(
+            state.get("is_socratic_reply")
+            and search_query
+            and search_query != raw_prompt
+            and (len(raw_prompt.split()) <= 12 or state.get("socratic_reply_kind") == "stuck")
+        )
+        if is_pure_followup or is_socratic_short_reply:
             if effective_video_sec is None:
                 s_time_ref = c_svc.extract_video_time_reference(search_query)
+                should_inherit_ts = (
+                    (s_time_ref is not None and s_time_ref.get("kind") == "deictic_current")
+                    or is_socratic_short_reply
+                )
                 if (
-                    s_time_ref is not None
-                    and s_time_ref.get("kind") == "deictic_current"
+                    should_inherit_ts
                     and state.get("last_video_sec") is not None
                     and not isinstance(state.get("last_video_sec"), bool)
                     and state.get("last_lesson_seq") == state.get("lesson_seq")
@@ -771,7 +1057,7 @@ async def retrieval_node(state: AgentState) -> Dict[str, Any]:
                     effective_video_sec = int(state["last_video_sec"])
                     inherited_video_sec = effective_video_sec
                     logger.info(
-                        f"[LangGraph:retrieval_node] Follow-up kế thừa neo thời gian: "
+                        f"[LangGraph:retrieval_node] Follow-up/Socratic kế thừa neo thời gian: "
                         f"inherited_video_sec={inherited_video_sec}s (Bài {state.get('lesson_seq')})"
                     )
             try:
@@ -1494,6 +1780,16 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
 {raw_prompt}{context_linked_line}{chapters_block}
 
 [LƯU Ý LÀM RÕ MỐC THỜI GIAN VIDEO]: Trình phát hiện chưa cung cấp mốc giây đang xem và chưa có neo thời gian từ lượt trước. Hãy dựa vào [MỤC LỤC PHÂN ĐOẠN VIDEO BÀI HIỆN TẠI] ở trên để hỏi lại học viên đang hỏi mốc thời gian hoặc phân đoạn nào, tuyệt đối KHÔNG tự đoán mốc 00:00."""
+        elif state.get("is_debug_mode") and state.get("ast_diagnostics"):
+            active_system_prompt = SOCRATIC_GROUNDED_PROMPT
+            les_obj = c_svc.get_lesson_by_seq(cur_seq, course_id=state.get("course_id")) if cur_seq is not None else None
+            les_title = (les_obj or {}).get("title") or f"Bài {state['lesson_seq']}"
+            user_message_content = f"""[CÂU HỎI DEBUG CỦA HỌC VIÊN]
+{raw_prompt}{context_linked_line}
+
+[NGỮ CẢNH BÀI HỌC & PHẠM VI DEBUG]
+- Khóa học: {state['course_id']} | Bài học hiện tại: {les_title}.
+- Lưu ý: Không tìm thấy trích đoạn video/code trùng khớp trực tiếp trong Qdrant cho lỗi cụ thể này; tuyệt đối KHÔNG bịa thẻ <timestamp>. Hãy bám sát hoàn toàn [MÃ NGUỒN C++ DO HỌC VIÊN GỬI ĐỂ DEBUG] và [KẾT QUẢ TIỀN KIỂM TREE-SITTER C++ AST] bên dưới để hướng dẫn Socratic."""
         else:
             active_system_prompt = COVERAGE_GAP_PROMPT
             user_message_content = f"""[CÂU HỎI CỦA HỌC VIÊN]
@@ -1554,6 +1850,7 @@ async def crag_grader_node(state: AgentState) -> Dict[str, Any]:
         "last_lesson_seq": new_last_lesson_seq,
         "prev_video_sec": prev_last_video_sec,
         "prev_lesson_seq": prev_last_lesson_seq,
+        "last_retrieval_status": retrieval_status,
     }
 
 
@@ -1606,6 +1903,40 @@ def _strip_timestamp_tags_plain(text: str) -> str:
                 work = work[:start_idx]
                 break
     return work
+
+
+def _extract_last_socratic_question(assistant_text: str) -> Optional[str]:
+    """
+    Trích xuất câu hỏi gợi mở Socratic cuối cùng từ phản hồi của trợ giảng (Zero Regex).
+    Tự động bỏ phần footer từ biểu tượng '📍' trở xuống và toàn bộ thẻ <timestamp>.
+    """
+    if not assistant_text or "?" not in assistant_text:
+        return None
+    work = assistant_text
+    pin_idx = work.find("📍")
+    if pin_idx != -1:
+        work = work[:pin_idx]
+    work = _strip_timestamp_tags_plain(work)
+    flat = " ".join(work.split())
+    q_idx = flat.rfind("?")
+    if q_idx == -1:
+        return None
+
+    start_idx = 0
+    for idx in range(q_idx - 1, -1, -1):
+        ch = flat[idx]
+        if ch in (".", "!", "?") and (idx + 1 < q_idx and flat[idx + 1].isspace()):
+            start_idx = idx + 1
+            break
+
+    candidate = flat[start_idx : q_idx + 1].strip()
+    while candidate and candidate[0] in ("-", "*", "#", "•", ">", " "):
+        candidate = candidate[1:].strip()
+    if len(candidate) < 12:
+        return None
+    if len(candidate) > 240:
+        candidate = candidate[-240:].lstrip()
+    return candidate
 
 
 def _strip_leaked_video_source_brackets(line: str) -> str:
@@ -2211,7 +2542,12 @@ async def context_assembly_node(state: AgentState) -> Dict[str, Any]:
     sliding_history: List[Dict[str, str]] = []
     accumulated_chars = 0
 
-    if not (is_temporal_shift or is_out_of_lesson_or_nav):
+    is_socratic_reply = bool(state.get("is_socratic_reply", False))
+    socratic_reply_kind = state.get("socratic_reply_kind")
+    hint_level = int(state.get("hint_level") or 0)
+    last_socratic_q = (state.get("last_socratic_question") or "").strip()
+
+    if is_socratic_reply or not (is_temporal_shift or is_out_of_lesson_or_nav):
         # Duyệt ngược từ tin nhắn mới nhất về cũ nhất trong cửa sổ trượt
         for idx_from_end, msg in enumerate(reversed(raw_sliding_history)):
             content = msg.get("content", "")
@@ -2270,10 +2606,15 @@ async def context_assembly_node(state: AgentState) -> Dict[str, Any]:
             f"[BỐI CẢNH TIẾN TRÌNH THẢO LUẬN TRƯỚC ĐÓ CỦA HỌC VIÊN]:\n{conv_summary}"
         )
 
+    is_debug_mode = bool(state.get("is_debug_mode", False))
+    ast_diag = state.get("ast_diagnostics") if is_debug_mode else None
+
     # Dynamic Academic Glossary Injection (Mục 4.2): Khóa không gian sinh từ của LLM theo chuẩn đại học
     # Loại trừ các khối mục lục phụ trợ / danh mục lộ trình để không tiêm nhầm thuật ngữ của mốc/bài khác
     is_nav_only_turn = bool(state.get("is_curriculum_navigation", False)) and state.get("retrieval_status") == "out_of_lesson"
     glossary_lookup_text = "" if is_nav_only_turn else _extract_glossary_lookup_text(user_message_content, raw_prompt)
+    if ast_diag and ast_diag.get("detected_concepts"):
+        glossary_lookup_text = f"{glossary_lookup_text} {' '.join(str(c) for c in ast_diag['detected_concepts'])}".strip()
     glossary_ext = get_academic_glossary_prompt_extension(glossary_lookup_text) if glossary_lookup_text else ""
     if glossary_ext:
         dynamic_user_extensions.append(glossary_ext.strip())
@@ -2326,6 +2667,104 @@ async def context_assembly_node(state: AgentState) -> Dict[str, Any]:
                 "trích dẫn thẻ `<timestamp>` hợp lệ và kết thúc bằng ĐÚNG 1 câu hỏi Socratic có dấu `?`."
             )
 
+    # E1 (+ E3 Nấc 2): Chỉ thị phản hồi đáp án Socratic & Leo thang gợi ý 3 nấc (giữ messages[0] tĩnh 100%)
+    if is_socratic_reply and not is_out_of_lesson_or_nav:
+        lvl = max(1, min(int(getattr(settings, "SOCRATIC_MAX_HINT_LEVEL", 3)), hint_level or 1))
+        if socratic_reply_kind == "stuck":
+            if lvl == 1:
+                escalation_rule = (
+                    "Học viên đang BÍ / chưa nghĩ ra ở Nấc 1. Hãy động viên ngắn 1 câu, "
+                    "gợi ý ở MỨC KHÁI NIỆM / NGUYÊN LÝ CỐT LÕI (2 câu súc tích dựa theo ngữ cảnh bài học hoặc lỗi vừa thảo luận) "
+                    "và kết thúc bằng 1 câu hỏi dẫn hướng đơn giản hơn (`?`)."
+                )
+            elif lvl == 2:
+                escalation_rule = (
+                    "Học viên đang BÍ ở Nấc 2. BẮT BUỘC mở đầu bằng MỘT bảng Markdown vết biến "
+                    "(Variable Trace Table gồm 3 dòng mẫu đầu theo dạng `| Bước | Biến | Giá trị / Trạng thái |` "
+                    "và dòng cuối để `???` cho bài vòng lặp/mảng/con trỏ/đệ quy) HOẶC một khung code/mã giả 2–3 dòng có `// TODO` "
+                    "(cho bài cú pháp/OOP/debug), rồi kết thúc bằng ĐÚNG 1 câu hỏi mời học viên điền nốt `???` hoặc phần `// TODO` (`?`)."
+                )
+            else:
+                escalation_rule = (
+                    "Học viên vẫn KẸT tới Nấc 3. BẮT BUỘC CHỈ ĐÍCH DANH biểu thức, điều kiện dừng hoặc dòng logic trọng tâm cần sửa "
+                    "(tối đa 1–2 dòng cú pháp ngắn kèm `// TODO`), giải thích lý do trong 2 câu súc tích, "
+                    "TUYỆT ĐỐI CẤM viết `#include`, `using namespace std;`, `int main()`, `return 0;`, "
+                    "và kết thúc bằng 1 câu hỏi xác nhận học viên đã nắm cách hoàn thiện chưa (`?`)."
+                )
+        else:
+            if lvl == 1:
+                escalation_rule = (
+                    "Nếu học viên trả lời ĐÚNG: xác nhận rõ điểm đúng (ĐƯỢC PHÉP mở đầu bằng \"Đúng rồi!\" / \"Chính xác!\" "
+                    "cho chính câu trả lời học viên vừa nhập ở lượt này), củng cố ngắn bản chất trong 1–2 câu và đặt 1 câu hỏi Socratic MỚI (`?`) nâng sâu hơn. "
+                    "Nếu học viên trả lời CHƯA ĐÚNG: giải thích nhẹ nhàng chỗ nhầm ở MỨC KHÁI NIỆM / NGUYÊN LÝ CỐT LÕI (2–3 câu) "
+                    "và kết thúc bằng 1 câu hỏi dẫn hướng đơn giản hơn (`?`)."
+                )
+            elif lvl == 2:
+                escalation_rule = (
+                    "Nếu học viên trả lời ĐÚNG: xác nhận rõ điểm đúng, chốt bản chất trong 1–2 câu và đặt 1 câu hỏi Socratic MỚI (`?`). "
+                    "Nếu học viên vẫn CHƯA ĐÚNG ở Nấc 2: trình bày MỘT **Bảng vết biến từng bước (Variable Trace Table gồm tối đa 3–4 bước đầu, chừa trống bước cuối `???`)** "
+                    "cho bài toán vòng lặp/mảng/con trỏ/đệ quy HOẶC một **khung mã giả / skeleton 2–3 dòng có `// TODO`** cho bài cú pháp/OOP, "
+                    "rồi kết thúc bằng ĐÚNG 1 câu hỏi yêu cầu học viên tự điền bước còn trống (`?`)."
+                )
+            else:
+                escalation_rule = (
+                    "Nếu học viên trả lời ĐÚNG: xác nhận rõ điểm đúng, chốt ngắn gọn và đặt 1 câu hỏi kiểm tra vận dụng (`?`). "
+                    "Nếu học viên vẫn KẸT tới Nấc 3: CHỈ ĐÍCH DANH biểu thức, điều kiện dừng hoặc điểm logic trọng tâm cần chú ý "
+                    "(tối đa 1–2 dòng cú pháp ngắn kèm `// TODO`), giải thích lý do rõ ràng, TUYỆT ĐỐI CẤM viết `#include`, `using namespace std;`, `int main()`, `return 0;`, "
+                    "và kết thúc bằng 1 câu hỏi xác nhận học viên đã nắm cách hoàn thiện chưa (`?`)."
+                )
+
+        dynamic_user_extensions.append(
+            f"[CHỈ THỊ PHẢN HỒI ĐÁP ÁN SOCRATIC — CẤP ĐỘ {lvl}/3]:\n"
+            f"- Câu hỏi gợi mở ở lượt trước: \"{last_socratic_q}\"\n"
+            f"- Phản hồi của học viên vừa nhập ({socratic_reply_kind or 'answer_attempt'}): \"{raw_prompt}\"\n"
+            f"- Lưu ý tách bạch quy tắc nguồn: CHỈ xác nhận đúng/sai cho [Phản hồi của học viên] ở trên; vẫn TUYỆT ĐỐI CẤM gán thông tin chỉ nằm trong [NGỮ CẢNH BÀI GIẢNG] là lời của học viên.\n"
+            "- Chống lặp lịch sử: TUYỆT ĐỐI KHÔNG lặp lại nguyên văn câu giải thích của lượt trước và KHÔNG viết dấu `...` bỏ lửng; PHẢI đưa ra gợi ý MỚI sâu hơn theo đúng cấp độ hiện tại.\n"
+            f"- Hướng dẫn phản hồi: {escalation_rule}"
+        )
+
+    # E2: Structured Debug Mode & Tree-sitter C++ AST Diagnostics Injection (giữ messages[0] tĩnh 100%)
+    if is_debug_mode and ast_diag:
+        debug_sections: List[str] = []
+        numbered_code = (ast_diag.get("numbered_code") or "").strip()
+        if numbered_code:
+            debug_sections.append(
+                "[MÃ NGUỒN C++ DO HỌC VIÊN GỬI ĐỂ DEBUG (ĐÁNH SỐ DÒNG)]\n"
+                f"```cpp\n{numbered_code}\n```"
+            )
+        raw_compiler_err = normalize_user_input(state.get("compiler_error") or "", preserve_newlines=True)
+        if raw_compiler_err:
+            if len(raw_compiler_err) > 600:
+                raw_compiler_err = raw_compiler_err[:600].rstrip() + "..."
+            debug_sections.append(f"[THÔNG BÁO LỖI TRÌNH BIÊN DỊCH]\n{raw_compiler_err}")
+
+        issues = ast_diag.get("issues") or []
+        parse_ms = ast_diag.get("parse_time_ms", 0.0)
+        concepts = ast_diag.get("detected_concepts") or []
+        if issues:
+            issue_lines = [
+                f"- Dòng {it.get('line', '?')}, cột {it.get('col', '?')} [{it.get('kind', 'ast')}]: {it.get('message', '')}"
+                for it in issues
+            ]
+        else:
+            issue_lines = [
+                "- Không phát hiện lỗi cú pháp AST — hãy tập trung kiểm tra lỗi logic, điều kiện biên hoặc thuật toán."
+            ]
+        if concepts:
+            issue_lines.append(f"- Cấu trúc C++ nhận diện từ AST: {', '.join(str(c) for c in concepts)}")
+        debug_sections.append(
+            f"[KẾT QUẢ TIỀN KIỂM TREE-SITTER C++ AST ({parse_ms}ms)]\n" + "\n".join(issue_lines)
+        )
+        debug_sections.append(
+            "[CHỈ THỊ SƯ PHẠM CHẾ ĐỘ DEBUG SOCRATIC (E2)]:\n"
+            "- Dựa chính xác vào số dòng trong [MÃ NGUỒN C++ DO HỌC VIÊN GỬI ĐỂ DEBUG] và [KẾT QUẢ TIỀN KIỂM TREE-SITTER C++ AST] (không tự đoán sai số dòng).\n"
+            "- Khoanh vùng đúng nguyên nhân gốc trong 2–3 câu ngắn gọn, liên hệ kiến thức bài học nếu có trong ngữ cảnh.\n"
+            "- TUYỆT ĐỐI CẤM viết lại toàn bộ chương trình sửa sẵn (`#include`, `using namespace std;`, `int main()`, `return 0;`); "
+            "chỉ gợi mở tối đa 1–2 dòng cú pháp hoặc bảng trace biến gọn.\n"
+            "- Kết thúc bằng ĐÚNG 1 câu hỏi Socratic (`?`) giúp học viên tự sửa lỗi."
+        )
+        dynamic_user_extensions.append("\n\n".join(debug_sections))
+
     # Pedagogical Soft Nudge: Khích lệ tự suy luận ngắn gọn khi phiên kéo dài liên tục (CẤM tự sinh code mẫu dài & giữ bắt buộc dấu '?')
     if turn_count > settings.SOFT_NUDGE_TURN_TRIGGER:
         dynamic_user_extensions.append(
@@ -2336,7 +2775,9 @@ async def context_assembly_node(state: AgentState) -> Dict[str, Any]:
             "KHÔNG kết thúc bằng câu xã giao cảm thán (`nhé!`)."
         )
     elif (
-        not is_out_of_lesson_or_nav
+        not is_debug_mode
+        and not is_socratic_reply
+        and not is_out_of_lesson_or_nav
         and not is_temporal_shift
         and any(
             tag in user_message_content
@@ -2448,7 +2889,8 @@ def commit_assistant_turn(
     user_prompt: str,
     assistant_response: str,
     current_lesson_seq: Optional[int] = None,
-    last_course_query: Optional[str] = None
+    last_course_query: Optional[str] = None,
+    socratic_question_source: Optional[str] = None,
 ) -> None:
     """
     Lưu vết cặp tin nhắn (User + Assistant) vào StateGraph Checkpointer theo thread_id.
@@ -2496,6 +2938,22 @@ def commit_assistant_turn(
     elif "last_course_query" in current_values and current_values["last_course_query"] is not None:
         update_payload["last_course_query"] = current_values["last_course_query"]
 
+    was_grounded_course = (
+        current_values.get("last_turn_intent") == "course_query"
+        and current_values.get("retrieval_status") == "grounded"
+    )
+    if was_grounded_course:
+        q_source = socratic_question_source if socratic_question_source is not None else assistant_response
+        update_payload["last_socratic_question"] = _extract_last_socratic_question(q_source)
+        update_payload["last_retrieval_status"] = "grounded"
+    else:
+        update_payload["last_socratic_question"] = None
+        update_payload["last_retrieval_status"] = current_values.get("retrieval_status")
+        update_payload["stuck_turns"] = 0
+        update_payload["hint_level"] = 0
+        update_payload["is_socratic_reply"] = False
+        update_payload["socratic_reply_kind"] = None
+
     graph.update_state(config, update_payload)
     logger.info(f"[LangGraph:Checkpointer] Đã lưu snapshot Turn {current_turn} cho Session '{session_id}' ({len(history)} messages).")
 
@@ -2525,6 +2983,16 @@ def reset_session_state(session_id: str) -> None:
         "inherited_video_sec": None,
         "missing_deictic_sec": False,
         "is_overview_query": False,
+        "last_socratic_question": None,
+        "last_retrieval_status": None,
+        "is_socratic_reply": False,
+        "socratic_reply_kind": None,
+        "stuck_turns": 0,
+        "hint_level": 0,
+        "student_code": None,
+        "compiler_error": None,
+        "is_debug_mode": False,
+        "ast_diagnostics": None,
     })
     # Đồng bộ đặt lại lịch sử tần suất trong Rate Limiter
     get_session_rate_limiter().reset_session(session_id)

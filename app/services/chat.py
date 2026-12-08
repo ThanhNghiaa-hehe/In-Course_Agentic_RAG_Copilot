@@ -5,7 +5,7 @@ import uuid
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import AsyncGenerator, Dict, Any, List, Optional, Tuple
+from typing import AsyncGenerator, Dict, Any, List, Optional, Sequence, Tuple
 from markdown_it import MarkdownIt
 from openai import AsyncOpenAI
 
@@ -1248,6 +1248,34 @@ def is_echo_only_prose(prose: str, user_prompt: Optional[str]) -> bool:
     return overlap >= 0.60
 
 
+def is_repeated_or_truncated_socratic_prose(
+    text: str,
+    prior_assistant_texts: Sequence[str],
+) -> bool:
+    """
+    Phát hiện phản hồi E1 bị cắt cụt dấu ba chấm ('...' / '…') do nhại lịch sử đã nén
+    hoặc lặp lại gần nguyên văn câu trả lời trước của trợ giảng (Zero Regex).
+    """
+    prose = _strip_forbidden_closing_sentences(
+        extract_prose_outside_code_and_footer(text or "")
+    ).strip()
+    if not prose:
+        return False
+    if prose.endswith("...") or prose.endswith("…"):
+        return True
+    if len(prose) < 280 and prior_assistant_texts:
+        cur_tokens = set(_tokenize_words_simple(prose))
+        if len(cur_tokens) >= 6:
+            for prev_txt in list(prior_assistant_texts)[-3:]:
+                prev_prose = _strip_forbidden_closing_sentences(
+                    extract_prose_outside_code_and_footer(prev_txt or "")
+                ).strip()
+                prev_tokens = set(_tokenize_words_simple(prev_prose))
+                if prev_tokens and (len(cur_tokens & prev_tokens) / max(1, len(cur_tokens))) >= 0.78:
+                    return True
+    return False
+
+
 def _is_bare_timestamp_line(line_text: str) -> bool:
     """Kiểm tra một dòng chỉ gồm các thẻ <timestamp ...>...</timestamp> và ký tự phân tách '|'/khoảng trắng."""
     if not line_text or "<timestamp" not in line_text.lower():
@@ -1312,7 +1340,7 @@ def has_trailing_socratic_question(
     window_chars: int = 320,
     user_prompt: Optional[str] = None,
 ) -> bool:
-    """Kiểm tra phần văn xuôi cuối (sau khi loại bỏ câu sáo rỗng & câu nhại) có dấu hỏi Socratic '?' hay không."""
+    """Kiểm tra phần văn xuôi cuối (sau khi loại bỏ câu sáo rỗng & câu nhại) có kết thúc bằng dấu hỏi Socratic '?' hay không."""
     prose = extract_prose_outside_code_and_footer(text)
     if not prose:
         return False
@@ -1321,8 +1349,8 @@ def has_trailing_socratic_question(
         return False
     if user_prompt and is_echo_only_prose(cleaned_prose, user_prompt):
         return False
-    tail = cleaned_prose[-window_chars:] if len(cleaned_prose) > window_chars else cleaned_prose
-    return "?" in tail
+    _ = window_chars
+    return cleaned_prose.rstrip().endswith("?")
 
 
 def build_socratic_closing_question(
@@ -1335,6 +1363,9 @@ def build_socratic_closing_question(
     lesson_seq: Optional[int] = None,
     target_lesson_seq: Optional[int] = None,
     has_code_block: bool = False,
+    is_socratic_reply: bool = False,
+    socratic_reply_kind: Optional[str] = None,
+    hint_level: int = 0,
 ) -> str:
     """
     Sinh câu hỏi kết thúc Socratic chuẩn mực khi LLM 7B kết thúc câu trả lời bằng câu trần thuật.
@@ -1357,6 +1388,22 @@ def build_socratic_closing_question(
         return (
             f"Trong các phần kiến thức của {les_ref}, bạn muốn đi sâu vào "
             "khái niệm nền tảng hay ví dụ cài đặt nào trước?"
+        )
+    if is_socratic_reply:
+        _ = socratic_reply_kind
+        if hint_level >= 3:
+            return (
+                "Dựa vào điểm logic trọng tâm vừa chỉ ra ở trên, "
+                "bạn thấy cần chỉnh sửa biểu thức hoặc điều kiện nào trước tiên?"
+            )
+        if hint_level == 2:
+            return (
+                "Dựa vào bảng vết biến hoặc khung gợi ý trên, "
+                "bạn thử điền tiếp bước còn trống (??? / // TODO) xem kết quả ra sao?"
+            )
+        return (
+            "Theo gợi ý nguyên lý ở trên, "
+            "bạn thử nêu bước xử lý đầu tiên cần thực hiện là gì?"
         )
     if is_code_solicitation or has_code_block:
         return (
@@ -1832,11 +1879,12 @@ class StreamingOutputPipeline:
         forbid_video_opening: bool = False,
         user_prompt: Optional[str] = None,
         hold_footer_until_flush: bool = False,
+        is_socratic_reply: bool = False,
     ):
         self.user_prompt = user_prompt
         self.artifact_sanitizer = StreamingInternalArtifactSanitizer(
             forbid_video_opening=forbid_video_opening,
-            strip_false_attribution=not _is_analogy_verification_query_text(user_prompt),
+            strip_false_attribution=not (_is_analogy_verification_query_text(user_prompt) or is_socratic_reply),
         )
         self.ts_sanitizer = StreamingTimestampSanitizer(
             valid_secs=valid_secs if valid_secs is not None else set()
@@ -1973,6 +2021,18 @@ class ChatService:
         # 1. Quản lý Session ID chuẩn hóa & Chuẩn hóa đầu vào người dùng tại cửa ngõ
         session_id = request.session_id or f"session_{uuid.uuid4().hex[:12]}"
         clean_prompt = normalize_user_input(request.prompt)
+        clean_student_code = (
+            normalize_user_input(request.student_code, preserve_newlines=True)
+            if getattr(request, "student_code", None)
+            else None
+        )
+        clean_compiler_error = (
+            normalize_user_input(request.compiler_error, preserve_newlines=True)
+            if getattr(request, "compiler_error", None)
+            else None
+        )
+        if not clean_prompt and (clean_student_code or clean_compiler_error):
+            clean_prompt = "Giúp mình kiểm tra lỗi trong đoạn code C++ này theo kiến thức bài học."
         config = {"configurable": {"thread_id": session_id}}
 
         current_video_sec = getattr(request, "current_video_sec", None)
@@ -1985,6 +2045,10 @@ class ChatService:
             "course_id": request.course_id,
             "lesson_seq": request.lesson_seq,
             "current_video_sec": current_video_sec,
+            "student_code": clean_student_code or None,
+            "compiler_error": clean_compiler_error or None,
+            "is_debug_mode": False,
+            "ast_diagnostics": None,
             "intent": "course_query",
             "direct_response": None,
             "is_course_query": True,
@@ -2000,7 +2064,10 @@ class ChatService:
             "sources": [],
             "system_prompt": "",
             "user_message_content": "",
-            "assembled_messages": []
+            "assembled_messages": [],
+            "is_socratic_reply": False,
+            "socratic_reply_kind": None,
+            "hint_level": 0,
         }
 
         # Khởi chạy chu trình điều phối Agentic RAG qua LangGraph StateGraph có Checkpointer
@@ -2115,6 +2182,18 @@ class ChatService:
         ]
         auto_seek_sec = None
 
+        raw_ast_diag = final_state.get("ast_diagnostics")
+        public_ast_diag: Optional[Dict[str, Any]] = None
+        if final_state.get("is_debug_mode") and isinstance(raw_ast_diag, dict):
+            public_ast_diag = {
+                "has_syntax_error": bool(raw_ast_diag.get("has_syntax_error", False)),
+                "issue_count": int(raw_ast_diag.get("issue_count", 0) or 0),
+                "issues": list(raw_ast_diag.get("issues") or []),
+                "detected_concepts": list(raw_ast_diag.get("detected_concepts") or []),
+                "parse_time_ms": float(raw_ast_diag.get("parse_time_ms", 0.0) or 0.0),
+                "code_line_count": int(raw_ast_diag.get("code_line_count", 0) or 0),
+            }
+
         meta_event = StreamMetadataEvent(
             session_id=session_id,
             turn_count=turn_count,
@@ -2133,6 +2212,10 @@ class ChatService:
             curriculum_matched_seq=final_state.get("curriculum_matched_seq"),
             scoring_source=final_state.get("scoring_source"),
             skip_nav_rerank=bool(final_state.get("skip_nav_rerank", False)),
+            is_socratic_reply=bool(final_state.get("is_socratic_reply", False)),
+            hint_level=int(final_state.get("hint_level", 0) or 0),
+            is_debug_mode=bool(final_state.get("is_debug_mode", False)),
+            ast_diagnostics=public_ast_diag,
         )
         yield {
             "event": "metadata",
@@ -2178,6 +2261,9 @@ class ChatService:
                 is_overview_turn = bool(final_state.get("is_overview_query", False))
             else:
                 is_overview_turn = self.curriculum_service.is_overview_query(clean_prompt)
+            is_socratic_turn = bool(final_state.get("is_socratic_reply", False))
+            socratic_kind_turn = final_state.get("socratic_reply_kind")
+            hint_level_turn = int(final_state.get("hint_level", 0) or 0)
             fallback_socratic_q = build_socratic_closing_question(
                 retrieval_status=retrieval_status,
                 is_curriculum_navigation=is_nav_turn,
@@ -2186,6 +2272,9 @@ class ChatService:
                 missing_deictic_sec=bool(final_state.get("missing_deictic_sec", False)),
                 lesson_seq=request.lesson_seq,
                 target_lesson_seq=final_state.get("target_lesson_seq"),
+                is_socratic_reply=is_socratic_turn,
+                socratic_reply_kind=socratic_kind_turn,
+                hint_level=hint_level_turn,
             )
             pipeline = StreamingOutputPipeline(
                 valid_secs=valid_secs,
@@ -2193,6 +2282,7 @@ class ChatService:
                 forbid_video_opening=(retrieval_status == "out_of_lesson" or is_nav_turn),
                 user_prompt=clean_prompt,
                 hold_footer_until_flush=True,
+                is_socratic_reply=is_socratic_turn,
             )
 
             async for chunk in stream_response:
@@ -2212,25 +2302,62 @@ class ChatService:
                     "data": json.dumps({"content": s_tok})
                 }
 
-            # PC-04 Echo-Only Corrective Continuation (chạy tối đa 1 lượt nối tiếp qua CÙNG pipeline)
+            # PC-04 Echo-Only & E1 Repetition/Truncation Corrective Continuation
+            prior_assistant_texts = [
+                str(m.get("content", "") or "")
+                for m in (final_state.get("messages") or [])
+                if m.get("role") == "assistant"
+            ]
+            needs_echo_fix = pipeline.is_echo_only_prose(clean_prompt)
+            needs_socratic_escalation_fix = (
+                (not needs_echo_fix)
+                and is_socratic_turn
+                and is_repeated_or_truncated_socratic_prose(full_assistant_response, prior_assistant_texts)
+            )
             echo_continuation_failed = False
             if (
                 retrieval_status == "grounded"
                 and final_state.get("retrieved_chunks")
-                and pipeline.is_echo_only_prose(clean_prompt)
+                and (needs_echo_fix or needs_socratic_escalation_fix)
             ):
+                if needs_echo_fix:
+                    cont_instruction = (
+                        "[CHỈ THỊ SỬA LỖI]: Câu trên mới chỉ lặp lại câu hỏi của học viên. "
+                        "Hãy đánh giá rõ đúng hay chưa đúng, giải thích bản chất kỹ thuật C++ "
+                        "trong 2–3 câu dựa trên ngữ cảnh bài giảng, và kết thúc bằng 1 câu hỏi "
+                        "Socratic MỚI có dấu ?. CẤM chào hỏi, CẤM tự sinh thẻ timestamp."
+                    )
+                else:
+                    eff_lvl = max(1, hint_level_turn or 1)
+                    if eff_lvl == 2:
+                        cont_instruction = (
+                            "[CHỈ THỊ SỬA LỖI LEO THANG CẤP ĐỘ 2]: Câu trên lặp lại lời lượt cũ hoặc bị bỏ lửng dấu `...`. "
+                            "BẮT BUỘC bổ sung NGAY MỘT bảng Markdown vết biến gồm 3 dòng mẫu "
+                            "(`| Bước | Biến | Trạng thái |` và dòng cuối để `???`) HOẶC một khung gợi ý 2–3 dòng có `// TODO` "
+                            "cho chính bài toán đang thảo luận; TUYỆT ĐỐI CẤM lặp lại câu cũ, CẤM kết thúc bằng `...`, "
+                            "CẤM `#include` / `int main()`, và kết thúc bằng ĐÚNG 1 câu hỏi mời học viên điền nốt `???` hoặc `// TODO` (`?`). "
+                            "CẤM chào hỏi, CẤM tự sinh thẻ timestamp."
+                        )
+                    elif eff_lvl >= 3:
+                        cont_instruction = (
+                            "[CHỈ THỊ SỬA LỖI LEO THANG CẤP ĐỘ 3]: Câu trên lặp lại lời lượt cũ hoặc bị bỏ lửng dấu `...`. "
+                            "BẮT BUỘC CHỈ ĐÍCH DANH điều kiện, biểu thức hoặc dòng logic trọng tâm cần sửa "
+                            "(tối đa 1–2 dòng cú pháp ngắn kèm `// TODO`), giải thích lý do trong 2 câu mới hoàn toàn; "
+                            "TUYỆT ĐỐI CẤM lặp lại câu cũ, CẤM `...`, CẤM `#include` / `int main()` / `return 0;`, "
+                            "và kết thúc bằng 1 câu hỏi xác nhận học viên đã rõ cách sửa chưa (`?`). "
+                            "CẤM chào hỏi, CẤM tự sinh thẻ timestamp."
+                        )
+                    else:
+                        cont_instruction = (
+                            "[CHỈ THỊ SỬA LỖI GỢI Ý CẤP ĐỘ 1]: Câu trên lặp lại lời lượt cũ hoặc bị bỏ lửng dấu `...`. "
+                            "Hãy đưa ra gợi ý nguyên lý MỚI cụ thể trong 2 câu ngắn gọn, TUYỆT ĐỐI CẤM lặp lại câu cũ, "
+                            "CẤM kết thúc bằng `...`, và kết thúc bằng 1 câu hỏi Socratic đơn giản hơn (`?`). "
+                            "CẤM chào hỏi, CẤM tự sinh thẻ timestamp."
+                        )
                 try:
                     cont_messages = messages + [
                         {"role": "assistant", "content": full_assistant_response.strip()},
-                        {
-                            "role": "user",
-                            "content": (
-                                "[CHỈ THỊ SỬA LỖI]: Câu trên mới chỉ lặp lại câu hỏi của học viên. "
-                                "Hãy đánh giá rõ đúng hay chưa đúng, giải thích bản chất kỹ thuật C++ "
-                                "trong 2–3 câu dựa trên ngữ cảnh bài giảng, và kết thúc bằng 1 câu hỏi "
-                                "Socratic MỚI có dấu ?. CẤM chào hỏi, CẤM tự sinh thẻ timestamp."
-                            ),
-                        },
+                        {"role": "user", "content": cont_instruction},
                     ]
                     cont_stream = await self.client.chat.completions.create(
                         model=settings.LLM_MODEL_NAME,
@@ -2264,9 +2391,10 @@ class ChatService:
                             "data": json.dumps({"content": s_tok})
                         }
                 except Exception as cont_exc:
-                    echo_continuation_failed = True
-                    pipeline.suppress_fallback_question()
-                    logger.warning(f"[ChatService] Echo corrective continuation skipped/failed: {cont_exc}")
+                    if needs_echo_fix:
+                        echo_continuation_failed = True
+                        pipeline.suppress_fallback_question()
+                    logger.warning(f"[ChatService] Corrective continuation skipped/failed: {cont_exc}")
 
             # Chèn câu hỏi Socratic (nếu còn thiếu) và xả footer '📍' hợp lệ duy nhất (nếu có <timestamp>)
             for s_tok in pipeline.flush_held_footer():
@@ -2312,12 +2440,28 @@ class ChatService:
                 history_assistant_response = full_assistant_response
                 if pipeline.inserted_fallback_question and fallback_socratic_q:
                     history_assistant_response = history_assistant_response.replace(fallback_socratic_q, "").strip()
+                history_user_prompt = clean_prompt
+                if final_state.get("is_debug_mode") and isinstance(public_ast_diag, dict):
+                    issue_summary = "; ".join(
+                        f"Dòng {it.get('line', '?')}: {str(it.get('message') or it.get('kind', 'ast'))[:90]}"
+                        for it in (public_ast_diag.get("issues") or [])[:2]
+                    )
+                    summary_tag = (
+                        f"[Debug C++: {public_ast_diag.get('code_line_count', 0)} dòng | "
+                        f"{public_ast_diag.get('issue_count', 0)} cảnh báo AST"
+                        + (f" ({issue_summary})" if issue_summary else "")
+                        + "]"
+                    )
+                    history_user_prompt = f"{clean_prompt}\n{summary_tag}"
+                    if len(history_user_prompt) > 320:
+                        history_user_prompt = history_user_prompt[:317].rstrip() + "..."
                 commit_assistant_turn(
                     session_id,
-                    clean_prompt,
+                    history_user_prompt,
                     history_assistant_response,
                     current_lesson_seq=request.lesson_seq,
-                    last_course_query=final_state.get("last_course_query")
+                    last_course_query=final_state.get("last_course_query"),
+                    socratic_question_source=full_assistant_response,
                 )
 
         except Exception as e:

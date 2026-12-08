@@ -1,13 +1,32 @@
 from typing import List, Optional, Literal, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class ChatRequest(BaseModel):
-    prompt: str = Field(..., description="Câu hỏi hoặc thắc mắc về bài học/code của học viên")
+    prompt: str = Field(default="", description="Câu hỏi hoặc thắc mắc về bài học/code của học viên")
     course_id: str = Field(..., description="Mã khóa học hiện tại")
     lesson_seq: int = Field(..., ge=1, description="Thứ tự bài học hiện tại (dùng để pre-filter)")
     current_video_sec: Optional[int] = Field(default=None, ge=0, description="Mốc thời gian hiện tại của video trên player")
     session_id: Optional[str] = Field(default=None, description="Mã phiên hội thoại đa lượt của học viên (LangGraph thread_id)")
+    student_code: Optional[str] = Field(
+        default=None,
+        max_length=4000,
+        description="Đoạn mã nguồn C++ do học viên gửi để debug (E2 Structured Debug Mode)",
+    )
+    compiler_error: Optional[str] = Field(
+        default=None,
+        max_length=1500,
+        description="Thông báo lỗi trình biên dịch hoặc runtime (tùy chọn)",
+    )
+
+    @model_validator(mode="after")
+    def _validate_non_empty_payload(self) -> "ChatRequest":
+        has_prompt = bool((self.prompt or "").strip())
+        has_code = bool((self.student_code or "").strip())
+        has_err = bool((self.compiler_error or "").strip())
+        if not (has_prompt or has_code or has_err):
+            raise ValueError("Cần nhập ít nhất một trong các trường: prompt, student_code hoặc compiler_error.")
+        return self
 
 
 class SuggestedTimestamp(BaseModel):
@@ -63,6 +82,10 @@ class StreamMetadataEvent(BaseModel):
     curriculum_matched_seq: Optional[int] = None
     scoring_source: Optional[str] = None
     skip_nav_rerank: bool = False
+    is_socratic_reply: bool = False
+    hint_level: int = 0
+    is_debug_mode: bool = False
+    ast_diagnostics: Optional[Dict[str, Any]] = None
 
 
 class ChatExportLogRequest(BaseModel):

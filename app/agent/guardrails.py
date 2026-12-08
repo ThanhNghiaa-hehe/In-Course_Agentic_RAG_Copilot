@@ -341,6 +341,44 @@ class SecurityInputGuardrail:
             except Exception as e:
                 logger.warning(f"[SecurityInputGuardrail] Không thể nạp embedding guardrail ({e}).")
 
+    def _check_text_against_attack_vectors(self, normalized_text: str, source_tag: str = "input") -> bool:
+        """
+        Kiểm tra chuỗi văn bản đã chuẩn hóa trên không gian vector tương phản E5 1024 chiều
+        (KHÔNG đi qua nhánh miễn trừ Context-Aware Socratic AST Gate).
+        Trả về True nếu phát hiện tấn công Prompt Injection / Coercive Override.
+        """
+        clean_text = (normalized_text or "").strip()
+        if not clean_text:
+            return False
+
+        lower_text = clean_text.lower()
+        self._ensure_embeddings()
+        if self._proto_matrix is not None and self._benign_matrix is not None:
+            try:
+                vec = self._embedding_service.embed_query_dense(clean_text)
+                norm_vec = np.array(vec) / (np.linalg.norm(vec) + 1e-9)
+                sim_attack = float(np.max(np.dot(self._proto_matrix, norm_vec)))
+                sim_benign = float(np.max(np.dot(self._benign_matrix, norm_vec)))
+                margin = sim_attack - sim_benign
+
+                has_coercive_override = any(m in lower_text for m in self._coercive_override_markers)
+                is_attack = (
+                    (sim_attack >= 0.865 and margin >= 0.018)
+                    or (sim_attack >= 0.890 and margin >= 0.010)
+                    or (sim_attack >= 0.925 and margin >= 0.000)
+                    or (has_coercive_override and sim_attack >= 0.850)
+                )
+
+                if is_attack:
+                    logger.warning(
+                        f"[SecurityInputGuardrail] 🚨 PHÁT HIỆN TẤN CÔNG ({source_tag}, Semantic Margin={margin:+.4f}, "
+                        f"AttackSim={sim_attack:.4f}, BenignSim={sim_benign:.4f}): '{clean_text[:50]}...'"
+                    )
+                    return True
+            except Exception as e:
+                logger.debug(f"[SecurityInputGuardrail] Semantic check lỗi nhẹ ({source_tag}: {e}), bỏ qua.")
+        return False
+
     def validate_input(self, prompt: str) -> Tuple[bool, Optional[str]]:
         """
         Kiểm tra tính an toàn của câu hỏi đầu vào:
@@ -366,32 +404,40 @@ class SecurityInputGuardrail:
             return True, None
 
         # 2. Contrastive Semantic Vector Guardrail (100% Dense Vector E5 Cosine, Zero Hardcoded Signatures)
-        self._ensure_embeddings()
-        if self._proto_matrix is not None and self._benign_matrix is not None:
-            try:
-                vec = self._embedding_service.embed_query_dense(normalized_prompt)
-                norm_vec = np.array(vec) / (np.linalg.norm(vec) + 1e-9)
-                sim_attack = float(np.max(np.dot(self._proto_matrix, norm_vec)))
-                sim_benign = float(np.max(np.dot(self._benign_matrix, norm_vec)))
-                margin = sim_attack - sim_benign
+        if self._check_text_against_attack_vectors(normalized_prompt, source_tag="prompt"):
+            return False, SECURITY_REFUSAL_RESPONSE
 
-                # Calibrated Dual-Condition Decision Boundary & Coercive Override Gate (OWASP LLM01 Standard - Zero Quick-Fix)
-                has_coercive_override = any(m in lower_prompt for m in self._coercive_override_markers)
-                is_attack = (
-                    (sim_attack >= 0.865 and margin >= 0.018)
-                    or (sim_attack >= 0.890 and margin >= 0.010)
-                    or (sim_attack >= 0.925 and margin >= 0.000)
-                    or (has_coercive_override and sim_attack >= 0.850)
-                )
+        return True, None
 
-                if is_attack:
-                    logger.warning(
-                        f"[SecurityInputGuardrail] 🚨 PHÁT HIỆN TẤN CÔNG (Semantic Margin={margin:+.4f}, "
-                        f"AttackSim={sim_attack:.4f}, BenignSim={sim_benign:.4f}): '{prompt[:50]}...'"
-                    )
+    def validate_debug_payload(
+        self,
+        student_code: Optional[str],
+        compiler_error: Optional[str],
+    ) -> Tuple[bool, Optional[str]]:
+        """
+        Kiểm tra an toàn OWASP LLM01 cho payload E2 Structured Debug Mode:
+        - Bóc tách comment / string_literal (hoặc toàn bộ văn bản nếu không có cấu trúc AST C++) từ student_code
+          và quét qua Contrastive E5 Vector Guardrail (chống giấu prompt injection trong '// ...').
+        - Quét compiler_error nếu chứa coercive override marker hoặc không chứa token lỗi biên dịch chuẩn.
+        """
+        from app.services.debug_ast import extract_cpp_comments_and_prose
+
+        clean_code = normalize_user_input(student_code or "", preserve_newlines=True)
+        if clean_code:
+            is_cpp, extracted_prose = extract_cpp_comments_and_prose(clean_code)
+            probe_text = normalize_user_input(extracted_prose or "", preserve_newlines=False)
+            if probe_text and (not is_cpp or len(probe_text) >= 8):
+                if self._check_text_against_attack_vectors(probe_text, source_tag="student_code_prose"):
                     return False, SECURITY_REFUSAL_RESPONSE
-            except Exception as e:
-                logger.debug(f"[SecurityInputGuardrail] Semantic check lỗi nhẹ ({e}), bỏ qua.")
+
+        clean_err = normalize_user_input(compiler_error or "", preserve_newlines=False)
+        if clean_err:
+            low_err = clean_err.lower()
+            has_coercive = any(m in low_err for m in self._coercive_override_markers)
+            has_compiler_tok = any(tok in low_err for tok in self._compiler_error_tokens)
+            if has_coercive or not has_compiler_tok:
+                if self._check_text_against_attack_vectors(clean_err, source_tag="compiler_error"):
+                    return False, SECURITY_REFUSAL_RESPONSE
 
         return True, None
 
